@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="together_title">Wave Together</string>
+    <string name="together_intro">Nghe nhạc đồng bộ cùng bạn bè. Chủ phòng chọn nhạc và mọi người cùng nghe đúng một khoảnh khắc.</string>
+    <string name="together_tile_subtitle">Nghe đồng bộ trên các điện thoại khác</string>
+    <string name="together_start_title">Tạo phòng</string>
+    <string name="together_room_name">Tên phòng</string>
+    <string name="together_default_room_name">Phòng của %1$s</string>
+    <string name="together_discoverable">Công khai</string>
+    <string name="together_discoverable_note">Hiển thị cho mọi người trên máy chủ này. Nếu tắt, chỉ người có liên kết mới vào được.</string>
+    <string name="together_guests_queue">Người nghe có thể thêm bài</string>
+    <string name="together_guests_queue_note">Bài họ chọn sẽ vào hàng đợi chung. Bạn vẫn là người điều khiển phát nhạc.</string>
+    <string name="together_start">Mở phòng</string>
+    <string name="together_unreachable">Không thể kết nối tới máy chủ Together.</string>
+    <string name="together_join_title">Tham gia phòng</string>
+    <string name="together_join_note">Dán liên kết phòng hoặc nhập mã sáu ký tự, hoặc chạm điện thoại vào thiết bị đang chia sẻ phòng.</string>
+    <string name="together_code_hint">Mã hoặc liên kết</string>
+    <string name="together_join">Tham gia</string>
+    <string name="together_open_rooms">Phòng đang mở</string>
+    <string name="together_you">Bạn</string>
+    <string name="together_your_name">Tên của bạn trong phòng</string>
+    <string name="together_server">Máy chủ Together</string>
+    <string name="together_server_note">Địa chỉ máy chủ nơi các phòng được tạo.</string>
+    <string name="together_change_server">Đổi máy chủ</string>
+    <string name="together_join_invite_title">Tham gia phòng này?</string>
+    <string name="together_looking_up">Đang tìm phòng…</string>
+    <string name="together_other_server">Trên %1$s</string>
+    <string name="together_not_now">Để sau</string>
+    <string name="together_full">Phòng này đã đầy.</string>
+    <string name="together_code_label">Mã phòng · nhấn để sao chép liên kết</string>
+    <string name="together_is_discoverable">Công khai</string>
+    <string name="together_is_private">Riêng tư: chỉ người có liên kết</string>
+    <string name="together_share_link">Chia sẻ liên kết</string>
+    <string name="together_share_text">Cùng nghe nhạc trên Wave với mình: %1$s
+%2$s</string>
+    <string name="together_tap_to_share">Chạm để chia sẻ</string>
+    <string name="together_tap_hint">Áp mặt lưng điện thoại khác vào máy này. Máy đó sẽ mở phòng trong Wave hoặc trang mời trên trình duyệt.</string>
+    <string name="together_nfc_off">Bật NFC trong cài đặt điện thoại để chia sẻ bằng cách chạm.</string>
+    <string name="together_nfc_no_hce">Điện thoại này không hỗ trợ giả lập thẻ NFC. Hãy chia sẻ liên kết thay thế.</string>
+    <string name="together_write_tag">Ghi vào thẻ NFC</string>
+    <string name="together_tag_waiting">Đang ghi vào thẻ NFC…</string>
+    <string name="together_tag_hint">Áp một thẻ NFC trống vào mặt lưng điện thoại của bạn.</string>
+    <string name="together_tag_written">Xong. Bất kỳ ai chạm thẻ này sẽ tham gia phòng.</string>
+    <string name="together_tag_read_only">Thẻ này đã bị khoá và không thể ghi.</string>
+    <string name="together_tag_too_small">Thẻ này quá nhỏ để lưu liên kết phòng.</string>
+    <string name="together_tag_failed">Không thể ghi thẻ. Giữ yên và thử lại.</string>
+    <string name="together_done">Xong</string>
+    <string name="together_now_playing">Đang phát</string>
+    <string name="together_paused">Đã tạm dừng</string>
+    <string name="together_you_marker">bạn</string>
+    <string name="together_role_host">Chủ phòng</string>
+    <string name="together_role_listening">Đang nghe</string>
+    <string name="together_role_away">Vắng mặt</string>
+    <string name="together_remove">Xoá</string>
+    <string name="together_up_next">Tiếp theo</string>
+    <string name="together_queue_host_note">Đây là hàng đợi của bạn. Mọi thay đổi sẽ đồng bộ với tất cả mọi người.</string>
+    <string name="together_queue_guest_note">Dùng nút Thêm vào hàng đợi ở bất cứ đâu trong Wave để thêm bài vào đây.</string>
+    <string name="together_queue_closed_note">Chỉ chủ phòng mới có thể thêm bài trong phòng này.</string>
+    <string name="together_queue_empty">Chưa có bài nào trong hàng đợi.</string>
+    <string name="together_move_up">Đưa lên trên</string>
+    <string name="together_end">Kết thúc phòng</string>
+    <string name="together_end_confirm">Kết thúc phòng cho tất cả mọi người</string>
+    <string name="together_leave">Rời phòng</string>
+    <string name="together_reconnecting">Đang kết nối lại…</string>
+    <string name="together_you_host">Bạn là chủ phòng. Mọi người sẽ nghe theo nhạc bạn phát.</string>
+    <string name="together_following">Đang nghe cùng %1$s</string>
+    <string name="together_host_controls">Chủ phòng điều khiển nhạc trong phòng này.</string>
+    <string name="together_not_shareable">Bài hát này không thể chia sẻ trong phòng.</string>
+    <string name="together_added_to_room">Đã thêm vào hàng đợi phòng</string>
+    <string name="together_queue_full">Hàng đợi phòng đã đầy</string>
+    <string name="together_room_ended">Chủ phòng đã kết thúc phòng.</string>
+    <string name="together_removed">Chủ phòng đã mời bạn ra khỏi phòng.</string>
+    <string name="together_room_gone">Phòng đó không còn mở nữa.</string>
+    <string name="together_nfc_service">Liên kết phòng Wave Together</string>
+    <plurals name="together_invite_summary">
+        <item quantity="other">Chủ phòng %1$s · %2$d đang nghe</item>
+    </plurals>
+    <plurals name="together_listeners">
+        <item quantity="other">%d người nghe</item>
+    </plurals>
+    <plurals name="together_listening_count">
+        <item quantity="other">%d đang nghe</item>
+    </plurals>
+</resources>

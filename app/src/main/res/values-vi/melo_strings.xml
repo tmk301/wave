@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="melo_discover">Khám phá âm nhạc</string>
+    <string name="melo_intro">Sinh ra để lắng nghe.</string>
+    <string name="melo_intro_sources">Spotify. YouTube Music. Tệp của bạn.\nTất cả trong một không gian yên tĩnh.</string>
+    <string name="melo_updates_unavailable">Bản dựng này chưa cấu hình cập nhật Wave.</string>
+    <string name="melo_previous">Bài trước</string>
+    <string name="melo_next">Bài tiếp theo</string>
+    <string name="melo_pause">Tạm dừng</string>
+    <string name="melo_player_description">Trình phát Wave: %1$s</string>
+    <string name="melo_home_compact_title">Nghe ngay</string>
+    <string name="melo_preparing">Đang chuẩn bị phát…</string>
+    <string name="melo_loading_library">Đang tải nhạc của bạn…</string>
+    <string name="melo_library_error_title">Không thể làm mới nhạc của bạn</string>
+    <string name="melo_retry">Thử lại</string>
+    <string name="melo_empty_home_title">Tìm giai điệu yêu thích tiếp theo</string>
+    <string name="melo_empty_home_body">Phát một bài hát hoặc lưu một danh sách phát. Nhạc của bạn sẽ xuất hiện ở đây.</string>
+    <string name="melo_empty_library_title">Bộ sưu tập của bạn bắt đầu từ đây</string>
+    <string name="melo_empty_library_body">Lưu những bản nhạc bạn yêu thích để tìm lại tại đây.</string>
+    <string name="melo_empty_playlists_body">Tạo danh sách phát để gom những bài hát bạn muốn nghe cùng nhau.</string>
+    <string name="melo_create_playlist">Tạo danh sách phát</string>
+</resources>

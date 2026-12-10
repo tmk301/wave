@@ -35,10 +35,12 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.autofill.ContentType
@@ -66,9 +68,13 @@ import `in`.melo.ui.theme.MeloLayout
 import `in`.melo.presentation.components.MeloTextField
 
 @Composable
-fun AccountScreen(model: MeloModel, account: AccountUi) {
+fun AccountScreen(model: MeloModel, account: AccountUi, onClose: () -> Unit = {}) {
     val ctx = LocalContext.current
     val colors = MaterialTheme.colorScheme
+    val discovery by model.discovery.collectAsStateWithLifecycle()
+    LaunchedEffect(discovery.spotifyEnabled) {
+        if (discovery.spotifyEnabled) onClose()
+    }
     var google by remember { mutableStateOf(false) }
     var googleFailed by remember { mutableStateOf(false) }
     if (google) {
@@ -122,7 +128,7 @@ fun AccountScreen(model: MeloModel, account: AccountUi) {
                 Spacer(Modifier.height(MeloLayout.Space4))
                 if (account.codeLength == null) MeloButton(
                     text = ctx.getString(R.string.continue_without_account),
-                    onClick = model::continueWithoutAccount,
+                    onClick = { model.continueWithoutAccount(); onClose() },
                     enabled = !account.working,
                     modifier = Modifier.fillMaxWidth(),
                     size = MeloButtonSize.Large,

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="update_settings_title">Kiểm tra cập nhật</string>
+    <string name="update_checking">Đang kiểm tra cập nhật…</string>
+    <string name="update_available">Có bản cập nhật mới</string>
+    <string name="update_installed">Phiên bản đã cài: %1$s</string>
+    <string name="update_action">Cập nhật</string>
+    <string name="update_later">Để sau</string>
+    <string name="update_close">Đóng</string>
+    <string name="update_cancel">Huỷ</string>
+    <string name="update_retry">Thử lại</string>
+    <string name="update_release_page">Trang phát hành</string>
+    <string name="update_no_apk">Mở trang phát hành để tải phiên bản này.</string>
+    <string name="update_downloading">Đang tải bản cập nhật</string>
+    <string name="update_downloaded">Đã tải %1$s MB</string>
+    <string name="update_ready">Sẵn sàng cài đặt</string>
+    <string name="update_install">Cài đặt</string>
+    <string name="update_install_description">Android sẽ yêu cầu bạn xác nhận cập nhật. Nếu được hỏi, hãy cho phép Wave cài đặt ứng dụng rồi quay lại đây để tiếp tục.</string>
+    <string name="update_failed_title">Không thể cập nhật</string>
+    <string name="update_check_failed">Không thể kiểm tra cập nhật. Hãy thử lại hoặc mở trang phát hành.</string>
+    <string name="update_download_failed">Không thể tải xuống hoặc xác minh bản cập nhật. Hãy thử lại hoặc mở trang phát hành.</string>
+    <string name="update_current_title">Đã là bản mới nhất</string>
+    <string name="update_current_description">Wave %1$s. Chưa có phiên bản mới hơn.</string>
+    <string name="update_now">Cập nhật ngay</string>
+    <string name="update_not_today">Không phải hôm nay</string>
+    <string name="update_eyebrow_new">Phiên bản mới</string>
+    <string name="update_eyebrow_updated">Vừa cập nhật</string>
+    <string name="update_you_have">Bạn đang dùng %1$s</string>
+    <string name="update_you_have_size">Bạn đang dùng %1$s · %2$s MB</string>
+    <string name="update_progress_of">%1$s / %2$s MB</string>
+    <string name="update_notes_subtitle">Những thay đổi trong phiên bản này.</string>
+    <string name="update_continue">Tiếp tục</string>
+</resources>

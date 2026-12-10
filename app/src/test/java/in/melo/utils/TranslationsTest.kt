@@ -17,7 +17,7 @@ import javax.xml.parsers.DocumentBuilderFactory
 /** Every shipped language has every English string, with the same placeholders. */
 class TranslationsTest {
     private val res = listOf(File("src/main/res"), File("app/src/main/res")).first { it.isDirectory }
-    private val languages = listOf("fr", "de", "es", "it", "pt-rBR")
+    private val languages = listOf("fr", "de", "es", "it", "pt-rBR", "vi")
     private val placeholder = Regex("""%(\d+\$)?[-#+ 0,(]*\d*(\.\d+)?[sdfxXc%]""")
 
     /** Each translatable string's placeholders; for plurals, those of the "other" form. */

@@ -48,8 +48,8 @@ android {
         applicationId = providers.gradleProperty("meloTestApplicationId").getOrElse("com.tmk301.wave")
         minSdk = 26
         targetSdk = 36
-        versionCode = 1
-        versionName = "1.0.0"
+        versionCode = 2
+        versionName = "1.1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // A fork must never offer the upstream APK as an update.
         buildConfigField("String", "UPDATE_REPOSITORY", "\"$updateRepository\"")
@@ -63,30 +63,17 @@ android {
         // otherwise (like the keys above). Users can set their own in the app.
         val togetherServer = scrobbleKey("TOGETHER_SERVER").ifBlank { "https://melo-together.onrender.com" }
         buildConfigField("String", "TOGETHER_SERVER", "\"$togetherServer\"")
-        buildConfigField("boolean", "IS_TV", "false")
-        buildConfigField("boolean", "IS_ISLAND", "false")
-    }
-
-    // One code base, two apps: the phone app and the Android TV app, which installs beside it.
-    flavorDimensions += "device"
-    productFlavors {
-        create("phone") {
-            dimension = "device"
-            isDefault = true
+        val waveApiBaseUrl = scrobbleKey("WAVE_API_BASE_URL").trimEnd('/')
+            .ifBlank { "https://wave-api.truongminhkhue301.workers.dev" }
+        require(
+            waveApiBaseUrl.isEmpty() ||
+                waveApiBaseUrl.startsWith("https://") ||
+                waveApiBaseUrl.startsWith("http://localhost") ||
+                waveApiBaseUrl.startsWith("http://127.0.0.1")
+        ) {
+            "WAVE_API_BASE_URL must be an HTTPS URL (or localhost for development)"
         }
-        create("tv") {
-            dimension = "device"
-            applicationIdSuffix = ".tv"
-            buildConfigField("boolean", "IS_TV", "true")
-        }
-        // The phone app under a package name ColorOS (Fluid Cloud) and OriginOS (Atomic Island)
-        // already list for their media capsule, which is offered only to apps they allow by name.
-        // It replaces any installed app with that name and cannot sit beside it.
-        create("island") {
-            dimension = "device"
-            applicationId = "com.netease.cloudmusic"
-            buildConfigField("boolean", "IS_ISLAND", "true")
-        }
+        buildConfigField("String", "WAVE_API_BASE_URL", "\"$waveApiBaseUrl\"")
     }
 
     // AutoMix's analyser and loop-mix renderer (app/src/main/cpp, sources under native/).
@@ -137,15 +124,6 @@ android {
  * stripped from its jar first. The artifact is resolved on its own and non-transitive only to
  * re-jar it; the dependencies it would have carried are declared by hand below.
  */
-// The Firebase project knows only the phone app, so the TV app is built without Firebase's
-// resources; analytics then stays off on TV, which the app already allows for. The island app
-// has a package name of its own too, and is built the same way.
-tasks.configureEach {
-    if (name.contains("TvDebug") || name.contains("TvRelease") || name.contains("IslandDebug") || name.contains("IslandRelease")) {
-        if (name.contains("GoogleServices")) enabled = false
-    }
-}
-
 val newPipeExtractorRaw: Configuration by configurations.creating {
     isTransitive = false
 }
@@ -186,6 +164,8 @@ dependencies {
     implementation("androidx.media3:media3-session:1.11.1")
     implementation("androidx.media3:media3-datasource:1.11.1")
     implementation("androidx.media3:media3-datasource-okhttp:1.11.1")
+    implementation("androidx.media3:media3-ui:1.11.1")
+    implementation("androidx.browser:browser:1.8.0")
     // The lyrics share video: the card over the song, encoded on the device.
     implementation("androidx.media3:media3-transformer:1.11.1")
     implementation("androidx.media3:media3-effect:1.11.1")

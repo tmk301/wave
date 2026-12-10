@@ -21,6 +21,7 @@ class FormatsTest {
             "1 canción" to 1, "15 canciones" to 15,
             "1 brano" to 1, "24 brani" to 24,
             "1 faixa" to 1, "9 faixas" to 9,
+            "1 bài hát" to 1, "18 bài hát" to 18,
             " 5 tracks " to 5,
         )
         for ((subtitle, count) in samples) assertEquals(subtitle, count, parseSongCount(subtitle))

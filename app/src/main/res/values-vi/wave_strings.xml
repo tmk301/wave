@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Thanh điều hướng 5 tab -->
+    <string name="nav_bar_wave_home">Trang chủ</string>
+    <string name="nav_bar_wave_music">Nhạc</string>
+    <string name="nav_bar_wave_movies">Phim</string>
+    <string name="nav_bar_wave_news">Tin tức</string>
+    <string name="nav_bar_wave_profile">Cá nhân</string>
+
+    <!-- Trang chủ Wave -->
+    <string name="wave_greeting_morning">Chào buổi sáng</string>
+    <string name="wave_greeting_afternoon">Chào buổi chiều</string>
+    <string name="wave_greeting_evening">Chào buổi tối</string>
+    <string name="wave_home_subtitle">Hôm nay bạn muốn nghe, xem hay đọc gì?</string>
+    <string name="wave_cat_all">Tất cả</string>
+    <string name="wave_cat_music">Nhạc</string>
+    <string name="wave_cat_movies">Phim</string>
+    <string name="wave_cat_news">Tin tức</string>
+    <string name="wave_section_for_you">Dành cho bạn</string>
+    <string name="wave_badge_ai_pick">AI gợi ý</string>
+    <string name="wave_section_continue_watching">Tiếp tục xem</string>
+    <string name="wave_see_all">Tất cả</string>
+    <string name="wave_section_featured_movies">Phim nguồn mở</string>
+    <string name="wave_section_top_news">Tin nổi bật</string>
+    <string name="wave_remaining_minutes">Còn %1$d phút</string>
+    <string name="wave_continue_music">Vừa nghe gần đây</string>
+
+    <!-- Trạng thái Offline & AI -->
+    <string name="wave_offline_banner">Đang offline</string>
+    <string name="wave_offline_updated_at">Cập nhật lúc %1$s</string>
+    <string name="wave_ai_generated_label">Tạo bởi AI</string>
+    <string name="wave_ai_fallback_label">Tóm tắt nhanh (offline)</string>
+    <string name="wave_ai_loading">Đang tóm tắt 3 ý chính…</string>
+    <string name="wave_ai_summary_title">Tóm tắt nhanh</string>
+    <string name="wave_retry">Thử lại</string>
+
+    <!-- Phân hệ Nhạc -->
+    <string name="wave_music_tab_discover">Khám phá</string>
+    <string name="wave_music_tab_library">Thư viện</string>
+    <string name="wave_music_tab_podcasts">Podcast</string>
+    <string name="wave_music_search_desc">Tìm nhạc</string>
+
+    <!-- Phân hệ Phim -->
+    <string name="wave_movies_title">Phim</string>
+    <string name="wave_movies_watch_now">Xem ngay</string>
+    <string name="wave_movies_resume_at">Tiếp tục từ %1$s</string>
+    <string name="wave_movies_download">Tải xem offline (%1$d MB)</string>
+    <string name="wave_movies_downloading">Đang tải %1$d%%</string>
+    <string name="wave_movies_downloaded">Đã tải (%1$s)</string>
+    <string name="wave_movies_delete_download">Xoá bản tải</string>
+    <string name="wave_movies_cancel_download">Huỷ tải</string>
+    <string name="wave_movies_filter_downloaded">Đã tải về</string>
+    <string name="wave_movies_offline_badge">Offline</string>
+    <string name="wave_movies_similar">Phim tương tự</string>
+    <string name="wave_movies_synopsis">Nội dung</string>
+    <string name="wave_movies_license_label">Bản quyền &amp; nguồn</string>
+    <string name="wave_movies_empty_downloaded">Bạn chưa tải phim nào. Hãy tải phim nguồn mở để xem không cần mạng.</string>
+    <string name="wave_movies_player_error">Phát video bị gián đoạn. Kiểm tra kết nối mạng hoặc xem bản đã tải về.</string>
+    <string name="wave_movies_speed">Tốc độ %1$s</string>
+    <string name="wave_movies_fullscreen">Toàn màn hình</string>
+    <string name="wave_movies_exit_fullscreen">Thoát toàn màn hình</string>
+    <string name="wave_movies_open_source_note">Kho phim giấy phép mở (Blender CC BY &amp; Internet Archive)</string>
+
+    <!-- Phân hệ Tin tức -->
+    <string name="wave_news_title">Tin tức</string>
+    <string name="wave_news_topic_all">Tất cả</string>
+    <string name="wave_news_topic_general">Thời sự</string>
+    <string name="wave_news_topic_tech">Công nghệ</string>
+    <string name="wave_news_topic_entertainment">Giải trí</string>
+    <string name="wave_news_topic_sports">Thể thao</string>
+    <string name="wave_news_topic_business">Kinh doanh</string>
+    <string name="wave_news_topic_science">Khoa học</string>
+    <string name="wave_news_topic_saved">Đã lưu</string>
+    <string name="wave_news_save_offline">Lưu đọc offline</string>
+    <string name="wave_news_saved_offline">Đã lưu offline</string>
+    <string name="wave_news_open_original">Đọc bài gốc</string>
+    <string name="wave_news_share">Chia sẻ</string>
+    <string name="wave_news_empty_saved">Bạn chưa lưu bài báo nào. Chạm biểu tượng lưu trên bài viết để đọc offline.</string>
+    <string name="wave_news_empty_feed">Chưa có tin lưu đệm. Kết nối mạng và kéo xuống để cập nhật.</string>
+    <string name="wave_news_source_all">Tất cả báo</string>
+    <string name="wave_news_offline_unavailable">Cần kết nối mạng để mở trang báo gốc.</string>
+
+    <!-- Tìm kiếm hợp nhất -->
+    <string name="wave_search_placeholder">Tìm phim, nhạc, tin tức…</string>
+    <string name="wave_search_semantic_hint">Tìm theo ý nghĩa · kết quả từ cả Nhạc, Phim, Tin tức</string>
+    <string name="wave_search_match_prefix">Khớp: %1$s</string>
+    <string name="wave_search_recent">Tìm kiếm gần đây</string>
+    <string name="wave_search_empty">Không tìm thấy kết quả phù hợp ở Nhạc, Phim hay Tin tức.</string>
+    <string name="wave_search_count_format">%1$s (%2$d)</string>
+    <string name="wave_search_view_count">Xem %1$d</string>
+
+    <!-- Cá nhân · AI & quyền riêng tư -->
+    <string name="wave_profile_title">Cá nhân</string>
+    <string name="wave_account_title">Tài khoản Wave</string>
+    <string name="wave_account_guest_subtitle">Không cần đăng nhập · Nhạc · Phim · Tin tức</string>
+    <string name="wave_account_connected_subtitle">Đã liên kết: %1$s</string>
+    <string name="wave_section_ai_privacy">AI &amp; QUYỀN RIÊNG TƯ</string>
+    <string name="wave_ai_recs_title">Gợi ý cá nhân hoá</string>
+    <string name="wave_ai_recs_subtitle">Dùng lịch sử nghe, xem, đọc trên máy để gợi ý</string>
+    <string name="wave_ai_lyrics_title">Lời bài hát bằng AI</string>
+    <string name="wave_ai_lyrics_subtitle">Xử lý trên máy – âm thanh không rời điện thoại</string>
+    <string name="wave_ai_subtitles_title">Phụ đề tự động</string>
+    <string name="wave_ai_subtitles_subtitle">Hiện phụ đề AI khi phim chưa có sẵn</string>
+    <string name="wave_ai_news_title">Tóm tắt tin bằng AI</string>
+    <string name="wave_ai_news_subtitle">Hiện 3 ý chính đầu mỗi bài báo</string>
+    <string name="wave_post_mvp_badge">Giai đoạn sau</string>
+    <string name="wave_section_display_offline">HIỂN THỊ &amp; OFFLINE</string>
+    <string name="wave_theme_title">Giao diện</string>
+    <string name="wave_theme_light">Sáng</string>
+    <string name="wave_theme_dark">Tối</string>
+    <string name="wave_theme_system">Hệ thống</string>
+    <string name="wave_downloads_title">Dung lượng tải về</string>
+    <string name="wave_downloads_summary">%1$d phim · %2$d bài đã lưu · %3$s</string>
+    <string name="wave_downloads_movies_section">Phim đã tải về</string>
+    <string name="wave_downloads_news_section">Tin tức đã lưu offline</string>
+    <string name="wave_downloads_music_section">Nhạc offline &amp; bộ đệm âm thanh</string>
+    <string name="wave_downloads_music_open">Quản lý bộ đệm nhạc</string>
+    <string name="wave_downloads_clear_news">Xoá bài đã lưu</string>
+    <string name="wave_downloads_empty">Chưa có nội dung tải về ở mục này.</string>
+    <string name="wave_clear_history_title">Xoá lịch sử nghe, xem, đọc</string>
+    <string name="wave_clear_history_confirm_title">Xoá toàn bộ lịch sử trên máy?</string>
+    <string name="wave_clear_history_confirm_body">Thao tác này sẽ xoá lịch sử nghe nhạc, vị trí xem dở phim, lịch sử đọc tin và từ khoá tìm kiếm gần đây trên điện thoại của bạn.</string>
+    <string name="wave_clear_history_confirm_button">Xoá lịch sử</string>
+    <string name="wave_clear_history_done">Đã xoá lịch sử nghe, xem, đọc.</string>
+    <string name="wave_cancel">Huỷ</string>
+    <string name="wave_delete">Xoá</string>
+    <string name="wave_back">Quay lại</string>
+    <string name="wave_settings_button">Cài đặt đầy đủ</string>
+    <string name="wave_connect_spotify">Liên kết Spotify</string>
+    <string name="wave_connect_youtube">Liên kết YouTube Music</string>
+
+    <!-- Lý do khớp & gợi ý -->
+    <string name="wave_match_movie_genre">%1$s</string>
+    <string name="wave_match_movie_title">Tên phim</string>
+    <string name="wave_match_news_topic">%1$s · %2$s</string>
+    <string name="wave_match_music_library">Thư viện nhạc</string>
+    <string name="wave_match_music_online">Tìm kiếm nhạc</string>
+    <string name="wave_rec_from_movies">Vì bạn vừa xem %1$s</string>
+    <string name="wave_rec_from_news">Chủ đề bạn quan tâm: %1$s</string>
+    <string name="wave_rec_from_music">Nghe gần đây</string>
+    <string name="wave_rec_curated">Gợi ý từ Wave</string>
+</resources>

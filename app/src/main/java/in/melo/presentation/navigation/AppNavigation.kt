@@ -61,10 +61,10 @@ fun AppNavigation(
     NavHost(
         navController = navController,
         startDestination = when (defaultTab) {
-            AppSettings.TAB_SEARCH -> Screen.Search.route
-            AppSettings.TAB_EXPLORE -> Screen.Explore.route
-            AppSettings.TAB_LIBRARY -> Screen.Library.route
-            AppSettings.TAB_PODCASTS -> Screen.Podcasts.route
+            AppSettings.TAB_MUSIC -> Screen.Music.route
+            AppSettings.TAB_MOVIES -> Screen.Movies.route
+            AppSettings.TAB_NEWS -> Screen.News.route
+            AppSettings.TAB_PROFILE -> Screen.Profile.route
             else -> Screen.Home.route
         },
         enterTransition = { transitions.enter(initialState.destination.route, targetState.destination.route) },
@@ -72,7 +72,34 @@ fun AppNavigation(
         popEnterTransition = { transitions.enter(initialState.destination.route, targetState.destination.route, isPop = true) },
         popExitTransition = { transitions.exit(initialState.destination.route, targetState.destination.route, isPop = true) },
     ) {
-        composable(Screen.Home.route) { HomeScreen(model, navController, paddingValues) }
+        composable(Screen.Home.route) { `in`.melo.presentation.screens.wave.WaveHomeScreen(model, navController, paddingValues) }
+        composable(Screen.Music.route) { `in`.melo.presentation.screens.wave.MusicHubScreen(model, navController, paddingValues) }
+        composable(Screen.Movies.route) { `in`.melo.presentation.screens.wave.MoviesScreen(model, navController, paddingValues) }
+        composable(
+            Screen.MovieDetail.route,
+            arguments = listOf(navArgument("movieId") { type = NavType.StringType }),
+        ) { entry ->
+            val movieId = URLDecoder.decode(entry.arguments?.getString("movieId").orEmpty(), "UTF-8")
+            `in`.melo.presentation.screens.wave.MovieDetailScreen(model, navController, movieId)
+        }
+        composable(
+            Screen.MoviePlayer.route,
+            arguments = listOf(navArgument("movieId") { type = NavType.StringType }),
+        ) { entry ->
+            val movieId = URLDecoder.decode(entry.arguments?.getString("movieId").orEmpty(), "UTF-8")
+            `in`.melo.presentation.screens.wave.MoviePlayerScreen(model, navController, movieId)
+        }
+        composable(Screen.News.route) { `in`.melo.presentation.screens.wave.NewsScreen(model, navController, paddingValues) }
+        composable(
+            Screen.ArticleDetail.route,
+            arguments = listOf(navArgument("articleId") { type = NavType.StringType }),
+        ) { entry ->
+            val articleId = URLDecoder.decode(entry.arguments?.getString("articleId").orEmpty(), "UTF-8")
+            `in`.melo.presentation.screens.wave.ArticleDetailScreen(model, navController, articleId)
+        }
+        composable(Screen.Profile.route) { `in`.melo.presentation.screens.wave.ProfileScreen(model, navController, paddingValues) }
+        composable(Screen.UnifiedSearch.route) { `in`.melo.presentation.screens.wave.UnifiedSearchScreen(model, navController) }
+        composable(Screen.WaveDownloads.route) { `in`.melo.presentation.screens.wave.WaveDownloadsScreen(model, navController) }
         composable(Screen.Explore.route) { YouTubeExploreScreen(model, navController, paddingValues) }
         composable(Screen.Search.route) { SearchScreen(model, navController, paddingValues, onSearchBarActiveChange) }
         composable(Screen.Library.route) { LibraryScreen(model, navController, paddingValues) }
@@ -92,6 +119,10 @@ fun AppNavigation(
         }
         composable(Screen.Settings.route) { SettingsScreen(model, navController) }
         composable(Screen.History.route) { `in`.melo.presentation.screens.HistoryScreen(model, navController) }
+        composable(Screen.SpotifySignIn.route) {
+            val account by model.account.collectAsStateWithLifecycle()
+            `in`.melo.presentation.screens.AccountScreen(model, account) { navController.popBackStack() }
+        }
         composable(Screen.GoogleSignIn.route) { `in`.melo.presentation.screens.GoogleSignInScreen(model, navController) }
         composable(Screen.DiscordLogin.route) { `in`.melo.presentation.screens.DiscordLoginScreen(model, navController) }
         composable(

@@ -41,7 +41,7 @@ jobs:
 
       # Compiles the app, runs the JVM tests and lint.
       - name: Build, test and lint
-        run: ./gradlew --no-daemon :app:assemblePhoneDebug :app:assembleTvDebug :app:testPhoneDebugUnitTest :app:lintPhoneDebug
+        run: ./gradlew --no-daemon :app:assembleDebug :app:testDebugUnitTest :sharedUi:testDebugUnitTest :app:lintDebug
 
       - name: Upload test and lint reports
         if: always()
@@ -50,7 +50,7 @@ jobs:
           name: reports
           path: |
             app/build/reports/tests/
-            app/build/reports/lint-results-phoneDebug.html
+            app/build/reports/lint-results-debug.html
           if-no-files-found: ignore
 
       - name: Upload debug APK
@@ -58,5 +58,4 @@ jobs:
         with:
           name: wave-debug
           path: |
-            app/build/outputs/apk/phone/debug/app-phone-debug.apk
-            app/build/outputs/apk/tv/debug/app-tv-debug.apk
+            app/build/outputs/apk/debug/app-debug.apk

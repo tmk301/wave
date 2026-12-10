@@ -714,6 +714,29 @@ internal fun HomeDialPager(
 }
 
 @Composable
+private fun localizedYouTubeChipTitle(rawTitle: String): String {
+    val language = androidx.compose.ui.platform.LocalConfiguration.current.locales[0]?.language.orEmpty()
+    if (language.equals("en", ignoreCase = true)) return rawTitle
+    val resId = when (rawTitle.trim().lowercase(java.util.Locale.ROOT)) {
+        "relax" -> R.string.home_mood_relax
+        "feel good" -> R.string.home_mood_feel_good
+        "workout", "fitness" -> R.string.home_mood_fitness
+        "energize", "energy" -> R.string.home_mood_energy
+        "party" -> R.string.home_mood_party
+        "focus" -> R.string.home_mood_focus
+        "sleep" -> R.string.home_mood_sleep
+        "commute", "commuting" -> R.string.home_mood_commuting
+        "romance", "love" -> R.string.home_mood_love
+        "sad", "feeling blue" -> R.string.home_mood_feeling_blue
+        "podcasts" -> R.string.podcasts_title
+        "chill" -> R.string.home_mood_chill
+        "gaming" -> R.string.home_mood_gaming
+        else -> null
+    }
+    return if (resId != null) stringResource(resId) else rawTitle
+}
+
+@Composable
 internal fun HomeCategoryChips(
     chips: List<YouTubeHomeChip>,
     selected: YouTubeHomeChip?,
@@ -737,7 +760,7 @@ internal fun HomeCategoryChips(
         modifier = modifier.fillMaxWidth().then(if (fadeEdges) Modifier.chipRowFade() else Modifier),
     ) {
         items(chips, key = YouTubeHomeChip::params) { chip ->
-            `in`.melo.presentation.components.MeloChip(chip.title, chip.params == selected?.params, { onClick(chip) }, onWash = true)
+            `in`.melo.presentation.components.MeloChip(localizedYouTubeChipTitle(chip.title), chip.params == selected?.params, { onClick(chip) }, onWash = true)
         }
     }
 }

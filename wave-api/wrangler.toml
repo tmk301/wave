@@ -1,0 +1,18 @@
+name = "wave-api"
+main = "src/index.ts"
+compatibility_date = "2025-06-01"
+
+[vars]
+AI_RATE_LIMIT_PER_MINUTE = "20"
+NEWS_CACHE_TTL_SEC = "600"
+MOVIES_CACHE_TTL_SEC = "86400"
+AI_CACHE_TTL_SEC = "86400"
+GEMINI_MODEL = "gemini-flash-lite-latest"
+
+[[durable_objects.bindings]]
+name = "GEMINI_RELAY"
+class_name = "GeminiRelay"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["GeminiRelay"]

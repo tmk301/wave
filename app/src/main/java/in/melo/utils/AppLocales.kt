@@ -12,6 +12,7 @@ import android.app.Activity
 import android.app.LocaleManager
 import android.content.Context
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.os.Build
 import android.os.LocaleList
 import `in`.melo.data.preferences.AppSettings
@@ -25,6 +26,29 @@ object AppLocales {
             context.getSystemService(LocaleManager::class.java).applicationLocales =
                 if (language == AppSettings.LANGUAGE_SYSTEM) LocaleList.getEmptyLocaleList() else LocaleList.forLanguageTags(language)
         } else (context as? Activity)?.recreate()
+    }
+
+    fun effectiveLocale(context: Context): Locale {
+        val language = SettingsStore.get(context).settings.value.language
+        if (language.isNotBlank() && language != AppSettings.LANGUAGE_SYSTEM) {
+            return Locale.forLanguageTag(language)
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.getSystemService(LocaleManager::class.java)?.applicationLocales
+                ?.takeIf { !it.isEmpty }
+                ?.get(0)
+                ?.let { return it }
+        }
+        return Resources.getSystem().configuration.locales.get(0) ?: Locale.getDefault()
+    }
+
+    fun localizedResources(context: Context): Resources {
+        val language = SettingsStore.get(context).settings.value.language
+        if (language.isBlank() || language == AppSettings.LANGUAGE_SYSTEM) return context.resources
+        val configuration = Configuration(context.resources.configuration).apply {
+            setLocale(Locale.forLanguageTag(language))
+        }
+        return context.createConfigurationContext(configuration).resources
     }
 
     fun wrap(base: Context): Context {

@@ -299,6 +299,7 @@ private fun LanguageItem(model: MeloModel) {
             "fr" to "Français",
             "it" to "Italiano",
             "pt-BR" to "Português (Brasil)",
+            "vi" to "Tiếng Việt",
         ),
         selectedKey = s.language,
         onSelectionChanged = { key -> model.ui.updateSettings { it.copy(language = key) }; AppLocales.apply(context, key) },
@@ -646,10 +647,10 @@ private fun PlaybackSettings(model: MeloModel, navController: NavHostController)
 
 /** The icon a tab wears on the navigation bar. */
 private fun navTabIcon(tab: String): Int = when (tab) {
-    AppSettings.TAB_EXPLORE -> R.drawable.ic_explore_24
-    AppSettings.TAB_SEARCH -> R.drawable.rounded_search_24
-    AppSettings.TAB_LIBRARY -> R.drawable.rounded_library_music_24
-    AppSettings.TAB_PODCASTS -> R.drawable.rounded_headphones_24
+    AppSettings.TAB_MUSIC -> R.drawable.rounded_music_note_24
+    AppSettings.TAB_MOVIES -> R.drawable.rounded_movie_24
+    AppSettings.TAB_NEWS -> R.drawable.rounded_newspaper_24
+    AppSettings.TAB_PROFILE -> R.drawable.rounded_person_24
     else -> R.drawable.rounded_home_24
 }
 
@@ -659,11 +660,11 @@ private fun BehaviorSettings(model: MeloModel, navController: NavHostController)
     val s by model.ui.settings.collectAsStateWithLifecycle()
     val update = model.ui::updateSettings
     val tabNames = mapOf(
-        AppSettings.TAB_HOME to stringResource(R.string.nav_bar_home),
-        AppSettings.TAB_EXPLORE to stringResource(R.string.nav_bar_explore),
-        AppSettings.TAB_SEARCH to stringResource(R.string.nav_bar_search),
-        AppSettings.TAB_LIBRARY to stringResource(R.string.nav_bar_library),
-        AppSettings.TAB_PODCASTS to stringResource(if (s.podcastsEnabled) R.string.nav_bar_podcasts else R.string.audiobooks_title),
+        AppSettings.TAB_HOME to stringResource(R.string.nav_bar_wave_home),
+        AppSettings.TAB_MUSIC to stringResource(R.string.nav_bar_wave_music),
+        AppSettings.TAB_MOVIES to stringResource(R.string.nav_bar_wave_movies),
+        AppSettings.TAB_NEWS to stringResource(R.string.nav_bar_wave_news),
+        AppSettings.TAB_PROFILE to stringResource(R.string.nav_bar_wave_profile),
     )
     SettingsScaffold(stringResource(R.string.settings_category_behavior_title), navController) {
         SettingsSection(title = null) {
@@ -691,7 +692,6 @@ private fun BehaviorSettings(model: MeloModel, navController: NavHostController)
                             fixed -> R.string.settings_nav_tab_fixed
                             !available -> R.string.settings_nav_tab_unavailable
                             shown -> R.string.settings_nav_tab_shown
-                            tab == AppSettings.TAB_EXPLORE -> R.string.settings_nav_tab_explore_hidden
                             else -> R.string.settings_nav_tab_hidden
                         },
                     ),
@@ -1012,7 +1012,7 @@ private fun AccountSettings(model: MeloModel, navController: NavHostController) 
                 title = stringResource(R.string.settings_account_signin_title),
                 subtitle = stringResource(R.string.settings_account_signin_subtitle),
                 leadingIcon = { Icon(meloPainter(R.drawable.ic_source_spotify), null, tint = MaterialTheme.colorScheme.secondary) },
-                onClick = { model.showSignIn() },
+                onClick = { navController.navigateSafely(Screen.SpotifySignIn.route) },
                 trailingIcon = { SettingsChevron() },
             )
             val account = google

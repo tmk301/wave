@@ -1,0 +1,332 @@
+/*
+ * Copyright (C) 2026 Wave Project
+ *
+ * Licensed under the GNU General Public License, version 3 or later.
+ * You may obtain a copy of the License at
+ *
+ *      https://www.gnu.org/licenses/gpl-3.0.html
+ */
+package `in`.melo.presentation.screens.wave
+
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import android.content.pm.ActivityInfo
+import android.net.Uri
+import android.view.ViewGroup
+import android.widget.FrameLayout
+import androidx.annotation.OptIn
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.Fullscreen
+import androidx.compose.material.icons.rounded.FullscreenExit
+import androidx.compose.material.icons.rounded.Refresh
+import androidx.compose.material.icons.rounded.Speed
+import androidx.compose.material3.Button
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.PlaybackParameters
+import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.okhttp.OkHttpDataSource
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.ui.PlayerView
+import androidx.navigation.NavHostController
+import `in`.melo.MeloModel
+import `in`.melo.R
+import `in`.melo.data.wave.WaveApiClient
+import `in`.melo.data.wave.movies.WaveMovieRepository
+import `in`.melo.ui.theme.MeloLayout
+import kotlinx.coroutines.delay
+
+private val PLAYBACK_SPEEDS = listOf(0.75f, 1.0f, 1.25f, 1.5f)
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}
+
+/**
+ * Isolated Media3 video player for Wave open movies (never touches MeloMediaSourceFactory).
+ * Automatically pauses background music on launch, prefers downloaded offline file, and saves
+ * resume position periodically and on exit.
+ */
+@OptIn(UnstableApi::class)
+@Composable
+fun MoviePlayerScreen(
+    model: MeloModel,
+    navController: NavHostController,
+    movieId: String,
+) {
+    val context = LocalContext.current
+    val activity = remember(context) { context.findActivity() }
+    val repo = remember(context) { WaveMovieRepository.get(context) }
+    val movie = remember(movieId) { repo.findById(movieId) }
+
+    if (movie == null) {
+        Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
+            Button(onClick = { navController.popBackStack() }) {
+                Text(stringResource(R.string.wave_back))
+            }
+        }
+        return
+    }
+
+    var playbackError by remember { mutableStateOf<String?>(null) }
+    var isFullscreen by remember { mutableStateOf(false) }
+    var speedIndex by remember { mutableIntStateOf(1) } // 1.0x
+    val localFile = remember(movieId) { repo.completedFileFor(movieId) }
+    val savedProgress = remember(movieId) { repo.store.getProgress(movieId) }
+
+    // Pause background music so movie audio owns the focus cleanly.
+    LaunchedEffect(Unit) {
+        model.player.pause()
+    }
+
+    val exoPlayer = remember(context, movieId, localFile) {
+        val okHttpFactory = OkHttpDataSource.Factory(WaveApiClient.okHttp)
+        val dataSourceFactory = DefaultDataSource.Factory(context, okHttpFactory)
+        val mediaSourceFactory = DefaultMediaSourceFactory(dataSourceFactory)
+        val audioAttrs = AudioAttributes.Builder()
+            .setUsage(C.USAGE_MEDIA)
+            .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE)
+            .build()
+
+        ExoPlayer.Builder(context)
+            .setMediaSourceFactory(mediaSourceFactory)
+            .setAudioAttributes(audioAttrs, true)
+            .setHandleAudioBecomingNoisy(true)
+            .build().apply {
+                val uri = if (localFile != null) Uri.fromFile(localFile) else Uri.parse(movie.streamUrl)
+                setMediaItem(MediaItem.fromUri(uri))
+                if (savedProgress != null && savedProgress.isResumable) {
+                    seekTo(savedProgress.positionMs)
+                }
+                prepare()
+                playWhenReady = true
+            }
+    }
+
+    fun persistProgress() {
+        val duration = exoPlayer.duration.takeIf { it > 0L } ?: (movie.durationSec * 1000L)
+        val position = exoPlayer.currentPosition.coerceAtLeast(0L)
+        if (duration > 0L) {
+            repo.saveProgress(movie.id, position, duration)
+        }
+    }
+
+    DisposableEffect(exoPlayer) {
+        val listener = object : Player.Listener {
+            override fun onPlayerError(error: PlaybackException) {
+                playbackError = error.localizedMessage ?: "error"
+            }
+
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState == Player.STATE_READY) {
+                    playbackError = null
+                } else if (playbackState == Player.STATE_ENDED) {
+                    persistProgress()
+                }
+            }
+        }
+        exoPlayer.addListener(listener)
+        onDispose {
+            persistProgress()
+            exoPlayer.removeListener(listener)
+            exoPlayer.release()
+            activity?.requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        }
+    }
+
+    LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
+        persistProgress()
+        exoPlayer.pause()
+    }
+
+    LaunchedEffect(exoPlayer) {
+        while (true) {
+            delay(5_000L)
+            if (exoPlayer.isPlaying) persistProgress()
+        }
+    }
+
+    LaunchedEffect(isFullscreen) {
+        activity?.requestedOrientation = if (isFullscreen) {
+            ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
+        } else {
+            ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
+        }
+    }
+
+    LaunchedEffect(speedIndex) {
+        exoPlayer.playbackParameters = PlaybackParameters(PLAYBACK_SPEEDS[speedIndex])
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black),
+    ) {
+        AndroidView(
+            factory = { ctx ->
+                PlayerView(ctx).apply {
+                    player = exoPlayer
+                    useController = true
+                    keepScreenOn = true
+                    layoutParams = FrameLayout.LayoutParams(
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                        ViewGroup.LayoutParams.MATCH_PARENT,
+                    )
+                }
+            },
+            update = { view -> view.player = exoPlayer },
+            modifier = Modifier.fillMaxSize(),
+        )
+
+        // Top overlay bar: back, movie title, speed, fullscreen toggle
+        Row(
+            modifier = Modifier
+                .align(Alignment.TopCenter)
+                .fillMaxWidth()
+                .statusBarsPadding()
+                .background(Color.Black.copy(alpha = 0.55f))
+                .padding(horizontal = MeloLayout.Space2, vertical = MeloLayout.Space1),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IconButton(
+                onClick = {
+                    persistProgress()
+                    navController.popBackStack()
+                },
+                modifier = Modifier.size(MeloLayout.ControlSize),
+            ) {
+                Icon(
+                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                    contentDescription = stringResource(R.string.wave_back),
+                    tint = Color.White,
+                )
+            }
+            Text(
+                text = movie.title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = Color.White,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f),
+            )
+            if (localFile != null) {
+                Surface(shape = MeloLayout.PillShape, color = MaterialTheme.colorScheme.tertiary) {
+                    Text(
+                        text = stringResource(R.string.wave_movies_offline_badge),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onTertiary,
+                        modifier = Modifier.padding(horizontal = MeloLayout.Space2, vertical = MeloLayout.Space1),
+                    )
+                }
+                Spacer(Modifier.width(MeloLayout.Space1))
+            }
+            IconButton(
+                onClick = { speedIndex = (speedIndex + 1) % PLAYBACK_SPEEDS.size },
+                modifier = Modifier.size(MeloLayout.ControlSize),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Speed,
+                    contentDescription = stringResource(R.string.wave_movies_speed, "${PLAYBACK_SPEEDS[speedIndex]}x"),
+                    tint = Color.White,
+                )
+            }
+            IconButton(
+                onClick = { isFullscreen = !isFullscreen },
+                modifier = Modifier.size(MeloLayout.ControlSize),
+            ) {
+                Icon(
+                    imageVector = if (isFullscreen) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
+                    contentDescription = stringResource(
+                        if (isFullscreen) R.string.wave_movies_exit_fullscreen else R.string.wave_movies_fullscreen
+                    ),
+                    tint = Color.White,
+                )
+            }
+        }
+
+        if (playbackError != null) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.8f)),
+                contentAlignment = Alignment.Center,
+            ) {
+                Surface(
+                    shape = MeloLayout.PanelShape,
+                    color = MaterialTheme.colorScheme.surface,
+                    modifier = Modifier.padding(MeloLayout.Space6),
+                ) {
+                    Column(
+                        modifier = Modifier.padding(MeloLayout.Space5),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(MeloLayout.Space3),
+                    ) {
+                        Text(
+                            text = stringResource(R.string.wave_movies_player_error),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface,
+                        )
+                        Button(
+                            onClick = {
+                                playbackError = null
+                                exoPlayer.prepare()
+                                exoPlayer.playWhenReady = true
+                            },
+                            shape = MeloLayout.PillShape,
+                        ) {
+                            Icon(Icons.Rounded.Refresh, contentDescription = null)
+                            Spacer(Modifier.width(MeloLayout.Space1))
+                            Text(stringResource(R.string.wave_retry))
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -10,15 +10,15 @@ package `in`.melo.presentation.navigation
 
 internal fun isMainRootRoute(route: String?): Boolean = when (route) {
     Screen.Home.route,
-    Screen.Explore.route,
-    Screen.Search.route,
-    Screen.Library.route,
-    Screen.Podcasts.route -> true
+    Screen.Music.route,
+    Screen.Movies.route,
+    Screen.News.route,
+    Screen.Profile.route -> true
     else -> false
 }
 
 /** The bar's tabs as routes, in their order, so a tab switch slides the way the bar reads. */
 @Volatile internal var mainRootOrder: List<String> =
-    listOf(Screen.Home.route, Screen.Search.route, Screen.Library.route, Screen.Podcasts.route, Screen.Explore.route)
+    listOf(Screen.Home.route, Screen.Music.route, Screen.Movies.route, Screen.News.route, Screen.Profile.route)
 
 internal fun mainRootRouteIndex(route: String?): Int? = mainRootOrder.indexOf(route).takeIf { it >= 0 }

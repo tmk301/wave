@@ -79,7 +79,8 @@ object YouTubeMusic {
         ))
     }
 
-    internal fun catalogueLanguage(): String = catalogueLanguageFor(app?.resources?.configuration?.locales?.get(0)?.language)
+    internal fun catalogueLanguage(): String =
+        catalogueLanguageFor(app?.let(`in`.melo.utils.AppLocales::effectiveLocale)?.language)
 
     private val preferences get() = app?.getSharedPreferences("youtube_music", Context.MODE_PRIVATE)
     @Volatile private var visitor: String? = null

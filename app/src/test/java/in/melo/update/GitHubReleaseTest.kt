@@ -73,24 +73,14 @@ class GitHubReleaseTest {
         assertEquals("Wave-v1.3.0.apk", parse(upstream.toString())!!.apk?.name)
     }
 
-    @Test fun phoneAndTvAppsEachTakeOnlyTheirOwnApk() {
-        val both = release(asset("Wave-v1.3.0.apk"), asset("Wave-TV-v1.3.0.apk")).toString()
-        assertEquals("Wave-v1.3.0.apk", parse(both)!!.apk!!.name)
-        assertEquals("Wave-TV-v1.3.0.apk", parse(both, tv = true)!!.apk!!.name)
-        assertNull(parse(release(asset("Wave-v1.3.0.apk")).toString(), tv = true)!!.apk)
-        assertNull(parse(release(asset("Wave-TV-v1.3.0.apk")).toString())!!.apk)
-    }
-
-    @Test fun islandAppTakesOnlyItsOwnApk() {
+    @Test fun phoneAppIgnoresLegacyTvAndIslandApks() {
         val all = release(asset("Wave-v1.3.0.apk"), asset("Wave-TV-v1.3.0.apk"), asset("Wave-Island-v1.3.0.apk")).toString()
         assertEquals("Wave-v1.3.0.apk", parse(all)!!.apk!!.name)
-        assertEquals("Wave-Island-v1.3.0.apk", parse(all, island = true)!!.apk!!.name)
-        assertNull(parse(release(asset("Wave-v1.3.0.apk")).toString(), island = true)!!.apk)
+        assertNull(parse(release(asset("Wave-TV-v1.3.0.apk")).toString())!!.apk)
         assertNull(parse(release(asset("Wave-Island-v1.3.0.apk")).toString())!!.apk)
     }
 
-    private fun parse(json: String, tv: Boolean = false, island: Boolean = false) =
-        GitHubRelease.parse(json, "tmk301/Wave", tv, island)
+    private fun parse(json: String) = GitHubRelease.parse(json, "tmk301/Wave")
 
     private fun release(vararg assets: JSONObject) = JSONObject().put("tag_name", "v1.3.0")
         .put("body", "## Added\n- Updates").put("draft", false).put("prerelease", false)

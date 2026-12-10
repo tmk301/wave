@@ -73,8 +73,8 @@ data class AppSettings(
     val defaultTab: String = TAB_HOME,
     /** Every tab of the navigation bar, in its order, comma-separated. See [navBarTabs]. */
     val navTabOrder: String = DEFAULT_NAV_TAB_ORDER,
-    /** The tabs taken off the navigation bar, comma-separated. Explore stays a tap away on Home. */
-    val hiddenNavTabs: String = TAB_EXPLORE,
+    /** The tabs taken off the navigation bar, comma-separated. Wave shows all 5 core tabs by default. */
+    val hiddenNavTabs: String = "",
     /** Podcasts in Melo: their tab, feed and search. */
     val podcastsEnabled: Boolean = true,
     /** LibriVox audiobooks, beside the podcasts or in their place. */
@@ -219,6 +219,11 @@ data class AppSettings(
     val discordButton2Text: String = "",
     val discordButton2Visible: Boolean = true,
     val discordInfoDismissed: Boolean = false,
+    /** Wave 3-in-1 AI & Privacy toggles (FR-04, FR-16, FR-18, FR-19). */
+    val aiRecommendationsEnabled: Boolean = true,
+    val aiNewsSummaryEnabled: Boolean = true,
+    /** Optional HTTPS (or localhost) override for the Wave proxy base URL. */
+    val waveApiCustomUrl: String = "",
 ) {
     fun actions(page: DetailPage): List<ActionSlot> =
         DetailActions.decode(page, if (page == DetailPage.ALBUM) albumActions else playlistActions)
@@ -291,6 +296,9 @@ data class AppSettings(
         .put("discordButton1Text", discordButton1Text).put("discordButton1Visible", discordButton1Visible)
         .put("discordButton2Text", discordButton2Text).put("discordButton2Visible", discordButton2Visible)
         .put("discordInfoDismissed", discordInfoDismissed)
+        .put("aiRecommendationsEnabled", aiRecommendationsEnabled)
+        .put("aiNewsSummaryEnabled", aiNewsSummaryEnabled)
+        .put("waveApiCustomUrl", waveApiCustomUrl)
 
     companion object {
         const val THEME_SYSTEM = "system"
@@ -298,14 +306,14 @@ data class AppSettings(
         const val THEME_DARK = "dark"
         const val LANGUAGE_SYSTEM = "system"
         const val TAB_HOME = "home"
-        const val TAB_EXPLORE = "explore"
-        const val TAB_SEARCH = "search"
-        const val TAB_LIBRARY = "library"
-        const val TAB_PODCASTS = "podcasts"
-        val ALL_NAV_TABS = listOf(TAB_HOME, TAB_SEARCH, TAB_LIBRARY, TAB_PODCASTS, TAB_EXPLORE)
+        const val TAB_MUSIC = "music"
+        const val TAB_MOVIES = "movies"
+        const val TAB_NEWS = "news"
+        const val TAB_PROFILE = "profile"
+        val ALL_NAV_TABS = listOf(TAB_HOME, TAB_MUSIC, TAB_MOVIES, TAB_NEWS, TAB_PROFILE)
         val DEFAULT_NAV_TAB_ORDER = ALL_NAV_TABS.joinToString(",")
-        /** Tabs that always stay on the bar: Settings and the library are reached from them. */
-        val FIXED_NAV_TABS = setOf(TAB_HOME, TAB_LIBRARY)
+        /** Core tabs that stay pinned on the Wave 5-tab bar. */
+        val FIXED_NAV_TABS = setOf(TAB_HOME, TAB_MUSIC, TAB_PROFILE)
         const val MINI_SWIPE_TRACKS = "tracks"
         const val MINI_SWIPE_DISMISS = "dismiss"
         const val MINI_SWIPE_OFF = "off"
@@ -465,6 +473,9 @@ data class AppSettings(
                 discordButton2Text = json.optString("discordButton2Text", d.discordButton2Text),
                 discordButton2Visible = json.optBoolean("discordButton2Visible", d.discordButton2Visible),
                 discordInfoDismissed = json.optBoolean("discordInfoDismissed", d.discordInfoDismissed),
+                aiRecommendationsEnabled = json.optBoolean("aiRecommendationsEnabled", d.aiRecommendationsEnabled),
+                aiNewsSummaryEnabled = json.optBoolean("aiNewsSummaryEnabled", d.aiNewsSummaryEnabled),
+                waveApiCustomUrl = json.optString("waveApiCustomUrl", d.waveApiCustomUrl),
             )
         }
     }
@@ -511,9 +522,8 @@ fun AppSettings.navTabOrderList(): List<String> {
     return chosen + AppSettings.ALL_NAV_TABS.filterNot { it in chosen }
 }
 
-/** Whether [tab] can be on the bar at all: the spoken-word tab goes when it would hold nothing. */
-fun AppSettings.navTabAvailable(tab: String): Boolean =
-    tab != AppSettings.TAB_PODCASTS || podcastsEnabled || audiobooksEnabled
+/** Whether [tab] can be on the bar at all. All 5 Wave core tabs are always available. */
+fun AppSettings.navTabAvailable(tab: String): Boolean = tab in AppSettings.ALL_NAV_TABS
 
 /** Whether [tab] is switched on for the bar. */
 fun AppSettings.navTabShown(tab: String): Boolean =

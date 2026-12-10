@@ -158,6 +158,9 @@ fun GenreGradientTopBar(
 }
 
 
+/** When true, [HomeGradientTopBar] sits below a Wave hub switcher and skips extra status-bar insets. */
+internal val LocalEmbeddedTopBar = androidx.compose.runtime.compositionLocalOf { false }
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeGradientTopBar(
@@ -189,8 +192,9 @@ fun HomeGradientTopBar(
     val colors = MaterialTheme.colorScheme
     var menuExpanded by remember { mutableStateOf(false) }
     var dialSettingsExpanded by remember { mutableStateOf(false) }
-    val statusBarInset = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
-    MeloStatusBarStyle(color = colors.background)
+    val embedded = LocalEmbeddedTopBar.current
+    val statusBarInset = if (embedded) 0.dp else WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    if (!embedded) MeloStatusBarStyle(color = colors.background)
     // Where the title ends and how wide the capsule is, so [centerContent] fills the room between.
     var barStartPx by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
     var titleEndPx by remember { androidx.compose.runtime.mutableFloatStateOf(0f) }
@@ -263,6 +267,7 @@ fun HomeGradientTopBar(
             // The actions are drawn in the Box overlay below so their bounds don't participate in
             // the title's layout and opening a panel can never change the app-bar measurement.
             actions = { Spacer(Modifier.width(0.dp)) },
+            windowInsets = if (embedded) WindowInsets(0, 0, 0, 0) else androidx.compose.material3.TopAppBarDefaults.windowInsets,
             colors = topAppBarColors(
                 containerColor = topBarContainerColor,
                 scrolledContainerColor = topBarContainerColor,
@@ -289,7 +294,7 @@ fun HomeGradientTopBar(
         ) {
             // While a newer Melo is waiting, its arrow takes the history button's place and brings
             // the update back up; history is still a tap away on the speed dial.
-            if (!`in`.melo.BuildConfig.IS_TV) TogetherTopButton()
+            TogetherTopButton()
             val context = androidx.compose.ui.platform.LocalContext.current
             val updater = remember(context) { `in`.melo.update.AppUpdater.get(context) }
             val pendingUpdate by updater.pendingRelease.collectAsState()

@@ -99,7 +99,6 @@ import `in`.melo.presentation.navigation.AppNavigation
 import `in`.melo.presentation.navigation.openMusic
 import `in`.melo.presentation.navigation.Screen
 import `in`.melo.presentation.navigation.navigateToTopLevelSafely
-import `in`.melo.presentation.screens.AccountScreen
 import `in`.melo.presentation.utils.AppHapticsConfig
 import `in`.melo.presentation.utils.LocalAppHapticsConfig
 import `in`.melo.presentation.utils.NoOpHapticFeedback
@@ -119,19 +118,7 @@ private data class DismissUndoBarSlice(val isVisible: Boolean = false, val durat
 /** Main scaffold: floating bar, blurred content, unified player sheet. */
 @Composable
 fun MeloMain(model: MeloModel, pendingSharedLink: String? = null, onSharedLinkHandled: () -> Unit = {}) {
-    val discovery by model.discovery.collectAsStateWithLifecycle()
-    val account by model.account.collectAsStateWithLifecycle()
-    val guest by model.guest.collectAsStateWithLifecycle()
     val online by model.online.collectAsStateWithLifecycle()
-    // Signing in is optional: a guest uses local files, YouTube Music and multi-service playlists.
-    if (!discovery.spotifyEnabled && !guest) {
-        if (account.restoring) {
-            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background))
-        } else {
-            AccountScreen(model, account)
-        }
-        return
-    }
     var returnedFromBackground by remember { mutableStateOf(false) }
     var appInForeground by remember { mutableStateOf(true) }
     LifecycleEventEffect(Lifecycle.Event.ON_PAUSE) {
@@ -168,20 +155,15 @@ fun MeloMain(model: MeloModel, pendingSharedLink: String? = null, onSharedLinkHa
         }
     }
 
-    // The bar's tabs as chosen in the settings: their order, the ones switched off, and the
-    // spoken-word tab as Audiobooks alone when podcasts are off.
-    val commonNavItems = remember(settings.navTabOrder, settings.hiddenNavTabs, settings.podcastsEnabled, settings.audiobooksEnabled) {
+    // Wave 5-tab bar: Home · Music · Movies · News · Profile
+    val commonNavItems = remember(settings.navTabOrder, settings.hiddenNavTabs) {
         settings.navBarTabs().map { tab ->
             when (tab) {
-                AppSettings.TAB_EXPLORE -> BottomNavItem("Explore", R.string.nav_bar_explore, R.drawable.ic_explore_24, R.drawable.ic_explore_24, Screen.Explore)
-                AppSettings.TAB_SEARCH -> BottomNavItem("Search", R.string.nav_bar_search, R.drawable.rounded_search_24, R.drawable.rounded_search_24, Screen.Search)
-                AppSettings.TAB_LIBRARY -> BottomNavItem("Library", R.string.nav_bar_library, R.drawable.rounded_library_music_24, R.drawable.round_library_music_24, Screen.Library)
-                AppSettings.TAB_PODCASTS -> if (settings.podcastsEnabled) {
-                    BottomNavItem("Podcasts", R.string.nav_bar_podcasts, R.drawable.rounded_headphones_24, R.drawable.rounded_headphones_24, Screen.Podcasts)
-                } else {
-                    BottomNavItem("Audiobooks", R.string.audiobooks_title, R.drawable.rounded_headphones_24, R.drawable.rounded_headphones_24, Screen.Podcasts)
-                }
-                else -> BottomNavItem("Home", R.string.nav_bar_home, R.drawable.rounded_home_24, R.drawable.home_24_rounded_filled, Screen.Home)
+                AppSettings.TAB_MUSIC -> BottomNavItem("Music", R.string.nav_bar_wave_music, R.drawable.rounded_music_note_24, R.drawable.rounded_music_note_24, Screen.Music)
+                AppSettings.TAB_MOVIES -> BottomNavItem("Movies", R.string.nav_bar_wave_movies, R.drawable.rounded_movie_24, R.drawable.rounded_movie_24, Screen.Movies)
+                AppSettings.TAB_NEWS -> BottomNavItem("News", R.string.nav_bar_wave_news, R.drawable.rounded_newspaper_24, R.drawable.rounded_newspaper_24, Screen.News)
+                AppSettings.TAB_PROFILE -> BottomNavItem("Profile", R.string.nav_bar_wave_profile, R.drawable.rounded_person_24, R.drawable.rounded_person_24, Screen.Profile)
+                else -> BottomNavItem("Home", R.string.nav_bar_wave_home, R.drawable.rounded_home_24, R.drawable.home_24_rounded_filled, Screen.Home)
             }
         }.toPersistentList()
     }
@@ -201,8 +183,11 @@ fun MeloMain(model: MeloModel, pendingSharedLink: String? = null, onSharedLinkHa
     var isSearchBarActive by remember { mutableStateOf(false) }
     val routesWithHiddenNavigationBar = remember {
         setOf(Screen.Settings.route, Screen.Equalizer.route, Screen.SettingsCategory.route, Screen.PlaylistDetail.route, Screen.AlbumDetail.route,
-            Screen.ArtistDetail.route, Screen.PodcastDetail.route, Screen.Convert.route, Screen.GoogleSignIn.route, Screen.DiscordLogin.route)
+            Screen.ArtistDetail.route, Screen.PodcastDetail.route, Screen.Convert.route, Screen.GoogleSignIn.route, Screen.DiscordLogin.route,
+            Screen.SpotifySignIn.route, Screen.UnifiedSearch.route, Screen.MovieDetail.route, Screen.MoviePlayer.route,
+            Screen.ArticleDetail.route, Screen.WaveDownloads.route)
     }
+    val hideMiniPlayerForVideo = currentRoute == Screen.MoviePlayer.route
     val shouldHideNavigationBar by remember(currentRoute, isSearchBarActive) {
         derivedStateOf {
             (currentRoute == Screen.Search.route && isSearchBarActive) || currentRoute in routesWithHiddenNavigationBar
@@ -625,7 +610,7 @@ fun MeloMain(model: MeloModel, pendingSharedLink: String? = null, onSharedLinkHa
                 playerViewModel = playerViewModel,
                 sheetCollapsedTargetY = sheetCollapsedTargetY,
                 collapsedStateHorizontalPadding = horizontalPadding,
-                hideMiniPlayer = false,
+                hideMiniPlayer = hideMiniPlayerForVideo,
                 containerHeight = containerHeight,
                 navController = navController,
                 isNavBarHidden = isNavBarEffectivelyHidden,
@@ -673,9 +658,9 @@ fun MeloMain(model: MeloModel, pendingSharedLink: String? = null, onSharedLinkHa
         )
     }
     }
-    // The first-run screens, over the whole app; the tour's Library step shows the Library tab behind its card.
+    // The first-run screens, over the whole app; the tour's Library step opens the Music tab.
     `in`.melo.presentation.components.onboarding.OnboardingHost { library ->
-        navController.navigateToTopLevelSafely(if (library) Screen.Library.route else Screen.Home.route)
+        navController.navigateToTopLevelSafely(if (library) Screen.Music.route else Screen.Home.route)
     }
     // Melo Together, over everything: opened from the top bar or the player, or by a room link.
     `in`.melo.presentation.screens.TogetherHost(model)

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="diagnostics_title">Báo cáo chẩn đoán</string>
+    <string name="diagnostics_subtitle">Các lỗi gần đây để đính kèm khi báo lỗi</string>
+    <string name="diagnostics_description">Báo cáo liệt kê phiên bản ứng dụng và Android, quyền lợi gói Spotify của bạn, dung lượng thư viện và các lỗi gần đây. Báo cáo không chứa tên người dùng, địa chỉ email, mật khẩu, mã token hay ID bài hát và danh sách phát. Hãy tái hiện sự cố rồi chia sẻ báo cáo.</string>
+    <string name="diagnostics_send_title">Chia sẻ báo cáo</string>
+    <string name="diagnostics_send_subtitle">Dán vào mục sự cố GitHub hoặc tin nhắn</string>
+    <string name="diagnostics_share_action">Chia sẻ</string>
+    <string name="diagnostics_copy_action">Sao chép</string>
+    <string name="diagnostics_copied">Đã sao chép báo cáo</string>
+    <string name="diagnostics_clear_title">Xoá lỗi gần đây</string>
+    <string name="diagnostics_clear_subtitle">Bắt đầu từ danh sách trống trước khi tái hiện sự cố</string>
+    <string name="diagnostics_clear_action">Xoá</string>
+    <string name="diagnostics_loading">Đang chuẩn bị báo cáo…</string>
+</resources>

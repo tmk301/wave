@@ -151,10 +151,12 @@ data class LibraryUi(val content: HomeLibrary? = null, val loading: Boolean = fa
 }
 data class DetailUi(val content: CatalogDetail? = null, val loading: Boolean = false, val error: String? = null)
 
-private fun decodeYouTubeHomeChips(raw: String?): List<YouTubeHomeChip> {
+private fun decodeYouTubeHomeChips(raw: String?, expectedLanguage: String): List<YouTubeHomeChip> {
     if (raw.isNullOrBlank()) return emptyList()
     return runCatching {
-        val chips = org.json.JSONArray(raw)
+        val json = org.json.JSONObject(raw)
+        if (json.optString("language") != expectedLanguage) return emptyList()
+        val chips = json.optJSONArray("chips") ?: return emptyList()
         (0 until chips.length()).mapNotNull { index ->
             val chip = chips.optJSONObject(index) ?: return@mapNotNull null
             val title = chip.optString("title")
@@ -164,9 +166,13 @@ private fun decodeYouTubeHomeChips(raw: String?): List<YouTubeHomeChip> {
     }.getOrDefault(emptyList())
 }
 
-private fun encodeYouTubeHomeChips(chips: List<YouTubeHomeChip>): String = org.json.JSONArray().apply {
-    chips.forEach { put(org.json.JSONObject().put("title", it.title).put("params", it.params)) }
-}.toString()
+private fun encodeYouTubeHomeChips(chips: List<YouTubeHomeChip>, language: String): String =
+    org.json.JSONObject()
+        .put("language", language)
+        .put("chips", org.json.JSONArray().apply {
+            chips.forEach { put(org.json.JSONObject().put("title", it.title).put("params", it.params)) }
+        })
+        .toString()
 
 private data class YouTubeHomeFeedCache(
     val listener: String,
@@ -295,8 +301,8 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
     private var accountJob: Job? = null
     private val mutableAccount = MutableStateFlow(AccountUi())
     val account = mutableAccount.asStateFlow()
-    /** The app is used without a Spotify account: local files, YouTube Music and multi-service playlists. */
-    private val mutableGuest = MutableStateFlow(app.getSharedPreferences("music_library", 0).getBoolean(KEY_GUEST, false))
+    /** Wave starts without a required login (FR-01): local files, YouTube Music, Movies and News work immediately. */
+    private val mutableGuest = MutableStateFlow(app.getSharedPreferences("music_library", 0).getBoolean(KEY_GUEST, true))
     val guest = mutableGuest.asStateFlow()
     fun continueWithoutAccount() {
         preferences.edit { putBoolean(KEY_GUEST, true) }
@@ -304,10 +310,10 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
         if (remote == null) installLibrary(emptyLibrary(), false)
         search(discovery.value.query)
     }
-    /** Back to the sign-in screen, from the settings of a guest. */
+    /** Optional Spotify sign-in entry point, kept for backward compatibility. */
     fun showSignIn() {
-        preferences.edit { putBoolean(KEY_GUEST, false) }
-        mutableGuest.value = false
+        preferences.edit { putBoolean(KEY_GUEST, true) }
+        mutableGuest.value = true
     }
     private val transport = SpotifyTransport()
     private val vault = SessionVault(app)
@@ -385,9 +391,15 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
     private var pendingHomeRecommendationRequest: HomeRecommendationRequest? = null
     private val initialYouTubeHomeFeed = decodeYouTubeHomeFeed(preferences.getString(KEY_HOME_FEED, null))
         ?.takeIf { it.listener == recommendationListenerKey() }
+    private fun res() = `in`.melo.utils.Formats.resources() ?: app.resources
+    private fun str(id: Int, vararg args: Any): String =
+        if (args.isEmpty()) res().getString(id) else res().getString(id, *args)
+    private fun effectiveLocale(): Locale = `in`.melo.utils.AppLocales.effectiveLocale(app)
+    private fun catalogueRegionKey(): String = "${YouTubeMusic.contentRegion()}|${YouTubeMusic.catalogueLanguage()}"
+
     private val mutableYouTubeHome = MutableStateFlow(
         YouTubeHomeState(
-            chips = decodeYouTubeHomeChips(preferences.getString(KEY_HOME_CATEGORY_CHIPS, null)),
+            chips = decodeYouTubeHomeChips(preferences.getString(KEY_HOME_CATEGORY_CHIPS, null), YouTubeMusic.catalogueLanguage()),
             personalizedShelves = initialYouTubeHomeFeed?.shelves.orEmpty(),
             personalizedContinuation = initialYouTubeHomeFeed?.continuation,
         ),
@@ -397,8 +409,8 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
     private var homeCategoryJob: Job? = null
     private var homeCategoryMoreJob: Job? = null
     private var homeFeedMoreJob: Job? = null
-    private var homeCategoryIdentity: String? = null
-    private var exploreRegion = YouTubeMusic.contentRegion()
+    private var homeCategoryIdentity: String? = recommendationListenerKey()
+    private var exploreRegion = catalogueRegionKey()
     private val initialExploreCache = YouTubeExploreCacheCodec.decode(
         preferences.getString(KEY_YOUTUBE_EXPLORE_CACHE, null),
     )?.takeIf { it.region == exploreRegion }
@@ -435,7 +447,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
     private var youTubeJob: Job? = null
 
     private var podcastFeedIdentity = podcastListenerKey()
-    private var podcastFeedRegion = YouTubeMusic.contentRegion()
+    private var podcastFeedRegion = catalogueRegionKey()
     private val initialPodcastCache = YouTubePodcasts.cached(app, podcastFeedIdentity, podcastFeedRegion)
     private var podcastFeedLoadedAt = initialPodcastCache?.savedAtMs ?: 0L
     private val mutablePodcastFeed = MutableStateFlow(YouTubePodcastFeedState(feed = initialPodcastCache?.feed))
@@ -496,7 +508,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
 
     private fun youTubeAccountLost(failure: YouTubeAuthRequired) {
         disconnectGoogle()
-        mutableMessage.value = app.getString(`in`.melo.R.string.google_session_closed)
+        mutableMessage.value = str(`in`.melo.R.string.google_session_closed)
         `in`.melo.data.diagnostics.DiagnosticLog.record("youtube-account", "signed out: ${failure.message}")
     }
 
@@ -581,7 +593,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
             if (known == null) known = withContext(Dispatchers.IO) { store.loadDetail(item.id) }
             mutableDetails.update { it + (item.id to DetailUi(known, loading = online.value)) }
             if (!online.value) {
-                if (known == null) mutableDetails.update { it + (item.id to DetailUi(error = app.getString(`in`.melo.R.string.youtube_playlist_failed))) }
+                if (known == null) mutableDetails.update { it + (item.id to DetailUi(error = str(`in`.melo.R.string.youtube_playlist_failed))) }
                 return@launch
             }
             try { fetchYouTubePlaylist(item) }
@@ -590,7 +602,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
             catch (failure: Exception) {
                 `in`.melo.data.diagnostics.DiagnosticLog.record("youtube-playlist", "${failure.javaClass.simpleName} \"${failure.message}\"")
                 mutableDetails.update { it + (item.id to if (known != null) DetailUi(known)
-                    else DetailUi(error = app.getString(`in`.melo.R.string.youtube_playlist_failed))) }
+                    else DetailUi(error = str(`in`.melo.R.string.youtube_playlist_failed))) }
             }
         }
     }
@@ -657,7 +669,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
 
     internal suspend fun addYouTubePlaylistTracks(playlist: Music, tracks: List<Music>) {
         val kept = tracks.filter { it.youTubeVideoId != null }
-        if (kept.isEmpty()) throw IllegalArgumentException(app.getString(`in`.melo.R.string.youtube_playlist_only_youtube))
+        if (kept.isEmpty()) throw IllegalArgumentException(str(`in`.melo.R.string.youtube_playlist_only_youtube))
         val refused = try { withContext(Dispatchers.IO) { YouTubeLibrary.add(playlist.id, kept.mapNotNull { it.youTubeVideoId }) } }
         catch (auth: YouTubeAuthRequired) { youTubeAccountLost(auth); throw auth }
         reportRefused(refused.size)
@@ -671,7 +683,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
     }
 
     private fun reportRefused(count: Int) {
-        if (count > 0) mutableMessage.value = app.resources.getQuantityString(`in`.melo.R.plurals.youtube_tracks_refused, count, count)
+        if (count > 0) mutableMessage.value = res().getQuantityString(`in`.melo.R.plurals.youtube_tracks_refused, count, count)
     }
 
     /** Removes the row at [index] of the playlist as shown; other copies of the same track stay. */
@@ -684,8 +696,8 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
         try {
             var rows = youTubeRows[playlist.id]?.takeIf { it.tracks.map(Music::id) == content.tracks.map(Music::id) }
             if (rows == null) rows = withContext(Dispatchers.IO) { YouTubeLibrary.playlist(playlist.id) }
-            val row = rowOf(rows) ?: throw YouTubeFailure(app.getString(`in`.melo.R.string.youtube_playlist_row_gone))
-            val setVideoId = rows.setVideoIds[row] ?: throw YouTubeFailure(app.getString(`in`.melo.R.string.youtube_playlist_row_gone))
+            val row = rowOf(rows) ?: throw YouTubeFailure(str(`in`.melo.R.string.youtube_playlist_row_gone))
+            val setVideoId = rows.setVideoIds[row] ?: throw YouTubeFailure(str(`in`.melo.R.string.youtube_playlist_row_gone))
             withContext(Dispatchers.IO) { YouTubeLibrary.remove(playlist.id, videoId, setVideoId) }
             detailJobs.remove(playlist.id)?.cancel()
             val remaining = rows.copy(tracks = rows.tracks.filterIndexed { i, _ -> i != row },
@@ -720,7 +732,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
     fun loadPodcastFeed(force: Boolean = false) {
         if (!ui.settings.value.podcastsEnabled) return
         val identity = podcastListenerKey()
-        val region = YouTubeMusic.contentRegion()
+        val region = catalogueRegionKey()
         if (identity != podcastFeedIdentity || region != podcastFeedRegion) {
             podcastFeedJob?.cancel()
             podcastMoreJob?.cancel()
@@ -735,7 +747,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
         val current = mutablePodcastFeed.value
         if (!force && current.feed != null && System.currentTimeMillis() - podcastFeedLoadedAt < PODCAST_FEED_TTL_MS) return
         if (!online.value) {
-            if (current.feed == null) mutablePodcastFeed.update { it.copy(error = app.getString(`in`.melo.R.string.podcasts_offline_message)) }
+            if (current.feed == null) mutablePodcastFeed.update { it.copy(error = str(`in`.melo.R.string.podcasts_offline_message)) }
             return
         }
 
@@ -756,7 +768,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
                 throw cancelled
             } catch (failure: Exception) {
                 if (requestIdentity == podcastFeedIdentity && requestRegion == podcastFeedRegion) {
-                    mutablePodcastFeed.update { it.copy(error = failure.message ?: app.getString(`in`.melo.R.string.podcasts_load_error_message)) }
+                    mutablePodcastFeed.update { it.copy(error = failure.message ?: str(`in`.melo.R.string.podcasts_load_error_message)) }
                 }
             } finally {
                 if (requestIdentity == podcastFeedIdentity && requestRegion == podcastFeedRegion &&
@@ -793,7 +805,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
                 throw cancelled
             } catch (failure: Exception) {
                 if (identity == podcastFeedIdentity && region == podcastFeedRegion) {
-                    mutablePodcastFeed.update { it.copy(error = failure.message ?: app.getString(`in`.melo.R.string.podcasts_load_error_message)) }
+                    mutablePodcastFeed.update { it.copy(error = failure.message ?: str(`in`.melo.R.string.podcasts_load_error_message)) }
                 }
             } finally {
                 if (identity == podcastFeedIdentity && region == podcastFeedRegion &&
@@ -850,6 +862,18 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
             kotlinx.coroutines.flow.combine(`in`.melo.data.addons.AddonStore.get(app).addons, ui.settings, `in`.melo.data.muzo.Muzo.settings) { list, s, muzo ->
                 list.any { addon -> addon.enabled } || s.jioSaavn || muzo.active
             }.collect { on -> mutableDiscovery.update { it.copy(addonsEnabled = on) } }
+        }
+        viewModelScope.launch {
+            var previousLanguage = ui.settings.value.language
+            ui.settings.map { it.language }.distinctUntilChanged().collect { language ->
+                if (language == previousLanguage) return@collect
+                previousLanguage = language
+                preferences.edit { remove(KEY_HOME_CATEGORY_CHIPS) }
+                prepareHomeCategoryIdentity()
+                refreshHome()
+                refreshYouTubeExplore(force = true)
+                loadPodcastFeed(force = true)
+            }
         }
         viewModelScope.launch {
             localPlaylistStore.playlists.collect { playlists ->
@@ -1326,7 +1350,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
                 if (!refresh || !online.value) return@launch
             }
             if (!online.value) {
-                if (stored == null) mutableDetails.update { it + (item.id to DetailUi(error = app.getString(`in`.melo.R.string.spotify_link_unavailable))) }
+                if (stored == null) mutableDetails.update { it + (item.id to DetailUi(error = str(`in`.melo.R.string.spotify_link_unavailable))) }
                 return@launch
             }
             try {
@@ -1339,7 +1363,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
                     subtitle = if (item.kind == MusicKind.Playlist) `in`.melo.utils.formatSongCount(public.tracks.size) else item.subtitle,
                 )
                 if (public.tracks.isEmpty() && item.kind != MusicKind.Artist) {
-                    throw java.io.IOException(app.getString(`in`.melo.R.string.spotify_link_unavailable))
+                    throw java.io.IOException(str(`in`.melo.R.string.spotify_link_unavailable))
                 }
                 val detail = CatalogDetail(resolved, public.tracks, total = public.tracks.size)
                 ui.register(resolved)
@@ -1472,7 +1496,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
                 val fetchedChips = YouTubePages.homeChips(response)
                 val basePage = YouTubePages.homePage(response)
                 val chips = fetchedChips.ifEmpty { mutableYouTubeHome.value.chips }
-                if (chips.isNotEmpty()) preferences.edit { putString(KEY_HOME_CATEGORY_CHIPS, encodeYouTubeHomeChips(chips)) }
+                if (chips.isNotEmpty()) preferences.edit { putString(KEY_HOME_CATEGORY_CHIPS, encodeYouTubeHomeChips(chips, YouTubeMusic.catalogueLanguage())) }
                 val before = mutableYouTubeHome.value
                 val selected = before.selected?.let { old -> chips.firstOrNull { it.params == old.params } ?: old }
                 val fullFeed = mergeHomeShelves(basePage.shelves + supplements)
@@ -1710,7 +1734,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
             homeCategoryMoreJob?.cancel()
             homeFeedMoreJob?.cancel()
             mutableYouTubeHome.update {
-                it.copy(selected = null, shelves = emptyList(), continuation = null, loading = false,
+                it.copy(chips = emptyList(), selected = null, shelves = emptyList(), continuation = null, loading = false,
                     loadingMore = false, error = null, personalizedShelves = emptyList(),
                     personalizedContinuation = null, personalizedLoading = false, personalizedLoadingMore = false,
                     personalizedError = null)
@@ -1738,7 +1762,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
     }
 
     private fun syncExploreRegion() {
-        val currentRegion = YouTubeMusic.contentRegion()
+        val currentRegion = catalogueRegionKey()
         if (currentRegion == exploreRegion) return
         exploreJob?.cancel()
         exploreRegion = currentRegion
@@ -2052,9 +2076,12 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
         return HomeLocalTaste(artists, songs, genres)
     }
 
-    private fun recommendationListenerKey(): String = YouTubeAccount.info.value?.let { info ->
-        info.handle.takeIf(String::isNotBlank) ?: info.name
-    }?.lowercase(Locale.ROOT) ?: if (YouTubeAccount.signedIn) "signed-in" else "signed-out"
+    private fun recommendationListenerKey(): String {
+        val base = YouTubeAccount.info.value?.let { info ->
+            info.handle.takeIf(String::isNotBlank) ?: info.name
+        }?.lowercase(Locale.ROOT) ?: if (YouTubeAccount.signedIn) "signed-in" else "signed-out"
+        return "$base|${YouTubeMusic.catalogueLanguage()}"
+    }
 
     private fun recommendationHourKey(): String = SimpleDateFormat("yyyy-MM-dd'T'HH", Locale.ROOT).format(Date())
 
@@ -2071,7 +2098,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
 
     fun playHomeRecommendation(pick: HomeRecommendationPick): Job? {
         if (!online.value) {
-            mutableMessage.value = app.getString(`in`.melo.R.string.home_mood_offline)
+            mutableMessage.value = str(`in`.melo.R.string.home_mood_offline)
             return null
         }
         return viewModelScope.launch {
@@ -2205,7 +2232,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
         return try {
             val onSpotify = if (seed.source == `in`.melo.data.MusicSource.Spotify) seed else {
                 val search = remote ?: return null
-                val locale = app.resources.configuration.locales.get(0) ?: Locale.getDefault()
+                val locale = effectiveLocale()
                 val wanted = `in`.melo.data.AutoplayQueue.normalisedTitle(seed.title)
                 search.search("${seed.title} ${seed.subtitle}", locale, null).items.firstOrNull {
                     it.kind == MusicKind.Track && `in`.melo.data.AutoplayQueue.normalisedTitle(it.title) == wanted
@@ -2314,7 +2341,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
         val playback = player.state.value
         val seed = playback.track ?: return
         if (seed.isLocalTrack || !online.value) {
-            if (!online.value) mutableMessage.value = app.getString(`in`.melo.R.string.queue_recommendations_offline)
+            if (!online.value) mutableMessage.value = str(`in`.melo.R.string.queue_recommendations_offline)
             return
         }
 
@@ -2340,13 +2367,13 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
 
                 if (player.state.value.track?.id != seed.id) return@launch
                 if (recommendations.isEmpty()) {
-                    mutableMessage.value = app.getString(`in`.melo.R.string.queue_recommendations_no_new)
+                    mutableMessage.value = str(`in`.melo.R.string.queue_recommendations_no_new)
                     return@launch
                 }
                 if (!player.replaceRadioRecommendations(seed.id, recommendations) &&
                     player.state.value.track?.id == seed.id
                 ) {
-                    mutableMessage.value = app.getString(`in`.melo.R.string.queue_recommendations_no_new)
+                    mutableMessage.value = str(`in`.melo.R.string.queue_recommendations_no_new)
                 }
             } catch (cancelled: CancellationException) {
                 throw cancelled
@@ -2557,7 +2584,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
         // In a room the host picks the song; a listener's pick goes to the room's queue instead.
         if (selected != null && `in`.melo.together.Together.queueFromListener(listOf(selected), playNext = false)) return
         if (selected != null && selected.isLocalTrack && selected.mediaUri == null) {
-            mutableMessage.value = app.getString(`in`.melo.R.string.local_file_missing, selected.title); return
+            mutableMessage.value = str(`in`.melo.R.string.local_file_missing, selected.title); return
         }
         player.play(tracks, index, positionMs)
     }
@@ -2613,7 +2640,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
             results.forEach(ui::register)
             mutableDiscovery.update {
                 it.copy(loading = false, results = results,
-                    error = if (results.isEmpty()) app.getString(`in`.melo.R.string.addon_search_empty) else null)
+                    error = if (results.isEmpty()) str(`in`.melo.R.string.addon_search_empty) else null)
             }
         }
     }
@@ -2657,7 +2684,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
             val started = android.os.SystemClock.elapsedRealtime()
             val spotify = remote.takeIf { choice == SearchSource.All || choice == SearchSource.Spotify }
             val withYouTube = choice == SearchSource.All || choice == SearchSource.YouTubeMusic
-            val locale = app.resources.configuration.locales.get(0) ?: Locale.getDefault()
+            val locale = effectiveLocale()
             var spotifyItems: List<Music>? = null
             var youTubeMixed: List<Music>? = null
             var youTubeSongs: List<Music>? = null
@@ -2701,7 +2728,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
     }
 
     private fun readableSearchFailure(failure: Throwable): String = when (failure) {
-        is `in`.melo.data.youtube.YouTubeFailure -> app.getString(`in`.melo.R.string.youtube_search_failed)
+        is `in`.melo.data.youtube.YouTubeFailure -> str(`in`.melo.R.string.youtube_search_failed)
         is SpotifyFailure -> failure.message.orEmpty()
         is InvalidProtocolBufferException -> "Unexpected Spotify response format."
         else -> "The search was interrupted."
@@ -2716,7 +2743,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
         val youTubeToken = state.youTubeNext
         mutableDiscovery.update { it.copy(loading = true, error = null) }
         searchJob = viewModelScope.launch {
-            val locale = app.resources.configuration.locales.get(0) ?: Locale.getDefault()
+            val locale = effectiveLocale()
             val spotify = async { spotifyToken?.let { token -> remote?.let { source -> runCatching { source.search(query, locale, token) } } } }
             val youTube = async(Dispatchers.IO) { youTubeToken?.let { token -> runCatching { `in`.melo.data.youtube.YouTubeMusic.searchMore(token) } } }
             val spotifyPage = spotify.await()
@@ -2986,7 +3013,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
         return when (source) {
             TRACKS_SPOTIFY -> {
                 val search = remote ?: return emptyList()
-                val locale = app.resources.configuration.locales.get(0) ?: Locale.getDefault()
+                val locale = effectiveLocale()
                 search.search(text, locale, null).items.filter { it.kind == MusicKind.Track }
             }
             TRACKS_YOUTUBE -> withContext(Dispatchers.IO) { `in`.melo.data.youtube.YouTubeMusic.search(text).tracks }
@@ -3038,7 +3065,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
                 pinnedStore.pins.value.firstOrNull { it.id == item.id }?.let(pinnedStore::toggle)
                 `in`.melo.playback.DownloadCenter.remove(app, item.id)
                 mutableDetails.update { it - item.id }
-                mutableMessage.value = app.getString(`in`.melo.R.string.playlist_deleted, item.title)
+                mutableMessage.value = str(`in`.melo.R.string.playlist_deleted, item.title)
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (auth: SpotifyAuthRequired) { accountLost(auth) }
             catch (failure: Exception) { mutableMessage.value = (failure as? SpotifyFailure)?.message ?: readable(failure) }
@@ -3087,7 +3114,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
         when (target) {
             `in`.melo.data.PlaylistKind.Spotify -> {
                 val search = remote ?: throw SpotifyFailure("Sign in to Spotify first.")
-                val locale = app.resources.configuration.locales.get(0) ?: Locale.getDefault()
+                val locale = effectiveLocale()
                 search.search(text, locale, null).items.filter { it.kind == MusicKind.Track }
             }
             `in`.melo.data.PlaylistKind.YouTubeMusic -> withContext(Dispatchers.IO) {
@@ -3128,10 +3155,10 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
                 `in`.melo.playback.DownloadCenter.remove(app, item.id)
                 mutableDetails.update { it - item.id }
                 withContext(Dispatchers.IO) { store.removeDetail(item.id) }
-                mutableMessage.value = app.getString(`in`.melo.R.string.playlist_deleted, item.title)
+                mutableMessage.value = str(`in`.melo.R.string.playlist_deleted, item.title)
             } catch (cancelled: CancellationException) { throw cancelled }
             catch (auth: YouTubeAuthRequired) { youTubeAccountLost(auth) }
-            catch (failure: Exception) { mutableMessage.value = failure.message ?: app.getString(`in`.melo.R.string.youtube_playlist_failed) }
+            catch (failure: Exception) { mutableMessage.value = failure.message ?: str(`in`.melo.R.string.youtube_playlist_failed) }
         }
     }
 
@@ -3143,16 +3170,16 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
 
     suspend fun importCsv(text: String, fileName: String): Music {
         val imported = withContext(Dispatchers.Default) { `in`.melo.data.PlaylistCsv.import(text, fileName.substringBeforeLast('.')) }
-        if (imported.tracks.isEmpty()) throw IllegalArgumentException(app.getString(`in`.melo.R.string.import_no_tracks))
+        if (imported.tracks.isEmpty()) throw IllegalArgumentException(str(`in`.melo.R.string.import_no_tracks))
         return createImported(imported.name, completeSpotifyTracks(imported.tracks))
     }
 
     /** Every track of a device folder (subfolders included), as a multi-service playlist named after the folder. */
     suspend fun importFolder(treeUri: android.net.Uri): Music {
         val tracks = localLibrary.loadFolder(treeUri)
-        if (tracks.isEmpty()) throw IllegalArgumentException(app.getString(`in`.melo.R.string.import_folder_empty))
+        if (tracks.isEmpty()) throw IllegalArgumentException(str(`in`.melo.R.string.import_folder_empty))
         refreshLocalTracks()
-        val name = `in`.melo.data.mediaStoreFolder(treeUri)?.name ?: app.getString(`in`.melo.R.string.import_default_name)
+        val name = `in`.melo.data.mediaStoreFolder(treeUri)?.name ?: str(`in`.melo.R.string.import_default_name)
         return createImported(name, tracks)
     }
 
@@ -3163,7 +3190,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
             return createImported(playlist.title, playlist.tracks, playlist.imageUrl)
         }
         val spotifyId = `in`.melo.data.spotifyPlaylistId(link)
-            ?: throw IllegalArgumentException(app.getString(`in`.melo.R.string.import_unknown_link))
+            ?: throw IllegalArgumentException(str(`in`.melo.R.string.import_unknown_link))
         val source = catalog
         if (source != null) {
             val item = Music("spotify:playlist:$spotifyId", "", "", MusicKind.Playlist)
@@ -3175,7 +3202,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
             )
         }
         val content = withContext(Dispatchers.IO) { `in`.melo.data.SpotifyPublicPlaylist.read(spotifyId) }
-        if (content.tracks.isEmpty()) throw IllegalArgumentException(app.getString(`in`.melo.R.string.import_no_tracks))
+        if (content.tracks.isEmpty()) throw IllegalArgumentException(str(`in`.melo.R.string.import_no_tracks))
         // Without an account the embed page has no per-track art; keep the playlist cover at least.
         return createImported(content.name.ifBlank { "Spotify" }, content.tracks, content.imageUrl)
     }
@@ -3209,12 +3236,12 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
 
     /** An imported playlist keeps the source cover, so its card is not blank before tracks get theirs. */
     private fun createImported(name: String, tracks: List<Music>, cover: String? = null): Music {
-        val playlist = localPlaylistStore.create(name.ifBlank { app.getString(`in`.melo.R.string.import_default_name) }, withLocalFiles(tracks))
+        val playlist = localPlaylistStore.create(name.ifBlank { str(`in`.melo.R.string.import_default_name) }, withLocalFiles(tracks))
         if (cover != null) localPlaylistStore.setCover(playlist.id, cover)
         val stored = localPlaylistStore.get(playlist.id) ?: playlist
         val music = stored.asMusic()
         ui.register(music)
-        mutableMessage.value = app.getString(`in`.melo.R.string.import_done, music.title, stored.tracks.size)
+        mutableMessage.value = str(`in`.melo.R.string.import_done, music.title, stored.tracks.size)
         return music
     }
 

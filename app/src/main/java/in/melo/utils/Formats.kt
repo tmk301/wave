@@ -26,14 +26,17 @@ object Formats {
 
     internal fun resources(): Resources? {
         val context = app ?: return null
-        // From Android 13 the system applies the picked language to the whole app.
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) return context.resources
         val language = SettingsStore.get(context).settings.value.language
         picked?.takeIf { it.first == language }?.let { return it.second }
-        return AppLocales.wrap(context).resources.also { picked = language to it }
+        val resolved = if (language.isBlank() || language == `in`.melo.data.preferences.AppSettings.LANGUAGE_SYSTEM) {
+            context.resources
+        } else {
+            AppLocales.localizedResources(context)
+        }
+        return resolved.also { picked = language to it }
     }
 
-    internal fun locale(): Locale = resources()?.configuration?.locales?.get(0) ?: Locale.getDefault()
+    internal fun locale(): Locale = app?.let(AppLocales::effectiveLocale) ?: Locale.getDefault()
 }
 
 fun formatDuration(milliseconds: Long): String {
@@ -72,7 +75,7 @@ fun formatByteSize(bytes: Long): String {
 
 // The track-count words of every language Melo ships, since counts are stored as display text.
 private val storedTrackCount = Regex(
-    """^(\d+) (tracks?|titres?|Titel|canci(?:ón|ones)|bran[oi]|faixas?)$""",
+    """^(\d+) (tracks?|titres?|Titel|canci(?:ón|ones)|bran[oi]|faixas?|bài(?: hát)?)$""",
     RegexOption.IGNORE_CASE,
 )
 

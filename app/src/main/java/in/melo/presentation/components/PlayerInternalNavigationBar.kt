@@ -193,7 +193,7 @@ private fun PlayerInternalNavigationItemsRow(
     val glassPill = page != null && LocalMeloSurface.current.style == MeloSurfaceStyle.GLASS
     val barGlass = rememberLayerBackdrop()
     val tabRow = rememberLayerBackdrop()
-    val pillColor = if (page != null) glassIndicatorColor() else MaterialTheme.colorScheme.controlFill
+    val pillColor = if (page != null) glassIndicatorColor() else MaterialTheme.colorScheme.primaryContainer
     val itemCount = navItems.size.coerceAtLeast(1)
     val density = LocalDensity.current
     val isRtl = LocalLayoutDirection.current == LayoutDirection.Rtl

@@ -750,18 +750,16 @@ private fun CastControlsTabContent(
             )
         }
         // Listening on other phones too: Melo Together sits with the outputs, as a room is one more place the music plays.
-        if (!`in`.melo.BuildConfig.IS_TV) {
-            val room by `in`.melo.together.Together.state.collectAsStateWithLifecycle()
-            QuickSettingTile(
-                label = stringResource(R.string.together_title),
-                subtitle = if (room.inRoom) pluralStringResource(R.plurals.together_listening_count, room.members.size, room.members.size)
-                    else stringResource(R.string.together_tile_subtitle),
-                icon = androidx.compose.ui.graphics.vector.ImageVector.vectorResource(R.drawable.rounded_group_24),
-                isActive = room.inRoom,
-                onClick = `in`.melo.presentation.screens.TogetherUi::show,
-                modifier = Modifier.fillMaxWidth(),
-            )
-        }
+        val room by `in`.melo.together.Together.state.collectAsStateWithLifecycle()
+        QuickSettingTile(
+            label = stringResource(R.string.together_title),
+            subtitle = if (room.inRoom) pluralStringResource(R.plurals.together_listening_count, room.members.size, room.members.size)
+                else stringResource(R.string.together_tile_subtitle),
+            icon = androidx.compose.ui.graphics.vector.ImageVector.vectorResource(R.drawable.rounded_group_24),
+            isActive = room.inRoom,
+            onClick = `in`.melo.presentation.screens.TogetherUi::show,
+            modifier = Modifier.fillMaxWidth(),
+        )
         Spacer(modifier = Modifier.height(bottomSpacing))
     }
 }

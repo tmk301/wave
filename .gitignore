@@ -13,6 +13,8 @@ build/
 .artifacts/
 local.properties
 app/google-services.json
+LOCAL_DEV.md
+.local/
 *.keystore
 *.jks
 .idea/

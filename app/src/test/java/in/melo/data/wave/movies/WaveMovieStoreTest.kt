@@ -84,4 +84,24 @@ class WaveMovieStoreTest {
             dir.deleteRecursively()
         }
     }
+
+    @Test fun legacySchemaCatalogCacheIsUpgradedToSeedWhileKeepingProgress() {
+        val dir = Files.createTempDirectory("wave-movie-upgrade").toFile()
+        try {
+            val legacyJson = """{"movies":[{"id":"m1","title":"Big Buck Bunny","durationSec":600,"genres":["Hoạt hình"],"streamUrl":"https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"}],"updatedAtMs":999999999999}"""
+            dir.resolve("catalog.json").writeText(legacyJson)
+            val initial = WaveMovieStore(dir)
+            initial.ensureLoaded { sampleMovies }
+            assertEquals("https://example.test/bbb.mp4", initial.movies.value.first().streamUrl)
+            assertEquals(0L, initial.lastUpdatedMs.value)
+
+            initial.saveProgress("m1", positionMs = 45_000L, durationMs = 600_000L, nowMs = 5000L)
+            val reloaded = WaveMovieStore(dir)
+            reloaded.ensureLoaded { sampleMovies }
+            assertEquals("https://example.test/bbb.mp4", reloaded.movies.value.first().streamUrl)
+            assertEquals(45_000L, reloaded.getProgress("m1")?.positionMs)
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
 }

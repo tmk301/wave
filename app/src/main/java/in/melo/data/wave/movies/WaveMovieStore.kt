@@ -47,12 +47,20 @@ class WaveMovieStore(private val rootDir: File) {
         loaded = true
 
         val cachedCatalog = readJson<MovieCatalogCache>(catalogFile)
-        if (cachedCatalog != null && cachedCatalog.movies.isNotEmpty()) {
-            mutableMovies.value = cachedCatalog.movies
+        val validCache = cachedCatalog != null &&
+            cachedCatalog.movies.isNotEmpty() &&
+            cachedCatalog.schemaVersion >= CATALOG_SCHEMA_VERSION &&
+            cachedCatalog.movies.none { LEGACY_BROKEN_HOST in it.streamUrl }
+        if (validCache) {
+            mutableMovies.value = cachedCatalog!!.movies
             mutableLastUpdatedMs.value = cachedCatalog.updatedAtMs
         } else {
             val seed = seedMovies()
             mutableMovies.value = seed
+            mutableLastUpdatedMs.value = 0L
+            if (seed.isNotEmpty()) {
+                writeJson(catalogFile, MovieCatalogCache(seed, 0L, CATALOG_SCHEMA_VERSION))
+            }
         }
 
         val storedProgress = readJson<List<MovieWatchProgress>>(progressFile).orEmpty()
@@ -75,7 +83,7 @@ class WaveMovieStore(private val rootDir: File) {
         if (movies.isEmpty()) return
         mutableMovies.value = movies
         mutableLastUpdatedMs.value = updatedAtMs
-        writeJson(catalogFile, MovieCatalogCache(movies, updatedAtMs))
+        writeJson(catalogFile, MovieCatalogCache(movies, updatedAtMs, CATALOG_SCHEMA_VERSION))
     }
 
     @Synchronized
@@ -181,6 +189,9 @@ class WaveMovieStore(private val rootDir: File) {
     }
 
     companion object {
+        internal const val CATALOG_SCHEMA_VERSION = 2
+        private const val LEGACY_BROKEN_HOST = "gtv-videos-bucket"
+
         internal val JSON = Json {
             ignoreUnknownKeys = true
             explicitNulls = false

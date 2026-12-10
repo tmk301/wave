@@ -60,13 +60,16 @@ class WaveMovieDownloadWorker(
         }
 
         val existingBytes = if (part.isFile) part.length() else 0L
-        val reqBuilder = Request.Builder().url(url).get()
+        val reqBuilder = Request.Builder()
+            .url(url)
+            .header("User-Agent", "WaveApp/${`in`.melo.BuildConfig.VERSION_NAME}")
+            .get()
         if (existingBytes > 0L) {
             reqBuilder.header("Range", "bytes=$existingBytes-")
         }
 
         return try {
-            WaveApiClient.okHttp.newCall(reqBuilder.build()).execute().use { response ->
+            WaveApiClient.movieStreamHttp.newCall(reqBuilder.build()).execute().use { response ->
                 if (!response.isSuccessful && response.code != 206) {
                     store.updateDownload(
                         MovieDownloadRecord(

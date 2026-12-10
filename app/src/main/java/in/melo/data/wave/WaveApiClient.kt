@@ -36,6 +36,13 @@ object WaveApiClient {
         .followRedirects(true)
         .build()
 
+    val movieStreamHttp: OkHttpClient = okHttp.newBuilder()
+        .connectTimeout(15, TimeUnit.SECONDS)
+        .readTimeout(30, TimeUnit.SECONDS)
+        .followRedirects(true)
+        .followSslRedirects(true)
+        .build()
+
     fun resolveBaseUrl(context: Context): String? {
         val custom = SettingsStore.get(context).settings.value.waveApiCustomUrl.trim().trimEnd('/')
         val candidate = custom.ifBlank { BuildConfig.WAVE_API_BASE_URL.trim().trimEnd('/') }

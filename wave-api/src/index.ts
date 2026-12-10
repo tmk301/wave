@@ -81,7 +81,7 @@ export async function handleRequest(
     const lang = (url.searchParams.get("lang") ?? "vi").slice(0, 10);
     const ttl = intEnv(env.MOVIES_CACHE_TTL_SEC, DEFAULT_MOVIES_TTL);
     const cache = getEdgeCache();
-    const cacheKey = new Request(`https://wave-api.internal/movies-v2?lang=${encodeURIComponent(lang)}`);
+    const cacheKey = new Request(`https://wave-api.internal/movies-v3?lang=${encodeURIComponent(lang)}`);
 
     if (cache) {
       const hit = await cache.match(cacheKey);

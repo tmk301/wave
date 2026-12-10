@@ -13,6 +13,7 @@ import android.content.Context
 import android.content.ContextWrapper
 import android.content.pm.ActivityInfo
 import android.net.Uri
+import android.view.View
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.annotation.OptIn
@@ -35,6 +36,7 @@ import androidx.compose.material.icons.rounded.FullscreenExit
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -58,6 +60,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.media3.common.AudioAttributes
 import androidx.media3.common.C
 import androidx.media3.common.MediaItem
@@ -101,7 +104,9 @@ fun MoviePlayerScreen(
     val context = LocalContext.current
     val activity = remember(context) { context.findActivity() }
     val repo = remember(context) { WaveMovieRepository.get(context) }
-    val movie = remember(movieId) { repo.findById(movieId) }
+    val movies by repo.movies.collectAsStateWithLifecycle()
+    val downloadsMap by repo.downloads.collectAsStateWithLifecycle()
+    val movie = remember(movies, movieId) { movies.firstOrNull { it.id == movieId } ?: repo.findById(movieId) }
 
     if (movie == null) {
         Box(Modifier.fillMaxSize().background(Color.Black), contentAlignment = Alignment.Center) {
@@ -113,9 +118,11 @@ fun MoviePlayerScreen(
     }
 
     var playbackError by remember { mutableStateOf<String?>(null) }
+    var isBuffering by remember { mutableStateOf(true) }
+    var controllerVisible by remember { mutableStateOf(true) }
     var isFullscreen by remember { mutableStateOf(false) }
     var speedIndex by remember { mutableIntStateOf(1) } // 1.0x
-    val localFile = remember(movieId) { repo.completedFileFor(movieId) }
+    val localFile = remember(movieId, downloadsMap) { repo.completedFileFor(movieId) }
     val savedProgress = remember(movieId) { repo.store.getProgress(movieId) }
 
     // Pause background music so movie audio owns the focus cleanly.
@@ -124,7 +131,8 @@ fun MoviePlayerScreen(
     }
 
     val exoPlayer = remember(context, movieId, localFile) {
-        val okHttpFactory = OkHttpDataSource.Factory(WaveApiClient.okHttp)
+        val okHttpFactory = OkHttpDataSource.Factory(WaveApiClient.movieStreamHttp)
+            .setUserAgent("WaveApp/${`in`.melo.BuildConfig.VERSION_NAME}")
         val dataSourceFactory = DefaultDataSource.Factory(context, okHttpFactory)
         val mediaSourceFactory = DefaultMediaSourceFactory(dataSourceFactory)
         val audioAttrs = AudioAttributes.Builder()
@@ -158,10 +166,12 @@ fun MoviePlayerScreen(
     DisposableEffect(exoPlayer) {
         val listener = object : Player.Listener {
             override fun onPlayerError(error: PlaybackException) {
+                isBuffering = false
                 playbackError = error.localizedMessage ?: "error"
             }
 
             override fun onPlaybackStateChanged(playbackState: Int) {
+                isBuffering = playbackState == Player.STATE_BUFFERING
                 if (playbackState == Player.STATE_READY) {
                     playbackError = null
                 } else if (playbackState == Player.STATE_ENDED) {
@@ -213,6 +223,11 @@ fun MoviePlayerScreen(
                     player = exoPlayer
                     useController = true
                     keepScreenOn = true
+                    setControllerVisibilityListener(
+                        PlayerView.ControllerVisibilityListener { visibility ->
+                            controllerVisible = visibility == View.VISIBLE
+                        }
+                    )
                     layoutParams = FrameLayout.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.MATCH_PARENT,
@@ -223,70 +238,79 @@ fun MoviePlayerScreen(
             modifier = Modifier.fillMaxSize(),
         )
 
-        // Top overlay bar: back, movie title, speed, fullscreen toggle
-        Row(
-            modifier = Modifier
-                .align(Alignment.TopCenter)
-                .fillMaxWidth()
-                .statusBarsPadding()
-                .background(Color.Black.copy(alpha = 0.55f))
-                .padding(horizontal = MeloLayout.Space2, vertical = MeloLayout.Space1),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            IconButton(
-                onClick = {
-                    persistProgress()
-                    navController.popBackStack()
-                },
-                modifier = Modifier.size(MeloLayout.ControlSize),
-            ) {
-                Icon(
-                    imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
-                    contentDescription = stringResource(R.string.wave_back),
-                    tint = Color.White,
-                )
-            }
-            Text(
-                text = movie.title,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
+        if (isBuffering && playbackError == null) {
+            CircularProgressIndicator(
                 color = Color.White,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.align(Alignment.Center),
             )
-            if (localFile != null) {
-                Surface(shape = MeloLayout.PillShape, color = MaterialTheme.colorScheme.tertiary) {
-                    Text(
-                        text = stringResource(R.string.wave_movies_offline_badge),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onTertiary,
-                        modifier = Modifier.padding(horizontal = MeloLayout.Space2, vertical = MeloLayout.Space1),
+        }
+
+        // Top overlay bar: back, movie title, speed, fullscreen toggle
+        if (controllerVisible || isBuffering || playbackError != null) {
+            Row(
+                modifier = Modifier
+                    .align(Alignment.TopCenter)
+                    .fillMaxWidth()
+                    .statusBarsPadding()
+                    .background(Color.Black.copy(alpha = 0.55f))
+                    .padding(horizontal = MeloLayout.Space2, vertical = MeloLayout.Space1),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IconButton(
+                    onClick = {
+                        persistProgress()
+                        navController.popBackStack()
+                    },
+                    modifier = Modifier.size(MeloLayout.ControlSize),
+                ) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                        contentDescription = stringResource(R.string.wave_back),
+                        tint = Color.White,
                     )
                 }
-                Spacer(Modifier.width(MeloLayout.Space1))
-            }
-            IconButton(
-                onClick = { speedIndex = (speedIndex + 1) % PLAYBACK_SPEEDS.size },
-                modifier = Modifier.size(MeloLayout.ControlSize),
-            ) {
-                Icon(
-                    imageVector = Icons.Rounded.Speed,
-                    contentDescription = stringResource(R.string.wave_movies_speed, "${PLAYBACK_SPEEDS[speedIndex]}x"),
-                    tint = Color.White,
+                Text(
+                    text = movie.title,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = Color.White,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
                 )
-            }
-            IconButton(
-                onClick = { isFullscreen = !isFullscreen },
-                modifier = Modifier.size(MeloLayout.ControlSize),
-            ) {
-                Icon(
-                    imageVector = if (isFullscreen) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
-                    contentDescription = stringResource(
-                        if (isFullscreen) R.string.wave_movies_exit_fullscreen else R.string.wave_movies_fullscreen
-                    ),
-                    tint = Color.White,
-                )
+                if (localFile != null) {
+                    Surface(shape = MeloLayout.PillShape, color = MaterialTheme.colorScheme.tertiary) {
+                        Text(
+                            text = stringResource(R.string.wave_movies_offline_badge),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onTertiary,
+                            modifier = Modifier.padding(horizontal = MeloLayout.Space2, vertical = MeloLayout.Space1),
+                        )
+                    }
+                    Spacer(Modifier.width(MeloLayout.Space1))
+                }
+                IconButton(
+                    onClick = { speedIndex = (speedIndex + 1) % PLAYBACK_SPEEDS.size },
+                    modifier = Modifier.size(MeloLayout.ControlSize),
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Speed,
+                        contentDescription = stringResource(R.string.wave_movies_speed, "${PLAYBACK_SPEEDS[speedIndex]}x"),
+                        tint = Color.White,
+                    )
+                }
+                IconButton(
+                    onClick = { isFullscreen = !isFullscreen },
+                    modifier = Modifier.size(MeloLayout.ControlSize),
+                ) {
+                    Icon(
+                        imageVector = if (isFullscreen) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
+                        contentDescription = stringResource(
+                            if (isFullscreen) R.string.wave_movies_exit_fullscreen else R.string.wave_movies_fullscreen
+                        ),
+                        tint = Color.White,
+                    )
+                }
             }
         }
 
@@ -315,6 +339,11 @@ fun MoviePlayerScreen(
                         Button(
                             onClick = {
                                 playbackError = null
+                                isBuffering = true
+                                val resumePos = exoPlayer.currentPosition.coerceAtLeast(0L)
+                                val uri = if (localFile != null) Uri.fromFile(localFile) else Uri.parse(movie.streamUrl)
+                                exoPlayer.setMediaItem(MediaItem.fromUri(uri))
+                                if (resumePos > 0L) exoPlayer.seekTo(resumePos)
                                 exoPlayer.prepare()
                                 exoPlayer.playWhenReady = true
                             },

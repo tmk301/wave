@@ -93,4 +93,5 @@ data class MovieDownloadRecord(
 internal data class MovieCatalogCache(
     val movies: List<WaveMovie> = emptyList(),
     val updatedAtMs: Long = 0L,
+    val schemaVersion: Int = 1,
 )

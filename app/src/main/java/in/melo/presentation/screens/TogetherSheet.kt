@@ -51,6 +51,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalClipboardManager
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -82,6 +83,7 @@ import `in`.melo.together.TogetherInvite
 import `in`.melo.together.TogetherNfc
 import `in`.melo.ui.glass.MeloSwitch
 import `in`.melo.ui.theme.MeloLayout
+import `in`.melo.ui.theme.MeloTextSize
 import `in`.melo.ui.theme.controlFill
 import `in`.melo.ui.theme.label
 import `in`.melo.ui.theme.secondaryLabel
@@ -158,7 +160,7 @@ private fun ColumnScope.TogetherSheetContent(model: MeloModel) {
 
 @Composable
 private fun StartPage() {
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     var nickname by rememberSaveable { mutableStateOf(Together.nickname()) }
     var roomName by rememberSaveable { mutableStateOf("") }
@@ -205,7 +207,7 @@ private fun StartPage() {
                 Together.setNickname(nickname)
                 scope.launch {
                     Together.create(roomName.ifBlank { defaultRoomName }, discoverable, guestsQueue)
-                        .onFailure { error = it.message ?: context.getString(R.string.together_unreachable) }
+                        .onFailure { error = it.message ?: resources.getString(R.string.together_unreachable) }
                     busy = false
                 }
             },
@@ -272,7 +274,7 @@ private fun StartPage() {
 
 @Composable
 private fun JoinInvite(invite: RoomInvite) {
-    val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     var preview by remember(invite) { mutableStateOf<RoomPreview?>(null) }
     var failed by remember(invite) { mutableStateOf<String?>(null) }
@@ -283,7 +285,7 @@ private fun JoinInvite(invite: RoomInvite) {
     Hero(
         title = stringResource(R.string.together_join_invite_title),
         subtitle = preview?.let {
-            context.resources.getQuantityString(R.plurals.together_invite_summary, it.memberCount, it.hostName, it.memberCount)
+            resources.getQuantityString(R.plurals.together_invite_summary, it.memberCount, it.hostName, it.memberCount)
         } ?: failed ?: stringResource(R.string.together_looking_up),
     )
     CodeBadge(invite.code)
@@ -302,7 +304,7 @@ private fun JoinInvite(invite: RoomInvite) {
                 scope.launch {
                     Together.join(invite)
                         .onSuccess { TogetherInvite.handled() }
-                        .onFailure { failed = it.message ?: context.getString(R.string.together_unreachable) }
+                        .onFailure { failed = it.message ?: resources.getString(R.string.together_unreachable) }
                     busy = false
                 }
             },
@@ -316,6 +318,7 @@ private fun JoinInvite(invite: RoomInvite) {
 @Composable
 private fun RoomPage(model: MeloModel, room: Together.State) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
     val clipboard = LocalClipboardManager.current
     val server = room.server.orEmpty()
@@ -342,7 +345,7 @@ private fun RoomPage(model: MeloModel, room: Together.State) {
     Row(horizontalArrangement = Arrangement.spacedBy(MeloLayout.Space2)) {
         ActionPill(MeloIcons.Share, stringResource(R.string.together_share_link), Modifier.weight(1f)) {
             val send = Intent(Intent.ACTION_SEND).setType("text/plain")
-                .putExtra(Intent.EXTRA_TEXT, context.getString(R.string.together_share_text, room.name.ifBlank { code }, webLink))
+                .putExtra(Intent.EXTRA_TEXT, resources.getString(R.string.together_share_text, room.name.ifBlank { code }, webLink))
             context.startActivity(Intent.createChooser(send, null))
         }
         if (TogetherNfc.available(context)) {
@@ -367,7 +370,7 @@ private fun RoomPage(model: MeloModel, room: Together.State) {
         }
     }
 
-    Section(context.resources.getQuantityString(R.plurals.together_listeners, room.members.size, room.members.size)) {
+    Section(resources.getQuantityString(R.plurals.together_listeners, room.members.size, room.members.size)) {
         MeloGroupedList {
             room.members.forEach { member ->
                 Row(
@@ -576,7 +579,7 @@ private fun ToggleRow(title: String, note: String, checked: Boolean, onChange: (
 private fun CodeBadge(code: String, modifier: Modifier = Modifier) {
     Text(
         code.chunked(3).joinToString(" "),
-        fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = 26.sp, letterSpacing = 3.sp,
+        fontFamily = FontFamily.Monospace, fontWeight = FontWeight.Bold, fontSize = MeloTextSize.Code, letterSpacing = 3.sp,
         color = MaterialTheme.colorScheme.label,
         modifier = modifier.clip(MeloLayout.CardShape).background(MaterialTheme.colorScheme.controlFill)
             .padding(horizontal = MeloLayout.Space4, vertical = MeloLayout.Space2),

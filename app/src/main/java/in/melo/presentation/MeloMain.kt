@@ -700,9 +700,10 @@ private fun SidePlayerPane(
     onGrow: (Float) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val hasSong by remember {
-        playerViewModel.stablePlayerState.map { it.currentSong != null }.distinctUntilChanged()
-    }.collectAsStateWithLifecycle(initialValue = playerViewModel.stablePlayerState.value.currentSong != null)
+    val stablePlayerState = playerViewModel.stablePlayerState.collectAsStateWithLifecycle()
+    val hasSong by remember(stablePlayerState) {
+        androidx.compose.runtime.derivedStateOf { stablePlayerState.value.currentSong != null }
+    }
     val fullScreen = fullScreenChosen && hasSong
     val laneWidth = windowWidth - paneWidth
     val reducedMotion = `in`.melo.presentation.utils.rememberReducedMotion()

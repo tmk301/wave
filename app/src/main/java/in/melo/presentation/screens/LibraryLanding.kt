@@ -180,12 +180,12 @@ private fun LandingCard(
     onLongPress: (Music) -> Unit,
 ) {
     val haptics = LocalHapticFeedback.current
-    val shape = if (item.kind == MusicKind.Artist) CircleShape else RoundedCornerShape(10.dp)
+    val shape = if (item.kind == MusicKind.Artist) CircleShape else RoundedCornerShape(MeloLayout.CornerControl)
     Column(
         horizontalAlignment = if (centered) Alignment.CenterHorizontally else Alignment.Start,
         modifier = Modifier
             .width(width)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(MeloLayout.CardShape)
             .longPressMenuClickable(
                 onClick = { onOpen(item) },
                 onLongClick = {

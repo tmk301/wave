@@ -16,7 +16,6 @@ import `in`.melo.ui.glass.LocalMeloAlertAction
 import `in`.melo.ui.glass.MeloAlertAction
 import `in`.melo.ui.theme.MeloTextSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.padding
@@ -188,7 +187,7 @@ private fun MeloAlertWord(
             .fillMaxWidth()
             .heightIn(min = 44.dp)
             .alpha(if (enabled) 1f else MeloAlpha.Disabled)
-            .clip(RoundedCornerShape(12.dp))
+            .clip(MeloLayout.CardShape)
             .pressShadeFill(interactionSource)
             .clickable(interactionSource = interactionSource, indication = null, enabled = enabled, role = Role.Button, onClick = onClick)
             .padding(horizontal = MeloLayout.Space2),

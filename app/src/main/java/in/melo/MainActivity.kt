@@ -177,6 +177,9 @@ class MainActivity : ComponentActivity() {
     // Hardware keyboard shortcuts (see playbackShortcut). Compose takes every key it is handed,
     // even ones it does nothing with, so they are caught before the screen sees them: but only
     // while no text field is taking typing, so Space still types in search.
+    // androidx.core.app.ComponentActivity marks the public Activity.dispatchKeyEvent override
+    // with @RestrictTo(LIBRARY_GROUP_PREFIX), triggering RestrictedApi on normal Activity overrides.
+    @android.annotation.SuppressLint("RestrictedApi")
     override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
         val shortcut = `in`.melo.presentation.utils.playbackShortcut(
             event.keyCode, event.isCtrlPressed, event.isAltPressed, event.isShiftPressed, event.isMetaPressed,

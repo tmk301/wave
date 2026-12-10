@@ -82,6 +82,7 @@ object MeloTextSize {
     val BodyLarge = 16.sp
     val Title = 17.sp
     val Heading = 20.sp
+    val Code = 26.sp
     val LyricLine = 30.sp
     val Display = 34.sp
 }

@@ -21,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableFloatStateOf
@@ -91,7 +92,7 @@ internal fun AddonsSettings(model: MeloModel, navController: NavHostController) 
     var removing by remember { mutableStateOf<AddonConfig?>(null) }
     /** What the last check of each add-on found, until the page is left. */
     val checks = remember { mutableStateMapOf<String, String>() }
-    remember { Muzo.init(context) }
+    LaunchedEffect(context) { Muzo.init(context) }
     val muzo by Muzo.settings.collectAsStateWithLifecycle()
     var managingMuzo by remember { mutableStateOf(false) }
     var pickingMuzoQuality by remember { mutableStateOf(false) }

@@ -15,7 +15,7 @@ if (file("google-services.json").isFile && !project.hasProperty("meloTestApplica
     apply(plugin = "com.google.firebase.crashlytics")
 }
 
-val updateRepository = providers.gradleProperty("meloUpdateRepository").getOrElse("aarush-io/melo")
+val updateRepository = providers.gradleProperty("meloUpdateRepository").getOrElse("tmk301/wave")
 require(updateRepository.isEmpty() || updateRepository.matches(Regex("[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+"))) {
     "meloUpdateRepository must be owner/repository"
 }

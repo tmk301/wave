@@ -5,7 +5,7 @@
     <string name="discord_sign_in_title">Se connecter à Discord</string>
     <string name="discord_enter_token_instead">Saisir un jeton à la place</string>
     <string name="discord_enter_token_instead_subtitle">Si la page de connexion ne se charge pas</string>
-    <string name="discord_sign_in_footer">La connexion ouvre la page de Discord. Rien n’est saisi dans Melo.</string>
+    <string name="discord_sign_in_footer">La connexion ouvre la page de Discord. Rien n’est saisi dans Wave.</string>
     <string name="discord_token_warning">Discord ne propose aucune API permettant aux applications de définir votre présence : cette fonction se connecte donc à votre compte et utilise le protocole de Discord. Votre jeton reste chiffré sur cet appareil et n’est envoyé qu’à Discord. Il donne accès à tout votre compte, et l’automatisation de compte enfreint les conditions de Discord. Ne l’utilisez que si vous acceptez ce risque.</string>
     <string name="discord_rich_presence">Présence enrichie</string>
     <string name="discord_presence_footer">La carte se met à jour quand le titre, la position ou l’état de lecture change. Elle disparaît quand la lecture s’arrête.</string>

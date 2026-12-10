@@ -2,11 +2,11 @@
     <string name="melo_discover">Découvrir</string>
     <string name="melo_intro">Place à la musique.</string>
     <string name="melo_intro_sources">Spotify. YouTube Music. Vos fichiers.\nTout simplement réunis.</string>
-    <string name="melo_updates_unavailable">Les mises à jour de Melo ne sont pas configurées pour cette version.</string>
+    <string name="melo_updates_unavailable">Les mises à jour de Wave ne sont pas configurées pour cette version.</string>
     <string name="melo_previous">Piste précédente</string>
     <string name="melo_next">Piste suivante</string>
     <string name="melo_pause">Pause</string>
-    <string name="melo_player_description">Lecteur Melo : %1$s</string>
+    <string name="melo_player_description">Lecteur Wave : %1$s</string>
     <string name="melo_home_compact_title">Écouter maintenant</string>
     <string name="melo_preparing">Préparation de la lecture…</string>
     <string name="melo_loading_library">Chargement de votre musique…</string>

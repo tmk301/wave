@@ -5,7 +5,7 @@
     <string name="discord_sign_in_title">Sign in to Discord</string>
     <string name="discord_enter_token_instead">Enter a token instead</string>
     <string name="discord_enter_token_instead_subtitle">Use this if the login page does not load</string>
-    <string name="discord_sign_in_footer">Signing in opens Discord\'s login page. Nothing is typed into Melo.</string>
+    <string name="discord_sign_in_footer">Signing in opens Discord\'s login page. Nothing is typed into Wave.</string>
     <string name="discord_token_warning">Discord does not offer an API that lets apps set your presence, so this feature signs in as your account and uses Discord\'s protocol. Your token stays encrypted on this device and is sent only to Discord. It grants access to your full account, and account automation violates Discord\'s terms. Use it only if you accept that risk.</string>
     <string name="discord_rich_presence">Rich presence</string>
     <string name="discord_presence_footer">The card updates when the track, position or playback state changes. It clears when playback stops.</string>

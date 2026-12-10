@@ -21,13 +21,13 @@ import androidx.compose.ui.unit.sp
 import `in`.melo.R
 
 // Bundled fonts: no network request or Google Play Services needed for typography.
-// Bundled SF Pro Display weights, used consistently across Melo.
+// Bundled Be Vietnam Pro weights, used consistently across Wave.
 val MeloSans = FontFamily(
-    Font(R.font.sf_pro_display_regular, FontWeight.Normal),
-    Font(R.font.sf_pro_display_medium, FontWeight.Medium),
-    Font(R.font.sf_pro_display_semibold, FontWeight.SemiBold),
-    Font(R.font.sf_pro_display_bold, FontWeight.Bold),
-    Font(R.font.sf_pro_display_heavy, FontWeight.ExtraBold),
+    Font(R.font.be_vietnam_pro_regular, FontWeight.Normal),
+    Font(R.font.be_vietnam_pro_medium, FontWeight.Medium),
+    Font(R.font.be_vietnam_pro_semibold, FontWeight.SemiBold),
+    Font(R.font.be_vietnam_pro_bold, FontWeight.Bold),
+    Font(R.font.be_vietnam_pro_extrabold, FontWeight.ExtraBold),
 )
 
 @OptIn(ExperimentalTextApi::class)

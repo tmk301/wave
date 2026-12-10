@@ -17,7 +17,8 @@ import org.junit.Test
 class TogetherInviteTest {
     @Test fun readsAppLinks() {
         assertEquals(RoomInvite("ABC123", "https://together.example.com"),
-            TogetherInvite.parse("melo://together/abc123?server=https%3A%2F%2Ftogether.example.com"))
+            TogetherInvite.parse("wave://together/abc123?server=https%3A%2F%2Ftogether.example.com"))
+        assertEquals(RoomInvite("ABC123"), TogetherInvite.parse("wave://together/ABC123"))
         assertEquals(RoomInvite("ABC123"), TogetherInvite.parse("melo://together/ABC123"))
     }
 

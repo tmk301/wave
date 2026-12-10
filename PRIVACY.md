@@ -1,28 +1,20 @@
-# Melo Privacy Policy
+# Wave Privacy Policy
 
-Last updated: December 2, 2026
+Last updated: December 10, 2026
 
-Melo has no account system of its own and no advertising SDK. It talks directly to the music services you use. This page lists everything the app sends, and where.
+Wave has no account system of its own and no advertising SDK. It talks directly to the music services you use. This page lists everything the app can send, and where.
 
-## Usage analytics (off unless you agree)
+## Usage analytics and crash reports (disabled in default source builds)
 
-On first launch Melo asks whether you want to share anonymous playback statistics. Analytics stays off unless you choose **Agree and continue**, and you can change your answer anytime in **Settings → Privacy**.
+Firebase Analytics and Firebase Crashlytics are only compiled in if a build explicitly includes `app/google-services.json`. Default builds of Wave from this repository do not include Firebase configuration and send no analytics or crash reports.
 
-When it is on, Melo sends four events to Firebase Analytics: a playback start, the time the player reported playing, buffering time, and a playback error category. Each event names the catalog it came from, such as Spotify or YouTube Music. Firebase also automatically receives app-lifecycle and engagement signals, a per-install app-instance identifier, app and Android version details, and basic device information. Google Analytics may infer a broad region, such as a country, from network information.
+When a build is compiled with Firebase:
+- **Usage analytics** stays off unless you choose **Agree and continue** on first launch, and can be changed anytime in **Settings → Privacy**. No track titles, artists, track IDs, searches, playlists or account details are sent.
+- **Crash reports** can be turned off anytime in **Settings → Privacy → Send crash reports**. Reports contain only the error stack trace and basic device/version metadata, never account details or listening history.
 
-Melo never sends account details, cookies, track or artist names, track IDs, searches, playlists, queue contents or listening history to Firebase. Automatic screen-view reporting, Android Advertising ID collection and ad-personalization signals are disabled. Turning analytics off stops future collection. Data already sent remains subject to Firebase/Google Analytics retention. See [Google’s privacy information](https://policies.google.com/privacy) and [Firebase’s Android data disclosure](https://firebase.google.com/docs/android/play-data-disclosure).
+## Live listener count (off by default)
 
-## Crash reports (on unless you turn them off)
-
-So that crashes get found and fixed, Melo sends crash reports to Firebase Crashlytics. This is on by default, including for existing installs, and you can turn it off anytime in **Settings → Privacy → Send crash reports**. Turning it off stops future reports and deletes any report not yet sent.
-
-A report holds the error and its stack trace, the app version, the device model and manufacturer, the Android version, and basic device state at the time (such as free memory and storage, and orientation). Crashlytics adds a random per-install identifier so the same crash on one device is counted once. Melo also reports a few handled failures, such as a track YouTube refuses to play or a request YouTube rejects as malformed, with any web address or track id removed from the message first.
-
-Crash reports never include account details, cookies, track or artist names, searches, playlists or listening history, and Melo sets no user identifier. Reports are used only to fix bugs. The legal basis is Melo's legitimate interest in keeping the app working, balanced by this minimal data and the setting to turn it off. Crashlytics keeps reports for 90 days. See [Firebase’s privacy information](https://firebase.google.com/support/privacy).
-
-## Live listener count
-
-Separately from analytics, Melo tells `api.melo.aarushsagar.com` when you are using it, for a public count of how many people are listening right now. While Melo is on screen or playing music, including in the background, it sends a random installation ID and the platform (Android) about every five minutes. It sends a closing signal once you have left the app and the music has stopped. Installation IDs are HMAC-hashed on the server, and only the hash, the platform and the time of the last signal are kept. They are deleted when the closing signal arrives, or 90 seconds after a missed signal. Public stats contain counts only. Nothing about you or your music is sent, so this runs whether analytics is on or off. Builds made from source without a stats endpoint send nothing.
+Wave defaults to an empty `meloStatsEndpoint` and sends no presence pings unless explicitly configured at build time (`-PmeloStatsEndpoint=https://<host>/api/presence`).
 
 ## What the app sends, and to whom
 
@@ -41,7 +33,7 @@ Separately from analytics, Melo tells `api.melo.aarushsagar.com` when you are us
 | JioSaavn (`www.jiosaavn.com`) | Search text, title and artist | Only if JioSaavn search is turned on |
 | LibriVox / Internet Archive (`archive.org`) | Search text and audiobook ids | Browsing and playing audiobooks |
 | Add-on servers you install | Search text, the title, artist, album and duration of a track, and any token in the add-on’s own address | Only for add-ons you add yourself. Each add-on’s own privacy policy applies. |
-| GitHub (`api.github.com`, `github.com`) | A request for the list of releases | Checking for updates and downloading them |
+| GitHub (`api.github.com`, `github.com`) | A request for the list of releases in `tmk301/wave` | Checking for updates and downloading them |
 | GitHub (`github.com` release downloads) | A request for AutoMix’s two analysis models, no personal data | Once, when you turn AutoMix on or choose Download in its settings |
 
 Spotify receives a description of the device when the app registers (screen size, Android version, model, brand, manufacturer, volume steps, installer package), as it does from the official app. See [`protocol/02-client-token.md`](protocol/02-client-token.md). Your Spotify credentials are only sent to Spotify’s login service. Audio CDNs never receive them.
@@ -70,6 +62,6 @@ Sign out (Settings → Accounts) erases the Spotify credential and stops playbac
 | Modify audio settings | Equalizer, bit-perfect USB output and audio routing |
 | Bluetooth, nearby Wi-Fi devices, Wi-Fi multicast, location (Android 12 and older only) | Find Cast devices and audio outputs. Location is never read; older Android versions require it for device scans. |
 | Read audio / storage | Play local files |
-| Install packages | Install a Melo update you chose to download |
+| Install packages | Install a Wave update you chose to download |
 
-Questions or corrections? [Open an issue in the Melo repository](https://github.com/aarush-io/melo/issues).
+Questions or corrections? [Open an issue in the Wave repository](https://github.com/tmk301/wave/issues).

@@ -22,6 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Melo"
+rootProject.name = "Wave"
 include(":app")
 include(":sharedUi")

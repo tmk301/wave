@@ -39,15 +39,15 @@ enum class AppIcon(
 ) {
     MINT(
         "LauncherMint", R.drawable.app_icon_preview, R.string.app_icon_mint,
-        markDark = Color(0xFFCBE4D8) to Color(0xFF8FE3BC),
-        markLight = Color(0xFF3F9E7A) to Color(0xFF1C8A5E),
-        ambient = Color(0xFF8FE3BC),
+        markDark = Color(0xFFCDEFEA) to Color(0xFF14B8A6),
+        markLight = Color(0xFF14B8A6) to Color(0xFF0B3C5D),
+        ambient = Color(0xFF14B8A6),
     ),
     ICE(
         "LauncherIce", R.drawable.app_icon_preview_ice, R.string.app_icon_ice,
-        markDark = Color(0xFFD0E3F1) to Color(0xFF80BDEB),
-        markLight = Color(0xFF4A86BD) to Color(0xFF1F6DB3),
-        ambient = Color(0xFF3B8EEB),
+        markDark = Color(0xFF93C5FD) to Color(0xFF1565C0),
+        markLight = Color(0xFF1565C0) to Color(0xFF0B3C5D),
+        ambient = Color(0xFF1565C0),
     ),
     AMETHYST(
         "LauncherAmethyst", R.drawable.app_icon_preview_amethyst, R.string.app_icon_amethyst,
@@ -57,15 +57,15 @@ enum class AppIcon(
     ),
     EMERALD(
         "LauncherEmerald", R.drawable.app_icon_preview_emerald, R.string.app_icon_emerald,
-        markDark = Color(0xFF6FD3A2) to Color(0xFF2DB774),
-        markLight = Color(0xFF207C52) to Color(0xFF199559),
-        ambient = Color(0xFF1F9E62),
+        markDark = Color(0xFF5EEAD4) to Color(0xFF14B8A6),
+        markLight = Color(0xFF14B8A6) to Color(0xFF0F766E),
+        ambient = Color(0xFF14B8A6),
     ),
     MONO(
         "LauncherMono", R.drawable.app_icon_preview_mono, R.string.app_icon_mono,
-        markDark = Color(0xFFFFFFFF) to Color(0xFFE4E4E6),
-        markLight = Color(0xFF2A2A2D) to Color(0xFF0B0B0C),
-        ambient = Color(0xFF7D8594),
+        markDark = Color(0xFFFFFFFF) to Color(0xFFCDEFEA),
+        markLight = Color(0xFF0B3C5D) to Color(0xFF0E1416),
+        ambient = Color(0xFF648894),
     );
 
     private fun component(context: Context) = ComponentName(context.packageName, "in.melo.$entry")

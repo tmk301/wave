@@ -30,7 +30,7 @@
     <string name="scrobbling_api_key">API key</string>
     <string name="scrobbling_api_secret">Shared secret</string>
     <string name="scrobbling_key_needed">%1$s needs an API key of your own. Create one on its website and paste it here.</string>
-    <string name="scrobbling_key_optional">Optional: use your own %1$s API key instead of Melo’s.</string>
+    <string name="scrobbling_key_optional">Optional: use your own %1$s API key instead of Wave’s.</string>
     <string name="scrobbling_key_required">An API key and shared secret are required for this service.</string>
     <string name="scrobbling_use_own_key">Use my own API key</string>
     <string name="scrobbling_get_key">Get an API key</string>
@@ -39,15 +39,15 @@
     <string name="scrobbling_sign_in_failed">Couldn’t sign in. Check your details and connection.</string>
     <string name="scrobbling_wrong_login">Wrong username or password.</string>
     <string name="scrobbling_web_connect">Open %1$s</string>
-    <string name="scrobbling_web_message">Melo opens %1$s in your browser. Tap Allow there, then come back to Melo. No password needed.</string>
-    <string name="scrobbling_web_waiting">Waiting for approval… Tap Allow on %1$s in your browser, then come back to Melo.</string>
+    <string name="scrobbling_web_message">Wave opens %1$s in your browser. Tap Allow there, then come back to Wave. No password needed.</string>
+    <string name="scrobbling_web_waiting">Waiting for approval… Tap Allow on %1$s in your browser, then come back to Wave.</string>
     <string name="scrobbling_web_open_again">Open %1$s again</string>
     <string name="scrobbling_web_finish">Finish sign-in</string>
     <string name="scrobbling_web_checking">Checking…</string>
-    <string name="scrobbling_web_not_approved">Melo isn’t allowed yet. Tap Allow on %1$s, then tap Finish sign-in.</string>
+    <string name="scrobbling_web_not_approved">Wave isn’t allowed yet. Tap Allow on %1$s, then tap Finish sign-in.</string>
     <string name="scrobbling_web_expired">That sign-in request expired or was declined. Please start again.</string>
     <string name="scrobbling_no_browser">No browser found to open the page.</string>
     <string name="scrobbling_other_ways">Other ways to sign in</string>
     <string name="scrobbling_other_ways_hide">Hide other ways to sign in</string>
-    <string name="scrobbling_token_message_auto">Tap Get my token and copy your user token from the ListenBrainz settings page. When you come back, Melo picks it up from the clipboard, or paste it below. It stays encrypted on this device.</string>
+    <string name="scrobbling_token_message_auto">Tap Get my token and copy your user token from the ListenBrainz settings page. When you come back, Wave picks it up from the clipboard, or paste it below. It stays encrypted on this device.</string>
 </resources>

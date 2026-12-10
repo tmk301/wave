@@ -100,10 +100,6 @@ internal class AppUpdater private constructor(context: Context) {
 
     private suspend fun showNotesAfterUpgrade() {
         val installedVersion = BuildConfig.VERSION_NAME
-        if (preferences.getString(KEY_PENDING_COMMUNITY_INVITE, null) == installedVersion) {
-            mutable.value = UpdateState.CommunityInvite
-            return
-        }
         val previous = preferences.getString("seen_version", null)
         if (previous == null) {
             preferences.edit().putString("seen_version", installedVersion).apply()
@@ -114,11 +110,7 @@ internal class AppUpdater private constructor(context: Context) {
         if (release != null && release.notes.isNotBlank()) {
             mutable.value = UpdateState.Notes(release)
         } else {
-            preferences.edit()
-                .putString("seen_version", installedVersion)
-                .putString(KEY_PENDING_COMMUNITY_INVITE, installedVersion)
-                .apply()
-            mutable.value = UpdateState.CommunityInvite
+            preferences.edit().putString("seen_version", installedVersion).apply()
         }
     }
 
@@ -153,7 +145,7 @@ internal class AppUpdater private constructor(context: Context) {
             try {
                 val file = withContext(Dispatchers.IO) {
                     directory.listFiles()?.forEach { it.delete() }
-                    val target = File.createTempFile("melo-", ".apk", directory)
+                    val target = File.createTempFile("wave-", ".apk", directory)
                     val call = client.newCall(request(asset.url).build())
                     try {
                         activeCall.set(call)
@@ -238,17 +230,9 @@ internal class AppUpdater private constructor(context: Context) {
     }
 
     fun dismiss() {
-        when (val current = mutable.value) {
+        when (mutable.value) {
             is UpdateState.Notes -> {
-                preferences.edit()
-                    .putString("seen_version", BuildConfig.VERSION_NAME)
-                    .putString(KEY_PENDING_COMMUNITY_INVITE, BuildConfig.VERSION_NAME)
-                    .apply()
-                mutable.value = UpdateState.CommunityInvite
-                return
-            }
-            UpdateState.CommunityInvite -> {
-                preferences.edit().remove(KEY_PENDING_COMMUNITY_INVITE).apply()
+                preferences.edit().putString("seen_version", BuildConfig.VERSION_NAME).apply()
             }
             else -> Unit
         }
@@ -274,11 +258,10 @@ internal class AppUpdater private constructor(context: Context) {
     }
 
     private fun request(url: String) = Request.Builder().url(url)
-        .header("User-Agent", "Melo/${BuildConfig.VERSION_NAME}")
+        .header("User-Agent", "Wave/${BuildConfig.VERSION_NAME}")
 
     companion object {
         private const val MAX_APK_BYTES = 512L * 1024 * 1024
-        private const val KEY_PENDING_COMMUNITY_INVITE = "pending_community_invite_version"
         @Volatile private var instance: AppUpdater? = null
         fun get(context: Context): AppUpdater = instance ?: synchronized(this) {
             instance ?: AppUpdater(context).also { instance = it }

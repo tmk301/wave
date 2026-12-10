@@ -5,7 +5,7 @@
     <string name="discord_sign_in_title">Accedi a Discord</string>
     <string name="discord_enter_token_instead">Inserisci invece un token</string>
     <string name="discord_enter_token_instead_subtitle">Usa questa opzione se la pagina di accesso non si carica</string>
-    <string name="discord_sign_in_footer">L\’accesso apre la pagina di login di Discord. Nulla viene digitato in Melo.</string>
+    <string name="discord_sign_in_footer">L\’accesso apre la pagina di login di Discord. Nulla viene digitato in Wave.</string>
     <string name="discord_token_warning">Discord non offre un\’API che permetta alle app di impostare la tua presenza, quindi questa funzione accede con il tuo account e usa il protocollo di Discord. Il tuo token rimane crittografato su questo dispositivo e viene inviato solo a Discord. Garantisce l\’accesso completo al tuo account e l\’automazione dell\’account viola i termini di Discord. Usalo solo se accetti questo rischio.</string>
     <string name="discord_rich_presence">Rich Presence</string>
     <string name="discord_presence_footer">La scheda si aggiorna quando cambia il brano, la posizione o lo stato di riproduzione. Scompare quando la riproduzione si ferma.</string>

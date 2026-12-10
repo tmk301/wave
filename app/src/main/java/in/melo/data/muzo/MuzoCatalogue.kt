@@ -116,7 +116,7 @@ object MuzoCatalogue {
         val body = JSONObject().put("ids", JSONArray(ids)).toString().toRequestBody("application/json".toMediaType())
         val request = Request.Builder().url(ENDPOINT).post(body)
             .header("Accept", "application/json")
-            .header("User-Agent", "Melo")
+            .header("User-Agent", "Wave")
             .build()
         return runCatching {
             client.newCall(request).execute().use { response ->

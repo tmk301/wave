@@ -58,7 +58,7 @@ object LyricsTranslation {
 
     private const val ENDPOINT = "https://translate.googleapis.com/translate_a/single"
     private const val INPUT_TOOLS_ENDPOINT = "https://inputtools.google.com/request"
-    private const val USER_AGENT = "Melo"
+    private const val USER_AGENT = "Wave"
     private const val CACHE_VERSION = 3
     /** A song rarely has more lines the translator skipped; past this, the rest stay as they are. */
     private const val MAX_LINE_RETRIES = 24

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Melo Together: rooms, invites and Tap to Listen. -->
 <resources>
-    <string name="together_title">Melo Together</string>
+    <string name="together_title">Wave Together</string>
     <string name="together_intro">Écoutez en même temps que vos amis. L’hôte choisit la musique et tout le monde entend le même instant.</string>
     <string name="together_tile_subtitle">Écouter en même temps sur d’autres téléphones</string>
     <string name="together_start_title">Créer un salon</string>
@@ -32,10 +32,10 @@
     <string name="together_is_discoverable">Visible</string>
     <string name="together_is_private">Privé : seulement avec le lien</string>
     <string name="together_share_link">Partager le lien</string>
-    <string name="together_share_text">Écoute avec moi sur Melo : %1$s
+    <string name="together_share_text">Écoute avec moi sur Wave : %1$s
 %2$s</string>
     <string name="together_tap_to_share">Partager par contact</string>
-    <string name="together_tap_hint">Approchez le dos d’un autre téléphone de celui-ci. Le salon s’ouvre dans Melo, ou la page d’invitation dans son navigateur.</string>
+    <string name="together_tap_hint">Approchez le dos d’un autre téléphone de celui-ci. Le salon s’ouvre dans Wave, ou la page d’invitation dans son navigateur.</string>
     <string name="together_nfc_off">Activez le NFC dans les réglages du téléphone pour partager par contact.</string>
     <string name="together_nfc_no_hce">Ce téléphone ne peut pas servir de tag NFC. Partagez plutôt le lien.</string>
     <string name="together_write_tag">Écrire sur un tag NFC</string>
@@ -55,7 +55,7 @@
     <string name="together_remove">Retirer</string>
     <string name="together_up_next">À suivre</string>
     <string name="together_queue_host_note">C’est votre file d’attente. Les changements arrivent chez tout le monde.</string>
-    <string name="together_queue_guest_note">Utilisez Ajouter à la file n’importe où dans Melo pour ajouter un titre ici.</string>
+    <string name="together_queue_guest_note">Utilisez Ajouter à la file n’importe où dans Wave pour ajouter un titre ici.</string>
     <string name="together_queue_closed_note">Seul l’hôte ajoute des titres dans ce salon.</string>
     <string name="together_queue_empty">Rien dans la file pour l’instant.</string>
     <string name="together_move_up">Monter</string>
@@ -72,7 +72,7 @@
     <string name="together_room_ended">L’hôte a fermé le salon.</string>
     <string name="together_removed">L’hôte vous a retiré du salon.</string>
     <string name="together_room_gone">Ce salon n’est plus ouvert.</string>
-    <string name="together_nfc_service">Lien de salon Melo Together</string>
+    <string name="together_nfc_service">Lien de salon Wave Together</string>
     <plurals name="together_invite_summary">
         <item quantity="one">Animé par %1$s · %2$d à l’écoute</item>
         <item quantity="other">Animé par %1$s · %2$d à l’écoute</item>

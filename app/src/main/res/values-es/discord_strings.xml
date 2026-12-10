@@ -5,7 +5,7 @@
     <string name="discord_sign_in_title">Iniciar sesión en Discord</string>
     <string name="discord_enter_token_instead">Introducir un token en su lugar</string>
     <string name="discord_enter_token_instead_subtitle">Úsalo si no carga la página de inicio de sesión</string>
-    <string name="discord_sign_in_footer">Al iniciar sesión se abre la página de acceso de Discord. No se escribe nada en Melo.</string>
+    <string name="discord_sign_in_footer">Al iniciar sesión se abre la página de acceso de Discord. No se escribe nada en Wave.</string>
     <string name="discord_token_warning">Discord no ofrece una API que permita a las apps mostrar tu presencia, por lo que esta función inicia sesión con tu cuenta y usa el protocolo de Discord. Tu token permanece cifrado en este dispositivo y solo se envía a Discord. Da acceso completo a tu cuenta y la automatización infringe las condiciones de Discord. Úsalo solo si aceptas ese riesgo.</string>
     <string name="discord_rich_presence">Rich Presence</string>
     <string name="discord_presence_footer">La tarjeta se actualiza cuando cambia la canción, la posición o el estado de reproducción. Se borra al detener la reproducción.</string>

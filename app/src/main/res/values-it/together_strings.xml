@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Melo Together: rooms, invites and Tap to Listen. -->
 <resources>
-    <string name="together_title">Melo Together</string>
+    <string name="together_title">Wave Together</string>
     <string name="together_intro">Ascolta in sincronia con gli amici. L’host sceglie la musica e tutti sentono lo stesso momento.</string>
     <string name="together_tile_subtitle">Ascolta in sincronia su altri telefoni</string>
     <string name="together_start_title">Crea una stanza</string>
@@ -32,10 +32,10 @@
     <string name="together_is_discoverable">Visibile</string>
     <string name="together_is_private">Privata: solo con il link</string>
     <string name="together_share_link">Condividi link</string>
-    <string name="together_share_text">Ascolta con me su Melo: %1$s
+    <string name="together_share_text">Ascolta con me su Wave: %1$s
 %2$s</string>
     <string name="together_tap_to_share">Condividi al tocco</string>
-    <string name="together_tap_hint">Avvicina il retro di un altro telefono a questo. Si apre la stanza in Melo, o la pagina di invito nel browser.</string>
+    <string name="together_tap_hint">Avvicina il retro di un altro telefono a questo. Si apre la stanza in Wave, o la pagina di invito nel browser.</string>
     <string name="together_nfc_off">Attiva l’NFC nelle impostazioni del telefono per condividere al tocco.</string>
     <string name="together_nfc_no_hce">Questo telefono non può fare da tag NFC. Condividi il link.</string>
     <string name="together_write_tag">Scrivi su un tag NFC</string>
@@ -55,7 +55,7 @@
     <string name="together_remove">Rimuovi</string>
     <string name="together_up_next">A seguire</string>
     <string name="together_queue_host_note">Questa è la tua coda. Le modifiche arrivano a tutti.</string>
-    <string name="together_queue_guest_note">Usa Aggiungi alla coda ovunque in Melo per aggiungere un brano qui.</string>
+    <string name="together_queue_guest_note">Usa Aggiungi alla coda ovunque in Wave per aggiungere un brano qui.</string>
     <string name="together_queue_closed_note">In questa stanza solo l’host aggiunge brani.</string>
     <string name="together_queue_empty">Ancora niente in coda.</string>
     <string name="together_move_up">Sposta su</string>
@@ -72,7 +72,7 @@
     <string name="together_room_ended">L’host ha chiuso la stanza.</string>
     <string name="together_removed">L’host ti ha rimosso dalla stanza.</string>
     <string name="together_room_gone">Quella stanza non è più aperta.</string>
-    <string name="together_nfc_service">Link della stanza Melo Together</string>
+    <string name="together_nfc_service">Link della stanza Wave Together</string>
     <plurals name="together_invite_summary">
         <item quantity="one">Host: %1$s · %2$d in ascolto</item>
         <item quantity="other">Host: %1$s · %2$d in ascolto</item>

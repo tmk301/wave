@@ -70,7 +70,7 @@ object ListenBrainz {
         val releasePart = album?.takeIf { it.isNotBlank() }?.let { "\"release_name\":\"${escapeJson(it)}\"," }.orEmpty()
         return "\"track_metadata\":{\"artist_name\":\"${escapeJson(artist)}\"," +
             "\"track_name\":\"${escapeJson(track)}\",$releasePart\"additional_info\":{" +
-            "$durationPart$extra\"media_player\":\"Melo\",\"submission_client\":\"Melo\"}}"
+            "$durationPart$extra\"media_player\":\"Wave\",\"submission_client\":\"Wave\"}}"
     }
 
     private suspend fun post(token: String, bodyJson: String, label: String): Int = withContext(Dispatchers.IO) {

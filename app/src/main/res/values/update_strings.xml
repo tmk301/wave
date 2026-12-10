@@ -15,12 +15,12 @@
     <string name="update_downloaded">%1$s MB downloaded</string>
     <string name="update_ready">Ready to install</string>
     <string name="update_install">Install</string>
-    <string name="update_install_description">Android will ask you to confirm the update. If prompted, allow Melo to install apps and return here to continue.</string>
+    <string name="update_install_description">Android will ask you to confirm the update. If prompted, allow Wave to install apps and return here to continue.</string>
     <string name="update_failed_title">Update unavailable</string>
     <string name="update_check_failed">Could not check for updates. Try again or open the release page.</string>
     <string name="update_download_failed">The update could not be downloaded or verified. Try again or open the release page.</string>
     <string name="update_current_title">Up to date</string>
-    <string name="update_current_description">Melo %1$s. No newer version is available.</string>
+    <string name="update_current_description">Wave %1$s. No newer version is available.</string>
     <string name="update_now">Update now</string>
     <string name="update_not_today">Not today</string>
     <string name="update_eyebrow_new">New version</string>
@@ -30,9 +30,4 @@
     <string name="update_progress_of">%1$s of %2$s MB</string>
     <string name="update_notes_subtitle">Here’s what changed in this version.</string>
     <string name="update_continue">Continue</string>
-    <string name="community_invite_eyebrow">Community</string>
-    <string name="community_invite_title">Join the Melo community</string>
-    <string name="community_invite_message">Thanks for updating Melo. Join us on Discord to share feedback, get help, and stay in the loop.</string>
-    <string name="community_invite_join">Join Discord</string>
-    <string name="community_invite_later">Maybe later</string>
 </resources>

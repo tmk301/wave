@@ -15,12 +15,12 @@
     <string name="update_downloaded">%1$s MB baixados</string>
     <string name="update_ready">Pronta para instalar</string>
     <string name="update_install">Instalar</string>
-    <string name="update_install_description">O Android pedirá que você confirme a atualização. Se solicitado, permita que o Melo instale aplicativos e volte aqui para continuar.</string>
+    <string name="update_install_description">O Android pedirá que você confirme a atualização. Se solicitado, permita que o Wave instale aplicativos e volte aqui para continuar.</string>
     <string name="update_failed_title">Atualização indisponível</string>
     <string name="update_check_failed">Não foi possível verificar atualizações. Tente novamente ou abra a página da versão.</string>
     <string name="update_download_failed">Não foi possível baixar ou verificar a atualização. Tente novamente ou abra a página da versão.</string>
     <string name="update_current_title">Atualizado</string>
-    <string name="update_current_description">Melo %1$s. Nenhuma versão mais recente está disponível.</string>
+    <string name="update_current_description">Wave %1$s. Nenhuma versão mais recente está disponível.</string>
     <string name="update_now">Atualizar agora</string>
     <string name="update_not_today">Hoje não</string>
     <string name="update_eyebrow_new">Nova versão</string>
@@ -30,9 +30,4 @@
     <string name="update_progress_of">%1$s de %2$s MB</string>
     <string name="update_notes_subtitle">Veja o que mudou nesta versão.</string>
     <string name="update_continue">Continuar</string>
-    <string name="community_invite_eyebrow">Comunidade</string>
-    <string name="community_invite_title">Junte-se à comunidade do Melo</string>
-    <string name="community_invite_message">Obrigado por atualizar o Melo. Junte-se a nós no Discord para compartilhar feedback, obter ajuda e ficar por dentro das novidades.</string>
-    <string name="community_invite_join">Entrar no Discord</string>
-    <string name="community_invite_later">Talvez depois</string>
 </resources>

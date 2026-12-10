@@ -314,13 +314,6 @@ private fun AboutSection(navController: NavHostController, withDiagnostics: Bool
         CategoryRow(stringResource(R.string.update_settings_title),
             stringResource(R.string.update_installed, `in`.melo.BuildConfig.VERSION_NAME),
             MeloIcons.Download) { `in`.melo.update.AppUpdater.get(context).check(manual = true) }
-        CategoryRow(stringResource(R.string.settings_discord_title), stringResource(R.string.settings_discord_subtitle),
-            MeloIcons.Forum) {
-            runCatching {
-                context.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW,
-                    android.net.Uri.parse("https://discord.gg/h3Hzk4seXj")))
-            }
-        }
         if (withDiagnostics) CategoryRow(stringResource(R.string.diagnostics_title), stringResource(R.string.diagnostics_subtitle),
             MeloIcons.BugReport) { navController.navigateSafely(Screen.SettingsCategory.createRoute("diagnostics")) }
     }
@@ -892,7 +885,7 @@ private fun DiagnosticsSettings(model: MeloModel, navController: NavHostControll
             onPrimaryAction = {
                 val text = report ?: return@ActionSettingsItem
                 val send = android.content.Intent(android.content.Intent.ACTION_SEND).setType("text/plain")
-                    .putExtra(android.content.Intent.EXTRA_SUBJECT, "Melo diagnostic report")
+                    .putExtra(android.content.Intent.EXTRA_SUBJECT, "Wave diagnostic report")
                     .putExtra(android.content.Intent.EXTRA_TEXT, text)
                 context.startActivity(android.content.Intent.createChooser(send, chooser))
             },
@@ -900,7 +893,7 @@ private fun DiagnosticsSettings(model: MeloModel, navController: NavHostControll
             onSecondaryAction = {
                 val text = report ?: return@ActionSettingsItem
                 context.getSystemService(android.content.ClipboardManager::class.java)
-                    ?.setPrimaryClip(android.content.ClipData.newPlainText("Melo diagnostic report", text))
+                    ?.setPrimaryClip(android.content.ClipData.newPlainText("Wave diagnostic report", text))
                 Toast.makeText(context, copied, Toast.LENGTH_SHORT).show()
             },
             enabled = report != null,

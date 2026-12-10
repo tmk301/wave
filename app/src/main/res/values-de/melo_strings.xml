@@ -2,11 +2,11 @@
     <string name="melo_discover">Musik entdecken</string>
     <string name="melo_intro">Gemacht zum Hören.</string>
     <string name="melo_intro_sources">Spotify. YouTube Music. Deine Dateien.\nAlles an einem ruhigen Ort.</string>
-    <string name="melo_updates_unavailable">Melo-Updates sind für diesen Build nicht konfiguriert.</string>
+    <string name="melo_updates_unavailable">Wave-Updates sind für diesen Build nicht konfiguriert.</string>
     <string name="melo_previous">Vorheriger Titel</string>
     <string name="melo_next">Nächster Titel</string>
     <string name="melo_pause">Pause</string>
-    <string name="melo_player_description">Melo-Player: %1$s</string>
+    <string name="melo_player_description">Wave-Player: %1$s</string>
     <string name="melo_home_compact_title">Jetzt hören</string>
     <string name="melo_preparing">Wiedergabe wird vorbereitet…</string>
     <string name="melo_loading_library">Deine Musik wird geladen…</string>

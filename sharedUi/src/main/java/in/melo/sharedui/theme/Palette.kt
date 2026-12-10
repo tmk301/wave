@@ -12,34 +12,58 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 
-/** The accent a fresh install starts with; the user can change it. */
-val DefaultAccent = Color(0xFF8FE3BC)
+/** Wave brand tokens. */
+val WaveNavy = Color(0xFF0B3C5D)
+val WaveOcean = Color(0xFF1565C0)
+val WaveTeal = Color(0xFF14B8A6)
+val WaveMintIndicator = Color(0xFFCDEFEA)
+val WaveLightBackground = Color(0xFFF6FAFB)
+val WaveDarkBackground = Color(0xFF0E1416)
 
-/** The Light theme's page: a soft grey rather than white, so cards and sheets still stand off it. */
-val LightBackground = Color(0xFFEDEDED)
+/** The accent a fresh install starts with; the user can change it. */
+val DefaultAccent = WaveTeal
+
+/** The Light theme's page: Wave's cool off-white canvas so pure white cards lift cleanly off it. */
+val LightBackground = WaveLightBackground
 
 val DarkPalette: ColorScheme = darkColorScheme(
-    primary = Color.White,
-    onPrimary = Color.Black,
-    background = Color.Black,
-    onBackground = Color.White,
-    surface = Color(0xFF0D0D0F),
-    onSurface = Color.White,
-    surfaceVariant = Color(0xFF1C1C1E),
-    onSurfaceVariant = Color(0xFF8E8E93),
-    outline = Color(0xFF2C2C2E),
+    primary = WaveTeal,
+    onPrimary = Color(0xFF062421),
+    primaryContainer = WaveNavy,
+    onPrimaryContainer = WaveMintIndicator,
+    secondary = Color(0xFF4EA1F3),
+    onSecondary = Color(0xFF051C33),
+    secondaryContainer = Color(0xFF0F3047),
+    onSecondaryContainer = WaveMintIndicator,
+    tertiary = WaveMintIndicator,
+    onTertiary = WaveNavy,
+    background = WaveDarkBackground,
+    onBackground = Color(0xFFF1F8F9),
+    surface = Color(0xFF141D21),
+    onSurface = Color(0xFFF1F8F9),
+    surfaceVariant = Color(0xFF1B272C),
+    onSurfaceVariant = Color(0xFF96B0B8),
+    outline = Color(0xFF395059),
 )
 
 val LightPalette: ColorScheme = lightColorScheme(
-    primary = Color.Black,
+    primary = WaveNavy,
     onPrimary = Color.White,
+    primaryContainer = WaveMintIndicator,
+    onPrimaryContainer = WaveNavy,
+    secondary = WaveOcean,
+    onSecondary = Color.White,
+    secondaryContainer = WaveMintIndicator,
+    onSecondaryContainer = WaveNavy,
+    tertiary = WaveTeal,
+    onTertiary = Color.White,
     background = LightBackground,
-    onBackground = Color.Black,
-    surface = Color(0xFFF7F7F9),
-    onSurface = Color.Black,
-    surfaceVariant = Color(0xFFF2F2F7),
-    onSurfaceVariant = Color(0xFF6E6E73),
-    outline = Color(0xFFE5E5EA),
+    onBackground = WaveNavy,
+    surface = Color.White,
+    onSurface = WaveNavy,
+    surfaceVariant = Color(0xFFEAF4F6),
+    onSurfaceVariant = Color(0xFF4A6B7C),
+    outline = Color(0xFFD5E6EA),
 )
 
 /** The Vibrant theme's page colour where the app is in it; null otherwise. */

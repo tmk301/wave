@@ -43,7 +43,7 @@ class UpdatePromptTest {
                 @Suppress("UNCHECKED_CAST")
                 val state = field.get(updater) as MutableStateFlow<UpdateState>
                 state.value = UpdateState.Available(GitHubRelease("v99.0.0", "## Added\n- Update fixture", GitHubRelease.LATEST_PAGE,
-                    ReleaseApk("Melo-v99.0.0.apk", "https://github.com/aarush-io/melo/releases/download/v99.0.0/Melo-v99.0.0.apk", 1024, null)))
+                    ReleaseApk("Wave-v99.0.0.apk", "https://github.com/tmk301/wave/releases/download/v99.0.0/Wave-v99.0.0.apk", 1024, null)))
             }
             // Compose exposes virtual nodes; its provider does not implement the platform's
             // findAccessibilityNodeInfosByText query. Walk the actual accessibility tree.

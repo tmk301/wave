@@ -26,7 +26,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import `in`.melo.R
-import `in`.melo.ui.theme.DotMatrixFamily
+import `in`.melo.ui.theme.MeloSans
+import androidx.compose.ui.text.font.FontWeight
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -57,8 +58,8 @@ fun MeloRecord(modifier: Modifier = Modifier) {
 
 @Composable
 fun MeloWordmark(modifier: Modifier = Modifier) {
-    Text(stringResource(R.string.app_name).uppercase(), modifier,
-        fontFamily = DotMatrixFamily, fontSize = 25.sp, letterSpacing = (-0.5).sp,
+    Text(stringResource(R.string.app_name), modifier,
+        fontFamily = MeloSans, fontWeight = FontWeight.Bold, fontSize = 24.sp, letterSpacing = (-0.5).sp,
         color = MaterialTheme.colorScheme.onSurface, maxLines = 1)
 }
 

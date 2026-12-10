@@ -208,7 +208,7 @@ class AddonClient(rawBaseUrl: String, private val pickedQuality: String? = null)
         private const val BACKOFF_CAP_MS = 8_000L
         private const val PROBE_QUERY = "music"
 
-        private val USER_AGENT = "Melo/${BuildConfig.VERSION_NAME}"
+        private val USER_AGENT = "Wave/${BuildConfig.VERSION_NAME}"
 
         internal val JSON = Json {
             isLenient = true

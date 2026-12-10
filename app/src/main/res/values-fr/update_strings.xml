@@ -15,12 +15,12 @@
     <string name="update_downloaded">%1$s Mo téléchargés</string>
     <string name="update_ready">Prête à installer</string>
     <string name="update_install">Installer</string>
-    <string name="update_install_description">Android vous demandera de confirmer la mise à jour. Si nécessaire, autorisez Melo à installer des applications et revenez ici pour continuer.</string>
+    <string name="update_install_description">Android vous demandera de confirmer la mise à jour. Si nécessaire, autorisez Wave à installer des applications et revenez ici pour continuer.</string>
     <string name="update_failed_title">Mise à jour indisponible</string>
     <string name="update_check_failed">Impossible de rechercher les mises à jour. Réessayez ou ouvrez la page de la version.</string>
     <string name="update_download_failed">Impossible de télécharger ou de vérifier la mise à jour. Réessayez ou ouvrez la page de la version.</string>
     <string name="update_current_title">Application à jour</string>
-    <string name="update_current_description">Melo %1$s. Aucune version plus récente n’est disponible.</string>
+    <string name="update_current_description">Wave %1$s. Aucune version plus récente n’est disponible.</string>
     <string name="update_now">Mettre à jour</string>
     <string name="update_not_today">Pas aujourd’hui</string>
     <string name="update_eyebrow_new">Nouvelle version</string>
@@ -30,9 +30,4 @@
     <string name="update_progress_of">%1$s sur %2$s Mo</string>
     <string name="update_notes_subtitle">Voici ce qui change dans cette version.</string>
     <string name="update_continue">Continuer</string>
-    <string name="community_invite_eyebrow">Communauté</string>
-    <string name="community_invite_title">Rejoignez la communauté Melo</string>
-    <string name="community_invite_message">Merci d’avoir mis Melo à jour. Rejoignez-nous sur Discord pour partager vos commentaires, obtenir de l’aide et suivre l’actualité.</string>
-    <string name="community_invite_join">Rejoindre Discord</string>
-    <string name="community_invite_later">Plus tard</string>
 </resources>

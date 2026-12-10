@@ -192,8 +192,8 @@ class MeloLaunchIris(context: Context) : View(context) {
     }
 
     private companion object {
-        /** Melo's window black, as the splash's background. */
-        val SPLASH_BLACK = Color.rgb(0x0B, 0x0B, 0x0B)
+        /** Wave's dark canvas, as the splash's background. */
+        val SPLASH_BLACK = Color.rgb(0x0E, 0x14, 0x16)
 
         /** The soft edge of the iris. */
         const val FEATHER_DP = 140f

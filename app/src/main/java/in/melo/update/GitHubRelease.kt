@@ -22,8 +22,8 @@ internal data class GitHubRelease(
         val REPOSITORY = BuildConfig.UPDATE_REPOSITORY
         val LATEST_PAGE = "https://github.com/$REPOSITORY/releases/latest"
         val API = "https://api.github.com/repos/$REPOSITORY/releases"
-        private const val TV_PREFIX = "Melo-TV-"
-        private const val ISLAND_PREFIX = "Melo-Island-"
+        private const val TV_PREFIX = "Wave-TV-"
+        private const val ISLAND_PREFIX = "Wave-Island-"
 
         fun parse(
             json: String,
@@ -54,7 +54,7 @@ internal data class GitHubRelease(
             val prefix = when {
                 tv -> TV_PREFIX
                 island -> ISLAND_PREFIX
-                else -> "Melo-"
+                else -> "Wave-"
             }
             val expected = "${prefix}v${Version.parse(tag)}.apk"
             val apk = apks.singleOrNull { it.name.equals(expected, ignoreCase = true) }

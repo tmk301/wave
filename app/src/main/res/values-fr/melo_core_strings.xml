@@ -248,7 +248,7 @@
     <string name="playlist_sort">Trier les titres</string>
     <string name="playlist_sort_reversed">Ordre inversé</string>
     <string name="offline_mode_title">Mode hors ligne</string>
-    <string name="offline_mode_description">Écouter les titres sur cet appareil et suspendre les connexions de Melo.</string>
+    <string name="offline_mode_description">Écouter les titres sur cet appareil et suspendre les connexions de Wave.</string>
     <string name="audio_cache_mobile">Précharger sur réseau mobile</string>
     <string name="audio_cache_mobile_description">Autoriser les morceaux complets sur une connexion facturée. Désactivé : seul le titre écouté est complété.</string>
     <string name="spotify_playlist_edit">Modifier la playlist Spotify</string>
@@ -298,7 +298,7 @@
     <string name="playlist_export_csv">Exporter en CSV</string>
     <string name="playlist_exported">Playlist exportée</string>
     <string name="playlist_import">Importer une playlist</string>
-    <string name="import_from_file">Fichier CSV exporté par Melo</string>
+    <string name="import_from_file">Fichier CSV exporté par Wave</string>
     <string name="import_from_folder">Dossier de l’appareil</string>
     <string name="import_from_link">Lien YouTube, YouTube Music ou Spotify</string>
     <string name="import_link_label">Lien de la playlist</string>
@@ -308,12 +308,12 @@
     <string name="import_no_tracks">Aucun morceau à importer.</string>
     <string name="import_folder_empty">Aucune musique dans ce dossier.</string>
     <string name="import_folder_unsupported">Choisissez un dossier du stockage de l’appareil ou de la carte SD.</string>
-    <string name="import_folder_permission">Melo a besoin d’accéder à la musique du téléphone pour lire un dossier.</string>
+    <string name="import_folder_permission">Wave a besoin d’accéder à la musique du téléphone pour lire un dossier.</string>
     <string name="import_unknown_link">Ce lien n’est pas une playlist YouTube, YouTube Music ou Spotify.</string>
-    <string name="spotify_link_unavailable">Melo n’a pas pu ouvrir ce lien Spotify.</string>
-    <string name="share_spotify_link">Ouvrir le lien Spotify dans Melo</string>
+    <string name="spotify_link_unavailable">Wave n’a pas pu ouvrir ce lien Spotify.</string>
+    <string name="share_spotify_link">Ouvrir le lien Spotify dans Wave</string>
     <string name="settings_spotify_links_title">Liens Spotify</string>
-    <string name="settings_spotify_links_subtitle">Gérer l’ouverture dans Melo des liens Spotify depuis les autres applications.</string>
+    <string name="settings_spotify_links_subtitle">Gérer l’ouverture dans Wave des liens Spotify depuis les autres applications.</string>
     <string name="import_default_name">Playlist importée</string>
     <string name="import_failed">Cette playlist n’a pas pu être importée.</string>
     <string name="settings_source_badges_title">Badges de provenance</string>
@@ -374,8 +374,8 @@
     <string name="history_title">Historique d’écoute</string>
     <string name="history_today">Aujourd’hui</string>
     <string name="history_yesterday">Hier</string>
-    <string name="history_empty">Les titres écoutés dans Melo, et ceux que Spotify signale depuis vos autres applications, apparaissent ici.</string>
-    <string name="history_clear">Effacer l’historique de Melo</string>
+    <string name="history_empty">Les titres écoutés dans Wave, et ceux que Spotify signale depuis vos autres applications, apparaissent ici.</string>
+    <string name="history_clear">Effacer l’historique de Wave</string>
     <string name="history_clear_message">Supprime les écoutes enregistrées sur cet appareil. L’historique de Spotify n’est pas modifié.</string>
     <string name="history_clear_confirm">Effacer</string>
     <string name="login_optional">Facultatif</string>
@@ -383,7 +383,7 @@
     <string name="action_ok">OK</string>
     <string name="settings_accounts_title">Comptes</string>
     <string name="google_connect_title">Connecter un compte Google</string>
-    <string name="google_connect_subtitle">Vos playlists YouTube Music dans Melo, synchronisées avec le compte.</string>
+    <string name="google_connect_subtitle">Vos playlists YouTube Music dans Wave, synchronisées avec le compte.</string>
     <string name="google_disconnect_title">Déconnecter le compte Google</string>
     <string name="google_disconnect_subtitle">Retire la session de cet appareil. Vos playlists restent sur YouTube Music.</string>
     <string name="google_signin_title">Compte Google</string>
@@ -489,10 +489,8 @@
     <string name="settings_search_sources_subtitle">Affichez la ligne de raccourcis des sources au-dessus des résultats. Touchez l’icône dans l’en-tête pour changer de source.</string>
     <string name="search_source_picker_cd">Recherche actuelle : %1$s. Touchez pour changer de source.</string>
     <string name="settings_privacy_title">Confidentialité</string>
-    <string name="settings_discord_title">Rejoindre le Discord de Melo</string>
-    <string name="settings_discord_subtitle">Échangez avec la communauté et recevez les nouveautés.</string>
     <string name="settings_analytics_title">Partager les données d’utilisation</string>
-    <string name="settings_analytics_subtitle">Partage les démarrages de lecture, le temps écoulé pendant que le lecteur indique une lecture active, la mise en mémoire tampon et les erreurs de lecture avec Firebase Analytics. Aucun titre, artiste, identifiant de piste, texte de recherche ni détail de compte n’est envoyé. Vous pouvez modifier ce réglage à tout moment. Par ailleurs, Melo indique toujours à son serveur quand l’app est ouverte ou en lecture, avec un simple identifiant aléatoire, pour le décompte public des auditeurs.</string>
+    <string name="settings_analytics_subtitle">Partage les démarrages de lecture, le temps écoulé pendant que le lecteur indique une lecture active, la mise en mémoire tampon et les erreurs de lecture avec Firebase Analytics. Aucun titre, artiste, identifiant de piste, texte de recherche ni détail de compte n’est envoyé. Vous pouvez modifier ce réglage à tout moment. Par ailleurs, Wave indique toujours à son serveur quand l’app est ouverte ou en lecture, avec un simple identifiant aléatoire, pour le décompte public des auditeurs.</string>
     <string name="privacy_policy_link">Politique de confidentialité</string>
     <string name="home_gradients_setting">Dégradés des illustrations</string>
     <string name="home_gradients_setting_subtitle">Ajoutez des dégradés subtils aux illustrations d’ambiance et aux cartes de recommandations de l’Accueil.</string>
@@ -511,7 +509,7 @@
     <string name="addons_tolerance">Tolérance de durée</string>
     <string name="addons_tolerance_value">%1$d s</string>
     <string name="addons_section">Vos modules, essayés dans cet ordre</string>
-    <string name="addons_footer">Si un module n’a pas un titre ou ne répond pas, Melo essaie le suivant. Faites glisser ≡ pour changer l’ordre. Les modules sont gérés par d’autres personnes ; Melo leur envoie ce que vous cherchez et écoutez, et ne lit jamais de flux protégés.</string>
+    <string name="addons_footer">Si un module n’a pas un titre ou ne répond pas, Wave essaie le suivant. Faites glisser ≡ pour changer l’ordre. Les modules sont gérés par d’autres personnes ; Wave leur envoie ce que vous cherchez et écoutez, et ne lit jamais de flux protégés.</string>
     <string name="addons_add">Ajouter un module</string>
     <string name="addons_add_subtitle">Collez son adresse</string>
     <string name="addons_add_message">Collez l’adresse du module. Elle se termine souvent par manifest.json. Gardez-la privée : elle peut contenir votre clé personnelle.</string>
@@ -534,7 +532,7 @@
     <string name="addons_needs_lossless_output">Uniquement avec une sortie filaire, USB ou HDMI</string>
     <string name="addons_no_downloads">Lecture seule : les téléchargements passent par la source suivante</string>
     <string name="addon_problem_not_an_addon">Cette adresse ne mène pas à un module.</string>
-    <string name="addon_problem_no_search">Ce module ne peut pas chercher, Melo ne peut donc pas l’utiliser.</string>
+    <string name="addon_problem_no_search">Ce module ne peut pas chercher, Wave ne peut donc pas l’utiliser.</string>
     <string name="addon_problem_no_manifest">Aucun module trouvé à cette adresse.</string>
     <string name="addon_problem_bad_address">Saisissez une adresse https:// complète.</string>
     <string name="addon_problem_empty">Le module a envoyé une réponse vide.</string>
@@ -588,9 +586,9 @@
     <string name="pipeline_route_usb">USB</string>
     <string name="pipeline_route_hdmi">HDMI</string>
     <string name="pipeline_route_other">Autre</string>
-    <string name="pipeline_direct_supported">Prise en charge (Melo passe par le mixeur)</string>
+    <string name="pipeline_direct_supported">Prise en charge (Wave passe par le mixeur)</string>
     <string name="pipeline_direct_unsupported">Non prise en charge</string>
-    <string name="pipeline_exact_yes">Oui, Melo ne modifie pas les échantillons décodés</string>
+    <string name="pipeline_exact_yes">Oui, Wave ne modifie pas les échantillons décodés</string>
     <string name="pipeline_exact_speed">Non — vitesse ou hauteur</string>
     <string name="pipeline_exact_normalization">Non — normalisation du volume</string>
     <string name="pipeline_exact_volume" formatted="false">Non — volume du lecteur sous 100 %</string>
@@ -598,11 +596,11 @@
     <string name="pipeline_exact_depth">Non — %1$d bits réduits à %2$d bits</string>
     <string name="pipeline_exact_resampled">Non — rééchantillonné</string>
     <string name="pipeline_exact_unknown">Inconnu tant que le titre n’a pas démarré</string>
-    <string name="pipeline_mixer_note">Le mixeur d’Android peut encore rééchantillonner après Melo.</string>
+    <string name="pipeline_mixer_note">Le mixeur d’Android peut encore rééchantillonner après Wave.</string>
     <string name="addons_jiosaavn_subtitle">Intégré. Cherche aussi sur JioSaavn et lit son AAC à 320 kbit/s quand aucun module n’a le titre. Il arrive qu’il trouve un autre enregistrement.</string>
     <string name="addons_muzo_subtitle">Intégré. FLAC sans perte depuis Muzo Data, avec votre propre clé API gratuite. Touchez pour l’ajouter.</string>
     <string name="addons_muzo_key_title">Clé API Muzo Data</string>
-    <string name="addons_muzo_key_message">Créez une clé gratuite dans la console Muzo Data et collez-la ici. Melo configure le module pour vous. La clé reste sur cet appareil et les recherches comptent dans son quota quotidien.</string>
+    <string name="addons_muzo_key_message">Créez une clé gratuite dans la console Muzo Data et collez-la ici. Wave configure le module pour vous. La clé reste sur cet appareil et les recherches comptent dans son quota quotidien.</string>
     <string name="addons_muzo_get_key">Obtenir une clé gratuite</string>
     <string name="addons_muzo_key_invalid">Une clé Muzo commence par muzo_. Copiez la clé entière depuis la console.</string>
     <string name="addons_muzo_key_rejected">Muzo Data a refusé cette clé</string>
@@ -667,9 +665,9 @@
     <string name="automix_overview_unavailable">Aucune transition AutoMix à venir</string>
     <string name="bit_perfect_output">Sortie bit-perfect</string>
     <string name="bit_perfect_bypassed_footer">La sortie bit-perfect est prête : l’égaliseur, la normalisation du volume, le fondu enchaîné, AutoMix et la vitesse de lecture sont donc contournés. Ils fonctionnent à nouveau quand le DAC est débranché ou que le mode est désactivé.</string>
-    <string name="bit_perfect_sheet_warning">Envoie le morceau au DAC sans modification. L’égaliseur, la normalisation du volume, le fondu enchaîné, AutoMix, la vitesse de lecture et le volume de Melo sont contournés.</string>
+    <string name="bit_perfect_sheet_warning">Envoie le morceau au DAC sans modification. L’égaliseur, la normalisation du volume, le fondu enchaîné, AutoMix, la vitesse de lecture et le volume de Wave sont contournés.</string>
     <string name="bit_perfect_mode_off">Désactivée</string>
-    <string name="bit_perfect_mode_off_subtitle">Le son passe par le mixeur d’Android et les effets de Melo.</string>
+    <string name="bit_perfect_mode_off_subtitle">Le son passe par le mixeur d’Android et les effets de Wave.</string>
     <string name="bit_perfect_mode_usb_android">DAC USB</string>
     <string name="bit_perfect_mode_usb_android_subtitle">Android 14 ouvre le DAC à la fréquence et à la profondeur de bits de chaque morceau, sans mixage ni rééchantillonnage.</string>
     <string name="bit_perfect_requires_android_14">Nécessite Android 14 ou version ultérieure</string>
@@ -677,12 +675,12 @@
     <string name="bit_perfect_mode_dap_exclusive_subtitle">Pour les lecteurs de musique dotés de leur propre DAC. Ouvre la sortie casque ou ligne en exclusivité à la fréquence de chaque morceau. Tous les appareils n’accordent pas le mode exclusif.</string>
     <string name="bit_perfect_requires_android_8_1">Nécessite Android 8.1 ou version ultérieure</string>
     <string name="bit_perfect_mode_usb_direct">DAC USB (pilote direct)</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">Melo pilote lui-même le DAC, sur toute version d’Android, et règle le volume sur le DAC. Demande l’autorisation USB. Le son peut être bien plus fort qu’avec la sortie normale.</string>
+    <string name="bit_perfect_mode_usb_direct_subtitle">Wave pilote lui-même le DAC, sur toute version d’Android, et règle le volume sur le DAC. Demande l’autorisation USB. Le son peut être bien plus fort qu’avec la sortie normale.</string>
     <string name="dac_volume">Volume du DAC</string>
     <string name="usb_allow_fixed_volume">Autoriser les DAC sans contrôle du volume</string>
     <string name="usb_allow_fixed_volume_subtitle">Sinon, ce DAC passe par la sortie normale</string>
     <string name="usb_allow_fixed_volume_confirm_title">Lire à pleine échelle ?</string>
-    <string name="usb_allow_fixed_volume_confirm_message">Melo ne peut pas régler le volume de ce type de DAC : il joue donc à pleine échelle et seul son propre bouton, s’il en a un, contrôle le niveau. Cela peut être dangereusement fort avec un casque sensible.</string>
+    <string name="usb_allow_fixed_volume_confirm_message">Wave ne peut pas régler le volume de ce type de DAC : il joue donc à pleine échelle et seul son propre bouton, s’il en a un, contrôle le niveau. Cela peut être dangereusement fort avec un casque sensible.</string>
     <string name="convert_for_limited_dac">Convertir pour les DAC plus limités</string>
     <string name="convert_for_limited_dac_subtitle">Convertit les morceaux au-delà de la limite de votre DAC vers son format le plus élevé. Ils peuvent mettre plus de temps à démarrer et ne seront pas bit-perfect par rapport à l’original.</string>
     <string name="bit_perfect_confirm_title">Activer la sortie bit-perfect ?</string>
@@ -725,7 +723,7 @@
     <string name="for_you_reset">Rétablir par défaut</string>
     <string name="for_you_show_section">Afficher %1$s</string>
     <string name="for_you_hide_section">Masquer %1$s</string>
-    <string name="for_you_source_melo">Choisi par Melo</string>
+    <string name="for_you_source_melo">Choisi par Wave</string>
     <string name="for_you_source_youtube">YouTube Music</string>
     <string name="for_you_source_library">Votre bibliothèque</string>
     <string name="for_you_edit_button">Personnaliser</string>
@@ -739,7 +737,7 @@
     <string name="unit_mb">Mo</string>
     <string name="unit_gb">Go</string>
     <string name="settings_crash_reports_title">Envoyer les rapports de plantage</string>
-    <string name="settings_crash_reports_subtitle">Quand Melo plante ou qu’un titre échoue, envoie l’erreur, le modèle de l’appareil et les versions d’Android et de l’app à Firebase Crashlytics. Aucun détail de compte, titre, artiste ni recherche n’est envoyé.</string>
+    <string name="settings_crash_reports_subtitle">Quand Wave plante ou qu’un titre échoue, envoie l’erreur, le modèle de l’appareil et les versions d’Android et de l’app à Firebase Crashlytics. Aucun détail de compte, titre, artiste ni recherche n’est envoyé.</string>
     <string name="queue_autoplay_title">Lecture automatique</string>
     <string name="settings_spotify_algorithm_title">Algorithme Spotify</string>
     <string name="settings_spotify_algorithm_subtitle">La lecture automatique demande d’abord à Spotify ce qui suit un titre et lit ce qu’il indique depuis YouTube Music.</string>

@@ -12,6 +12,7 @@ build/
 .apkmirror-page.html
 .artifacts/
 local.properties
+app/google-services.json
 *.keystore
 *.jks
 .idea/

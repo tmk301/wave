@@ -22,7 +22,7 @@
     <string name="cast_disconnect">Desconectar</string>
     <string name="cast_nearby_devices">Dispositivos próximos</string>
     <string name="cast_paused">Pausado</string>
-    <string name="cast_perm_body">Permita que o Melo veja seus dispositivos próximos e a rede Wi‑Fi atual para mantermos o Cast, o áudio Bluetooth e seus alto-falantes sincronizados.</string>
+    <string name="cast_perm_body">Permita que o Wave veja seus dispositivos próximos e a rede Wi‑Fi atual para mantermos o Cast, o áudio Bluetooth e seus alto-falantes sincronizados.</string>
     <string name="cast_perm_footer">Usamos essas permissões apenas para interconectividade de dispositivos — transmitir, controlar alto-falantes próximos e manter o áudio em sincronia.</string>
     <string name="cast_perm_location_desc">O Android exige Localização para compartilhar a rede Wi‑Fi (SSID) em que você está, permitindo encontrar dispositivos Cast compatíveis.</string>
     <string name="cast_perm_location_title">Localização para Wi‑Fi</string>
@@ -212,7 +212,7 @@
     <string name="lyrics_share_image">Imagem</string>
     <string name="lyrics_share_story">Story</string>
     <string name="lyrics_share_story_revert">Cartão</string>
-    <string name="lyrics_share_show_logo">Mostrar Melo</string>
+    <string name="lyrics_share_show_logo">Mostrar Wave</string>
     <string name="lyrics_share_saving">Salvando…</string>
     <string name="lyrics_share_saved">Salvo!</string>
     <string name="lyrics_share_failed">Não foi possível gerar o compartilhamento. Tente novamente.</string>
@@ -297,7 +297,7 @@
     <string name="settings_album_art_palette_title">Paleta da capa</string>
     <string name="settings_album_art_palette_subtitle">Escolha como as cores da capa moldam a paleta do player.</string>
     <string name="settings_app_language_title">Idioma</string>
-    <string name="settings_app_language_subtitle">Escolha o idioma usado em todo o Melo.</string>
+    <string name="settings_app_language_subtitle">Escolha o idioma usado em todo o Wave.</string>
     <string name="settings_app_theme_title">Tema</string>
     <string name="settings_app_theme_subtitle">Use a configuração do sistema ou escolha o modo claro ou escuro.</string>
     <string name="settings_auto_rotate_patterns_subtitle">Alterna entre os padrões de colagem sempre que você visita o Início.</string>
@@ -318,7 +318,7 @@
     <string name="settings_compact_mode_subtitle">Mostra apenas ícones e reduz a altura da barra de navegação.</string>
     <string name="settings_compact_mode_title">Modo compacto</string>
     <string name="settings_default_tab_title">Aba inicial</string>
-    <string name="settings_default_tab_subtitle">Escolha qual seção abre ao iniciar o Melo.</string>
+    <string name="settings_default_tab_subtitle">Escolha qual seção abre ao iniciar o Wave.</string>
     <string name="settings_ambient_background_title">Fundo colorido</string>
     <string name="settings_ambient_background_subtitle">Cor suave da música em reprodução atrás de cada página.</string>
     <string name="settings_disable_blur_all_over_subtitle">Desativa o desfoque atrás do player, das letras e das páginas. Economiza bateria em aparelhos antigos.</string>
@@ -331,7 +331,7 @@
     <string name="settings_immersive_lyrics_subtitle">Oculta controles automaticamente e amplia o texto.</string>
     <string name="settings_immersive_lyrics_title">Letras imersivas</string>
     <string name="settings_import_backup_title">Importar um backup</string>
-    <string name="settings_keep_playing_subtitle">Continuar tocando depois que o Melo for fechado nos apps recentes.</string>
+    <string name="settings_keep_playing_subtitle">Continuar tocando depois que o Wave for fechado nos apps recentes.</string>
     <string name="settings_keep_playing_title">Continuar tocando após fechar</string>
     <string name="settings_language_system">Padrão do sistema</string>
     <string name="settings_lyrics_screen_section">Tela de letras</string>
@@ -470,11 +470,11 @@
     <string name="settings_glass_tint_green">Verde</string>
     <string name="settings_glass_tint_darkness">Intensidade da tonalidade</string>
     <string name="home_page_for_you">Para você</string>
-    <string name="onboarding_consent_title">Ajude a melhorar o Melo</string>
+    <string name="onboarding_consent_title">Ajude a melhorar o Wave</string>
     <string name="onboarding_consent_body">Compartilhe estatísticas anônimas de reprodução via Firebase Analytics: quando a reprodução inicia, quanto tempo toca, buffering e erros. Nunca títulos de faixas, artistas, pesquisas ou detalhes da conta. Você pode mudar isso a qualquer momento em Configurações › Privacidade.</string>
     <string name="onboarding_consent_agree">Concordar e continuar</string>
     <string name="onboarding_consent_decline">Agora não</string>
-    <string name="onboarding_welcome_title">Boas-vindas ao Melo</string>
+    <string name="onboarding_welcome_title">Boas-vindas ao Wave</string>
     <string name="onboarding_welcome_body">Escolha um visual para começar e faça um tour rápido para ver onde tudo fica.</string>
     <string name="onboarding_theme_system">Sistema</string>
     <string name="onboarding_theme_light">Claro</string>
@@ -494,13 +494,13 @@
     <string name="onboarding_home_menu_title">Deixe o Início com a sua cara</string>
     <string name="onboarding_home_menu_body">Este botão guarda as opções do Início: quais blocos aparecem, quantas linhas eles têm e o que os preenche.</string>
     <string name="onboarding_history_title">Histórico de reprodução</string>
-    <string name="onboarding_history_body">Tudo o que você tocou, do mais recente ao mais antigo. Quando houver uma nova versão do Melo, uma seta de atualização aparece aqui.</string>
+    <string name="onboarding_history_body">Tudo o que você tocou, do mais recente ao mais antigo. Quando houver uma nova versão do Wave, uma seta de atualização aparece aqui.</string>
     <string name="onboarding_profile_title">Contas e configurações</string>
     <string name="onboarding_profile_body">Seu perfil é onde você conecta o Spotify e o YouTube Music, e onde ficam as Configurações.</string>
     <string name="onboarding_library_title">Sua Biblioteca</string>
     <string name="onboarding_library_body">Suas playlists, álbuns, artistas, downloads e as músicas neste telefone, tudo em um só lugar.</string>
     <string name="onboarding_finish_title">Tudo pronto</string>
-    <string name="onboarding_finish_body">Há muito mais para deixar o Melo do seu jeito em Configurações. Você pode repetir este tour em Configurações › Sobre.</string>
+    <string name="onboarding_finish_body">Há muito mais para deixar o Wave do seu jeito em Configurações. Você pode repetir este tour em Configurações › Sobre.</string>
     <string name="settings_group_look">Visual</string>
     <string name="settings_group_listening">Reprodução</string>
     <string name="settings_group_app">Aplicativo</string>
@@ -555,7 +555,7 @@
     <string name="car_repeat_all">Repetir tudo</string>
     <string name="car_repeat_one">Repetir uma</string>
     <string name="car_start_radio">Iniciar rádio</string>
-    <string name="auto_empty_list">Nada aqui ainda. Abra o Melo no celular para carregar.</string>
+    <string name="auto_empty_list">Nada aqui ainda. Abra o Wave no celular para carregar.</string>
     <string name="widget_square_label">Tocando agora 2×2</string>
     <string name="widget_wide_label">Tocando agora 4×2</string>
     <string name="widget_pill_label">Tocando agora 4×1</string>

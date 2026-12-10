@@ -5,7 +5,7 @@
     <string name="discord_sign_in_title">Entrar no Discord</string>
     <string name="discord_enter_token_instead">Inserir um token</string>
     <string name="discord_enter_token_instead_subtitle">Use isto se a página de login não carregar</string>
-    <string name="discord_sign_in_footer">Entrar abre a página de login do Discord. Nada é digitado no Melo.</string>
+    <string name="discord_sign_in_footer">Entrar abre a página de login do Discord. Nada é digitado no Wave.</string>
     <string name="discord_token_warning">O Discord não oferece uma API que permita que apps definam sua presença; por isso, este recurso entra com sua conta e usa o protocolo do Discord. Seu token fica criptografado neste dispositivo e é enviado apenas ao Discord. Ele dá acesso total à sua conta, e a automação de contas viola os termos do Discord. Use apenas se aceitar esse risco.</string>
     <string name="discord_rich_presence">Rich Presence</string>
     <string name="discord_presence_footer">O cartão é atualizado quando a faixa, a posição ou o estado de reprodução mudam. Ele desaparece quando a reprodução para.</string>

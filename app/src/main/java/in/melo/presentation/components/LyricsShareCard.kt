@@ -81,9 +81,9 @@ internal suspend fun loadArtwork(context: Context, url: String): Bitmap? = runCa
 
 /** The faces the lyrics screen draws with: SF Pro Display. */
 private class CardFonts(context: Context) {
-    private val heavy = font(context, R.font.sf_pro_display_heavy, Typeface.DEFAULT_BOLD)
-    private val bold = font(context, R.font.sf_pro_display_bold, Typeface.DEFAULT_BOLD)
-    private val regular = font(context, R.font.sf_pro_display_medium, Typeface.DEFAULT)
+    private val heavy = font(context, R.font.be_vietnam_pro_extrabold, Typeface.DEFAULT_BOLD)
+    private val bold = font(context, R.font.be_vietnam_pro_bold, Typeface.DEFAULT_BOLD)
+    private val regular = font(context, R.font.be_vietnam_pro_medium, Typeface.DEFAULT)
 
     fun heading(size: Float, color: Int) = paint(heavy, size, color)
     fun body(size: Float, color: Int, bold: Boolean = false) = paint(if (bold) this.bold else regular, size, color)
@@ -578,7 +578,7 @@ private const val CARD_W = 1080
 private const val MAX_CARD_H = 1920f
 private const val CARD_MARGIN = 72f
 private const val CARD_CONTENT_W = CARD_W - CARD_MARGIN * 2
-private const val BRAND = "Melo"
+private const val BRAND = "Wave"
 private const val MARK_SIZE = 52f
 private const val LOGO_GAP = 16f
 private const val HEADER_BASELINE = 132f

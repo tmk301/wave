@@ -30,7 +30,7 @@
     <string name="scrobbling_api_key">Clave de API</string>
     <string name="scrobbling_api_secret">Secreto compartido</string>
     <string name="scrobbling_key_needed">%1$s necesita una clave de API propia. Crea una en su web y pégala aquí.</string>
-    <string name="scrobbling_key_optional">Opcional: usa tu propia clave de API de %1$s en lugar de la de Melo.</string>
+    <string name="scrobbling_key_optional">Opcional: usa tu propia clave de API de %1$s en lugar de la de Wave.</string>
     <string name="scrobbling_key_required">Este servicio requiere una clave de API y un secreto compartido.</string>
     <string name="scrobbling_use_own_key">Usar mi propia clave de API</string>
     <string name="scrobbling_get_key">Obtener una clave de API</string>
@@ -39,15 +39,15 @@
     <string name="scrobbling_sign_in_failed">No se pudo iniciar sesión. Revisa tus datos y la conexión.</string>
     <string name="scrobbling_wrong_login">Nombre de usuario o contraseña incorrectos.</string>
     <string name="scrobbling_web_connect">Abrir %1$s</string>
-    <string name="scrobbling_web_message">Melo abre %1$s en tu navegador. Toca Permitir allí y vuelve a Melo. No necesitas contraseña.</string>
-    <string name="scrobbling_web_waiting">Esperando aprobación… Toca Permitir en %1$s en tu navegador y vuelve a Melo.</string>
+    <string name="scrobbling_web_message">Wave abre %1$s en tu navegador. Toca Permitir allí y vuelve a Wave. No necesitas contraseña.</string>
+    <string name="scrobbling_web_waiting">Esperando aprobación… Toca Permitir en %1$s en tu navegador y vuelve a Wave.</string>
     <string name="scrobbling_web_open_again">Abrir %1$s de nuevo</string>
     <string name="scrobbling_web_finish">Terminar inicio de sesión</string>
     <string name="scrobbling_web_checking">Comprobando…</string>
-    <string name="scrobbling_web_not_approved">Melo aún no tiene permiso. Toca Permitir en %1$s y luego Terminar inicio de sesión.</string>
+    <string name="scrobbling_web_not_approved">Wave aún no tiene permiso. Toca Permitir en %1$s y luego Terminar inicio de sesión.</string>
     <string name="scrobbling_web_expired">Esa solicitud de inicio de sesión caducó o fue rechazada. Vuelve a empezar.</string>
     <string name="scrobbling_no_browser">No se encontró un navegador para abrir la página.</string>
     <string name="scrobbling_other_ways">Otras formas de iniciar sesión</string>
     <string name="scrobbling_other_ways_hide">Ocultar otras formas de iniciar sesión</string>
-    <string name="scrobbling_token_message_auto">Toca el botón de abajo y copia tu token de usuario en los ajustes de ListenBrainz. Al volver, Melo lo toma del portapapeles, o pégalo abajo. Se guarda cifrado en este dispositivo.</string>
+    <string name="scrobbling_token_message_auto">Toca el botón de abajo y copia tu token de usuario en los ajustes de ListenBrainz. Al volver, Wave lo toma del portapapeles, o pégalo abajo. Se guarda cifrado en este dispositivo.</string>
 </resources>

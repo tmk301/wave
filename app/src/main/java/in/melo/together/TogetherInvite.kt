@@ -28,7 +28,8 @@ data class RoomInvite(val code: String, val server: String? = null)
  */
 object TogetherInvite {
 
-    const val SCHEME = "melo"
+    const val SCHEME = "wave"
+    private const val LEGACY_SCHEME = "melo"
     const val HOST = "together"
     const val CODE_LENGTH = 6
     private const val EXTRA_CONSUMED = "in.melo.together.inviteConsumed"
@@ -68,7 +69,7 @@ object TogetherInvite {
         val uri = runCatching { URI(text) }.getOrNull() ?: return null
         val scheme = uri.scheme?.lowercase() ?: return null
         val server = queryParam(uri.rawQuery, "server")?.let(::sanitizeServer)
-        if (scheme == SCHEME && uri.host?.lowercase() == HOST) {
+        if ((scheme == SCHEME || scheme == LEGACY_SCHEME) && uri.host?.lowercase() == HOST) {
             val candidate = uri.path.orEmpty().trim('/').takeIf(String::isNotBlank)
                 ?: queryParam(uri.rawQuery, "code") ?: return null
             return cleanCode(candidate)?.let { RoomInvite(it, server) }

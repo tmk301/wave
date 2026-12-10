@@ -113,11 +113,12 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="spotify" />
             </intent-filter>
-            <!-- Melo Together room links: melo://together/<CODE>?server=<server>. -->
+            <!-- Wave Together room links: wave://together/<CODE>?server=<server>. -->
             <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="wave" android:host="together" />
                 <data android:scheme="melo" android:host="together" />
             </intent-filter>
             <!-- A room link read from a tag or a sharing phone: any Together server's invite page. -->

@@ -25,9 +25,9 @@ class GitHubReleaseTest {
     }
 
     @Test fun selectsReleaseApkInsteadOfChecksumsAndRendersNotes() {
-        val apk = asset("Melo-v1.3.0.apk").put("digest", "sha256:" + "ab".repeat(32))
-        val release = parse(release(apk, asset("Melo-v1.3.0.apk.sha256")).toString())!!
-        assertEquals("Melo-v1.3.0.apk", release.apk!!.name)
+        val apk = asset("Wave-v1.3.0.apk").put("digest", "sha256:" + "ab".repeat(32))
+        val release = parse(release(apk, asset("Wave-v1.3.0.apk.sha256")).toString())!!
+        assertEquals("Wave-v1.3.0.apk", release.apk!!.name)
         assertEquals("ab".repeat(32), release.apk!!.sha256)
         assertEquals("## Added\n- Updates", release.notes)
     }
@@ -40,11 +40,11 @@ class GitHubReleaseTest {
 
     @Test fun neverDownloadsFromAnotherRepositoryOrUntrustedUrl() {
         listOf(
-            "http://github.com/aarush-io/Melo/releases/download/v1.3.0/app.apk",
-            "https://github.com.evil.test/aarush-io/Melo/releases/download/v1.3.0/app.apk",
-            "https://github.com/attacker/Melo/releases/download/v1.3.0/app.apk",
-            "https://github.com/aarush-io/Melo-other/releases/download/v1.3.0/app.apk",
-            "https://github.com:444/aarush-io/Melo/releases/download/v1.3.0/app.apk",
+            "http://github.com/tmk301/Wave/releases/download/v1.3.0/app.apk",
+            "https://github.com.evil.test/tmk301/Wave/releases/download/v1.3.0/app.apk",
+            "https://github.com/attacker/Wave/releases/download/v1.3.0/app.apk",
+            "https://github.com/tmk301/Wave-other/releases/download/v1.3.0/app.apk",
+            "https://github.com:444/tmk301/Wave/releases/download/v1.3.0/app.apk",
         ).forEach { url ->
             assertNull(url, parse(release(asset("app.apk").put("browser_download_url", url)).toString())!!.apk)
         }
@@ -53,50 +53,50 @@ class GitHubReleaseTest {
     @Test fun rejectsBadDigestsAndDoesNotGuessBetweenAlternativeBuilds() {
         assertNull(parse(release(asset("app.apk").put("digest", "sha256:abc")).toString())!!.apk)
         assertNull(parse(release(asset("arm.apk"), asset("x86.apk")).toString())!!.apk)
-        assertEquals("Melo-v1.3.0.apk", parse(release(asset("arm.apk"), asset("Melo-v1.3.0.apk")).toString())!!.apk!!.name)
+        assertEquals("Wave-v1.3.0.apk", parse(release(asset("arm.apk"), asset("Wave-v1.3.0.apk")).toString())!!.apk!!.name)
         assertNull(parse(release(asset("app.apk").put("state", "new")).toString())!!.apk)
     }
 
     @Test fun missingApkKeepsReleasePageAvailable() {
         val release = parse(release().put("html_url", "https://evil.test/").toString())!!
         assertNull(release.apk)
-        assertEquals("https://github.com/aarush-io/Melo/releases/latest", release.page)
+        assertEquals("https://github.com/tmk301/Wave/releases/latest", release.page)
     }
 
     @Test fun unconfiguredBuildCannotReadUpstreamReleases() {
-        assertNull(GitHubRelease.parse(release(asset("Melo-v1.3.0.apk")).toString(), ""))
+        assertNull(GitHubRelease.parse(release(asset("Wave-v1.3.0.apk")).toString(), ""))
     }
 
     @Test fun repositoryUrlComparisonIsCaseInsensitive() {
-        val upstream = release(asset("Melo-v1.3.0.apk").put("browser_download_url",
-            "https://github.com/aarush-io/melo/releases/download/v1.3.0/Melo-v1.3.0.apk"))
-        assertEquals("Melo-v1.3.0.apk", parse(upstream.toString())!!.apk?.name)
+        val upstream = release(asset("Wave-v1.3.0.apk").put("browser_download_url",
+            "https://github.com/tmk301/wave/releases/download/v1.3.0/Wave-v1.3.0.apk"))
+        assertEquals("Wave-v1.3.0.apk", parse(upstream.toString())!!.apk?.name)
     }
 
     @Test fun phoneAndTvAppsEachTakeOnlyTheirOwnApk() {
-        val both = release(asset("Melo-v1.3.0.apk"), asset("Melo-TV-v1.3.0.apk")).toString()
-        assertEquals("Melo-v1.3.0.apk", parse(both)!!.apk!!.name)
-        assertEquals("Melo-TV-v1.3.0.apk", parse(both, tv = true)!!.apk!!.name)
-        assertNull(parse(release(asset("Melo-v1.3.0.apk")).toString(), tv = true)!!.apk)
-        assertNull(parse(release(asset("Melo-TV-v1.3.0.apk")).toString())!!.apk)
+        val both = release(asset("Wave-v1.3.0.apk"), asset("Wave-TV-v1.3.0.apk")).toString()
+        assertEquals("Wave-v1.3.0.apk", parse(both)!!.apk!!.name)
+        assertEquals("Wave-TV-v1.3.0.apk", parse(both, tv = true)!!.apk!!.name)
+        assertNull(parse(release(asset("Wave-v1.3.0.apk")).toString(), tv = true)!!.apk)
+        assertNull(parse(release(asset("Wave-TV-v1.3.0.apk")).toString())!!.apk)
     }
 
     @Test fun islandAppTakesOnlyItsOwnApk() {
-        val all = release(asset("Melo-v1.3.0.apk"), asset("Melo-TV-v1.3.0.apk"), asset("Melo-Island-v1.3.0.apk")).toString()
-        assertEquals("Melo-v1.3.0.apk", parse(all)!!.apk!!.name)
-        assertEquals("Melo-Island-v1.3.0.apk", parse(all, island = true)!!.apk!!.name)
-        assertNull(parse(release(asset("Melo-v1.3.0.apk")).toString(), island = true)!!.apk)
-        assertNull(parse(release(asset("Melo-Island-v1.3.0.apk")).toString())!!.apk)
+        val all = release(asset("Wave-v1.3.0.apk"), asset("Wave-TV-v1.3.0.apk"), asset("Wave-Island-v1.3.0.apk")).toString()
+        assertEquals("Wave-v1.3.0.apk", parse(all)!!.apk!!.name)
+        assertEquals("Wave-Island-v1.3.0.apk", parse(all, island = true)!!.apk!!.name)
+        assertNull(parse(release(asset("Wave-v1.3.0.apk")).toString(), island = true)!!.apk)
+        assertNull(parse(release(asset("Wave-Island-v1.3.0.apk")).toString())!!.apk)
     }
 
     private fun parse(json: String, tv: Boolean = false, island: Boolean = false) =
-        GitHubRelease.parse(json, "aarush-io/Melo", tv, island)
+        GitHubRelease.parse(json, "tmk301/Wave", tv, island)
 
     private fun release(vararg assets: JSONObject) = JSONObject().put("tag_name", "v1.3.0")
         .put("body", "## Added\n- Updates").put("draft", false).put("prerelease", false)
-        .put("html_url", "https://github.com/aarush-io/Melo/releases/tag/v1.3.0")
+        .put("html_url", "https://github.com/tmk301/Wave/releases/tag/v1.3.0")
         .put("assets", JSONArray(assets.toList()))
 
     private fun asset(name: String) = JSONObject().put("name", name).put("size", 12345)
-        .put("browser_download_url", "https://github.com/aarush-io/Melo/releases/download/v1.3.0/$name")
+        .put("browser_download_url", "https://github.com/tmk301/Wave/releases/download/v1.3.0/$name")
 }

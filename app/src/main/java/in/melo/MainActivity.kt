@@ -57,7 +57,7 @@ class MainActivity : ComponentActivity() {
             // Android 8 to 11: the starting window was the M on black (drawable/
             // launch_background). Plain black again once the app draws, so it never shows through.
             window.decorView.post {
-                window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(0xFF0B0B0B.toInt()))
+                window.setBackgroundDrawable(android.graphics.drawable.ColorDrawable(0xFF0E1416.toInt()))
             }
             return
         }

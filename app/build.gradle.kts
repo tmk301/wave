@@ -20,7 +20,7 @@ require(updateRepository.isEmpty() || updateRepository.matches(Regex("[A-Za-z0-9
     "meloUpdateRepository must be owner/repository"
 }
 val statsEndpoint = providers.gradleProperty("meloStatsEndpoint")
-    .getOrElse("https://api.melo.aarushsagar.com/api/presence")
+    .getOrElse("")
 require(statsEndpoint.isEmpty() || statsEndpoint.matches(Regex("https://[A-Za-z0-9.-]+/api/presence"))) {
     "meloStatsEndpoint must be an HTTPS /api/presence URL"
 }
@@ -45,7 +45,7 @@ android {
 
     defaultConfig {
         // A separate installation keeps the regular account and downloads intact during device tests.
-        applicationId = providers.gradleProperty("meloTestApplicationId").getOrElse("in.melo")
+        applicationId = providers.gradleProperty("meloTestApplicationId").getOrElse("com.tmk301.wave")
         minSdk = 26
         targetSdk = 36
         versionCode = 11

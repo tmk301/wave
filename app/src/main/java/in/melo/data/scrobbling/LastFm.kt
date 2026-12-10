@@ -157,7 +157,7 @@ class LastFm(
     }
 
     companion object {
-        private const val USER_AGENT = "Melo (https://github.com/aarush-io/melo)"
+        private const val USER_AGENT = "Wave (https://github.com/tmk301/wave)"
         private val json = Json { isLenient = true; ignoreUnknownKeys = true }
         private val client by lazy { HttpClient(OkHttp) { expectSuccess = false } }
 

@@ -3,11 +3,11 @@ $ErrorActionPreference = 'Stop'
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot '..')).Path
 Set-Location -LiteralPath $projectRoot
 $flavor = if ($Tv) { 'tv' } else { 'phone' }
-$applicationId = if ($Tv) { 'in.melo.tv' } else { 'in.melo' }
+$applicationId = if ($Tv) { 'com.tmk301.wave.tv' } else { 'com.tmk301.wave' }
 $releaseDir = Join-Path $projectRoot "app/build/outputs/apk/$flavor/release"
 $metadata = Get-Content -LiteralPath (Join-Path $releaseDir 'output-metadata.json') -Raw | ConvertFrom-Json
 if ($metadata.applicationId -ne $applicationId -or $metadata.elements[0].versionName -ne $Version) {
-    throw 'Build metadata does not match the requested Melo release.'
+    throw 'Build metadata does not match the requested Wave release.'
 }
 $apk = Join-Path $releaseDir $metadata.elements[0].outputFile
 $sdkRoot = $env:ANDROID_HOME
@@ -23,11 +23,11 @@ $certificate = & (Join-Path $buildTools.FullName 'apksigner.bat') verify --verbo
 if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed.' }
 $dist = Join-Path $projectRoot 'dist'
 New-Item -ItemType Directory -Path $dist -Force | Out-Null
-$name = if ($Tv) { "Melo-TV-v$Version.apk" } else { "Melo-v$Version.apk" }
+$name = if ($Tv) { "Wave-TV-v$Version.apk" } else { "Wave-v$Version.apk" }
 $target = Join-Path $dist $name
 Copy-Item -LiteralPath $apk -Destination $target
 $checksum = (Get-FileHash -LiteralPath $target -Algorithm SHA256).Hash.ToLowerInvariant()
 "$checksum  $name" | Set-Content -LiteralPath (Join-Path $dist "$name.sha256") -Encoding ASCII
-$certificate | Set-Content -LiteralPath (Join-Path $dist 'Melo-SIGNING-CERTIFICATE.txt') -Encoding ASCII
+$certificate | Set-Content -LiteralPath (Join-Path $dist 'Wave-SIGNING-CERTIFICATE.txt') -Encoding ASCII
 Write-Output "Packaged $name with a verified signature."
 Write-Output "SHA-256: $checksum"

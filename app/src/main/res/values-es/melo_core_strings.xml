@@ -248,7 +248,7 @@
     <string name="playlist_sort">Ordenar canciones</string>
     <string name="playlist_sort_reversed">Orden invertido</string>
     <string name="offline_mode_title">Modo sin conexión</string>
-    <string name="offline_mode_description">Reproduce música en este dispositivo y pausa las conexiones de red de Melo.</string>
+    <string name="offline_mode_description">Reproduce música en este dispositivo y pausa las conexiones de red de Wave.</string>
     <string name="audio_cache_mobile">Precargar con datos móviles</string>
     <string name="audio_cache_mobile_description">Permite canciones completas en conexiones de uso medido. Si está desactivado, solo se completa la canción actual.</string>
     <string name="spotify_playlist_edit">Editar playlist de Spotify</string>
@@ -298,7 +298,7 @@
     <string name="playlist_export_csv">Exportar como CSV</string>
     <string name="playlist_exported">Playlist exportada</string>
     <string name="playlist_import">Importar una playlist</string>
-    <string name="import_from_file">Archivo CSV exportado por Melo</string>
+    <string name="import_from_file">Archivo CSV exportado por Wave</string>
     <string name="import_from_link">Enlace de YouTube, YouTube Music o Spotify</string>
     <string name="import_link_label">Enlace de la playlist</string>
     <string name="import_action">Importar</string>
@@ -306,10 +306,10 @@
     <string name="import_done">“%1$s” importada: %2$d canciones</string>
     <string name="import_no_tracks">No hay canciones para importar.</string>
     <string name="import_unknown_link">Este enlace no corresponde a una playlist de YouTube, YouTube Music o Spotify.</string>
-    <string name="spotify_link_unavailable">Melo no pudo abrir este enlace de Spotify.</string>
-    <string name="share_spotify_link">Abrir enlace de Spotify en Melo</string>
+    <string name="spotify_link_unavailable">Wave no pudo abrir este enlace de Spotify.</string>
+    <string name="share_spotify_link">Abrir enlace de Spotify en Wave</string>
     <string name="settings_spotify_links_title">Enlaces de Spotify</string>
-    <string name="settings_spotify_links_subtitle">Gestiona si los enlaces de Spotify tocados en otras apps se abren en Melo.</string>
+    <string name="settings_spotify_links_subtitle">Gestiona si los enlaces de Spotify tocados en otras apps se abren en Wave.</string>
     <string name="import_default_name">Playlist importada</string>
     <string name="import_failed">No se pudo importar esta playlist.</string>
     <string name="settings_source_badges_title">Insignias de origen</string>
@@ -370,8 +370,8 @@
     <string name="history_title">Historial de escucha</string>
     <string name="history_today">Hoy</string>
     <string name="history_yesterday">Ayer</string>
-    <string name="history_empty">Las canciones que reproduces en Melo, y las que Spotify registra desde tus otras apps, aparecen aquí.</string>
-    <string name="history_clear">Borrar historial de Melo</string>
+    <string name="history_empty">Las canciones que reproduces en Wave, y las que Spotify registra desde tus otras apps, aparecen aquí.</string>
+    <string name="history_clear">Borrar historial de Wave</string>
     <string name="history_clear_message">Elimina las reproducciones guardadas en este dispositivo. El historial propio de Spotify no cambia.</string>
     <string name="history_clear_confirm">Borrar</string>
     <string name="login_optional">Opcional</string>
@@ -379,7 +379,7 @@
     <string name="action_ok">Aceptar</string>
     <string name="settings_accounts_title">Cuentas</string>
     <string name="google_connect_title">Conectar una cuenta de Google</string>
-    <string name="google_connect_subtitle">Tus playlists de YouTube Music en Melo, sincronizadas con la cuenta.</string>
+    <string name="google_connect_subtitle">Tus playlists de YouTube Music en Wave, sincronizadas con la cuenta.</string>
     <string name="google_disconnect_title">Desconectar la cuenta de Google</string>
     <string name="google_disconnect_subtitle">Elimina la sesión de este dispositivo. Tus playlists permanecen en YouTube Music.</string>
     <string name="google_signin_title">Cuenta de Google</string>
@@ -474,10 +474,8 @@
     <string name="settings_search_sources_subtitle">Muestra la fila de orígenes sobre los resultados. Toca el icono de origen en la cabecera para cambiar de origen.</string>
     <string name="search_source_picker_cd">Buscando en: %1$s. Toca para cambiar de origen.</string>
     <string name="settings_privacy_title">Privacidad</string>
-    <string name="settings_discord_title">Únete al Discord de Melo</string>
-    <string name="settings_discord_subtitle">Habla con la comunidad y entérate de las novedades.</string>
     <string name="settings_analytics_title">Compartir estadísticas de uso</string>
-    <string name="settings_analytics_subtitle">Comparte inicios de reproducción, tiempo transcurrido mientras el reproductor reproduce, almacenamiento en búfer y errores con Firebase Analytics. No se envían títulos, artistas, ID de canciones, búsquedas ni datos de cuenta. Puedes cambiarlo en cualquier momento. Aparte, Melo siempre avisa a su servidor mientras la app está abierta o reproduciendo, solo con un ID aleatorio, para el recuento público de oyentes.</string>
+    <string name="settings_analytics_subtitle">Comparte inicios de reproducción, tiempo transcurrido mientras el reproductor reproduce, almacenamiento en búfer y errores con Firebase Analytics. No se envían títulos, artistas, ID de canciones, búsquedas ni datos de cuenta. Puedes cambiarlo en cualquier momento. Aparte, Wave siempre avisa a su servidor mientras la app está abierta o reproduciendo, solo con un ID aleatorio, para el recuento público de oyentes.</string>
     <string name="privacy_policy_link">Política de privacidad</string>
     <string name="home_gradients_setting">Degradados de portada</string>
     <string name="home_gradients_setting_subtitle">Añade degradados suaves a las portadas de estado de ánimo y tarjetas recomendadas en Inicio.</string>
@@ -496,7 +494,7 @@
     <string name="addons_tolerance">Tolerancia de duración</string>
     <string name="addons_tolerance_value">%1$d s</string>
     <string name="addons_section">Tus complementos, probados en este orden</string>
-    <string name="addons_footer">Si un complemento no tiene una pista o no se puede contactar, Melo prueba el siguiente. Arrastra ≡ para cambiar el orden. Los complementos los gestionan otras personas; Melo les envía lo que buscas y reproduces, y nunca reproduce streams protegidos.</string>
+    <string name="addons_footer">Si un complemento no tiene una pista o no se puede contactar, Wave prueba el siguiente. Arrastra ≡ para cambiar el orden. Los complementos los gestionan otras personas; Wave les envía lo que buscas y reproduces, y nunca reproduce streams protegidos.</string>
     <string name="addons_add">Añadir un complemento</string>
     <string name="addons_add_subtitle">Pega su dirección</string>
     <string name="addons_add_message">Pega la dirección del complemento. Suele terminar en manifest.json. Mantenla en privado: puede contener tu clave personal.</string>
@@ -518,7 +516,7 @@
     <string name="addons_needs_lossless_output">Solo con salida por cable, USB o HDMI</string>
     <string name="addons_no_downloads">Solo reproducción: las descargas usan la siguiente fuente</string>
     <string name="addon_problem_not_an_addon">Esta dirección no apunta a un complemento.</string>
-    <string name="addon_problem_no_search">Este complemento no puede buscar, así que Melo no puede usarlo.</string>
+    <string name="addon_problem_no_search">Este complemento no puede buscar, así que Wave no puede usarlo.</string>
     <string name="addon_problem_no_manifest">No se encontró ningún complemento en esta dirección.</string>
     <string name="addon_problem_bad_address">Introduce una dirección https:// completa.</string>
     <string name="addon_problem_empty">El complemento envió una respuesta vacía.</string>
@@ -572,9 +570,9 @@
     <string name="pipeline_route_usb">USB</string>
     <string name="pipeline_route_hdmi">HDMI</string>
     <string name="pipeline_route_other">Otro</string>
-    <string name="pipeline_direct_supported">Compatible (Melo pasa por el mezclador)</string>
+    <string name="pipeline_direct_supported">Compatible (Wave pasa por el mezclador)</string>
     <string name="pipeline_direct_unsupported">No compatible</string>
-    <string name="pipeline_exact_yes">Sí, Melo deja intactas las muestras decodificadas</string>
+    <string name="pipeline_exact_yes">Sí, Wave deja intactas las muestras decodificadas</string>
     <string name="pipeline_exact_speed">No — velocidad o tono</string>
     <string name="pipeline_exact_normalization">No — normalización de volumen</string>
     <string name="pipeline_exact_volume" formatted="false">No — volumen del reproductor por debajo del 100%</string>
@@ -582,7 +580,7 @@
     <string name="pipeline_exact_depth">No — %1$d bits reducidos a %2$d bits</string>
     <string name="pipeline_exact_resampled">No — remuestreado</string>
     <string name="pipeline_exact_unknown">No se conoce hasta que suene la canción</string>
-    <string name="pipeline_mixer_note">El mezclador de Android puede seguir remuestreando después de Melo.</string>
+    <string name="pipeline_mixer_note">El mezclador de Android puede seguir remuestreando después de Wave.</string>
     <plurals name="track_count">
         <item quantity="one">%1$d canción</item>
         <item quantity="many">%1$d canciones</item>
@@ -607,7 +605,7 @@
     <string name="addons_jiosaavn_subtitle">Integrado. También busca en JioSaavn y reproduce su AAC de 320 kbps cuando ningún complemento tiene una pista. A veces la coincidencia puede ser otra grabación.</string>
     <string name="addons_muzo_subtitle">Integrado. FLAC sin pérdida de Muzo Data, con tu propia clave API gratuita. Toca para añadirla.</string>
     <string name="addons_muzo_key_title">Clave API de Muzo Data</string>
-    <string name="addons_muzo_key_message">Crea una clave gratuita en la consola de Muzo Data y pégala aquí. Melo configura el complemento por ti. La clave se queda en este dispositivo y las búsquedas cuentan para su cuota diaria.</string>
+    <string name="addons_muzo_key_message">Crea una clave gratuita en la consola de Muzo Data y pégala aquí. Wave configura el complemento por ti. La clave se queda en este dispositivo y las búsquedas cuentan para su cuota diaria.</string>
     <string name="addons_muzo_get_key">Obtener una clave gratuita</string>
     <string name="addons_muzo_key_invalid">Una clave de Muzo empieza por muzo_. Copia la clave entera desde la consola.</string>
     <string name="addons_muzo_key_rejected">Muzo Data rechazó esta clave</string>
@@ -672,9 +670,9 @@
     <string name="automix_overview_unavailable">No hay ninguna transición de AutoMix próxima</string>
     <string name="bit_perfect_output">Salida bit-perfect</string>
     <string name="bit_perfect_bypassed_footer">La salida bit-perfect está lista, así que se omiten el ecualizador, la normalización del volumen, el fundido cruzado, AutoMix y la velocidad de reproducción. Vuelven a funcionar al desconectar el DAC o desactivar el modo.</string>
-    <string name="bit_perfect_sheet_warning">Envía la pista al DAC sin cambios. Se omiten el ecualizador, la normalización del volumen, el fundido cruzado, AutoMix, la velocidad de reproducción y el volumen de Melo.</string>
+    <string name="bit_perfect_sheet_warning">Envía la pista al DAC sin cambios. Se omiten el ecualizador, la normalización del volumen, el fundido cruzado, AutoMix, la velocidad de reproducción y el volumen de Wave.</string>
     <string name="bit_perfect_mode_off">Desactivada</string>
-    <string name="bit_perfect_mode_off_subtitle">El audio pasa por el mezclador de Android y los efectos de Melo.</string>
+    <string name="bit_perfect_mode_off_subtitle">El audio pasa por el mezclador de Android y los efectos de Wave.</string>
     <string name="bit_perfect_mode_usb_android">DAC USB</string>
     <string name="bit_perfect_mode_usb_android_subtitle">Android 14 abre el DAC a la frecuencia y profundidad de bits de cada pista, sin mezclar ni remuestrear.</string>
     <string name="bit_perfect_requires_android_14">Requiere Android 14 o posterior</string>
@@ -682,12 +680,12 @@
     <string name="bit_perfect_mode_dap_exclusive_subtitle">Para reproductores de música con DAC propio. Abre la salida de auriculares o de línea en exclusiva a la frecuencia de cada pista. No todos los dispositivos permiten el modo exclusivo.</string>
     <string name="bit_perfect_requires_android_8_1">Requiere Android 8.1 o posterior</string>
     <string name="bit_perfect_mode_usb_direct">DAC USB (controlador directo)</string>
-    <string name="bit_perfect_mode_usb_direct_subtitle">Melo controla el DAC por sí mismo, en cualquier versión de Android, y ajusta el volumen en el DAC. Pide permiso USB. Puede sonar mucho más fuerte que la salida normal.</string>
+    <string name="bit_perfect_mode_usb_direct_subtitle">Wave controla el DAC por sí mismo, en cualquier versión de Android, y ajusta el volumen en el DAC. Pide permiso USB. Puede sonar mucho más fuerte que la salida normal.</string>
     <string name="dac_volume">Volumen del DAC</string>
     <string name="usb_allow_fixed_volume">Permitir DAC sin control de volumen</string>
     <string name="usb_allow_fixed_volume_subtitle">Si no, ese DAC reproduce por la salida normal</string>
     <string name="usb_allow_fixed_volume_confirm_title">¿Reproducir a escala completa?</string>
-    <string name="usb_allow_fixed_volume_confirm_message">Melo no puede ajustar el volumen de este tipo de DAC, así que suena a escala completa y solo su propio mando, si lo tiene, controla el volumen. Puede ser peligrosamente alto con auriculares sensibles.</string>
+    <string name="usb_allow_fixed_volume_confirm_message">Wave no puede ajustar el volumen de este tipo de DAC, así que suena a escala completa y solo su propio mando, si lo tiene, controla el volumen. Puede ser peligrosamente alto con auriculares sensibles.</string>
     <string name="convert_for_limited_dac">Convertir para DAC más limitados</string>
     <string name="convert_for_limited_dac_subtitle">Convierte las pistas que superan el límite de tu DAC a su formato más alto. Las pistas pueden tardar más en empezar y no serán bit-perfect respecto al original.</string>
     <string name="bit_perfect_confirm_title">¿Activar la salida bit-perfect?</string>
@@ -730,12 +728,12 @@
     <string name="for_you_reset">Restablecer valores predeterminados</string>
     <string name="for_you_show_section">Mostrar %1$s</string>
     <string name="for_you_hide_section">Ocultar %1$s</string>
-    <string name="for_you_source_melo">Elegido por Melo</string>
+    <string name="for_you_source_melo">Elegido por Wave</string>
     <string name="for_you_source_youtube">YouTube Music</string>
     <string name="for_you_source_library">Tu biblioteca</string>
     <string name="for_you_edit_button">Personalizar</string>
     <string name="settings_crash_reports_title">Enviar informes de fallos</string>
-    <string name="settings_crash_reports_subtitle">Cuando Melo falla o una canción no se reproduce, envía el error, el modelo del dispositivo y las versiones de Android y de la app a Firebase Crashlytics. No se envían datos de la cuenta, títulos, artistas ni búsquedas.</string>
+    <string name="settings_crash_reports_subtitle">Cuando Wave falla o una canción no se reproduce, envía el error, el modelo del dispositivo y las versiones de Android y de la app a Firebase Crashlytics. No se envían datos de la cuenta, títulos, artistas ni búsquedas.</string>
     <string name="queue_autoplay_title">Reproducción automática</string>
     <string name="settings_spotify_algorithm_title">Algoritmo de Spotify</string>
     <string name="settings_spotify_algorithm_subtitle">La reproducción automática pregunta primero a Spotify qué sigue a una canción y reproduce lo que indica desde YouTube Music.</string>
@@ -772,5 +770,5 @@
     <string name="import_from_folder">Carpeta de este dispositivo</string>
     <string name="import_folder_empty">No se encontró música en esta carpeta.</string>
     <string name="import_folder_unsupported">Elige una carpeta del almacenamiento del dispositivo o de la tarjeta SD.</string>
-    <string name="import_folder_permission">Melo necesita acceso a la música de este teléfono para leer una carpeta.</string>
+    <string name="import_folder_permission">Wave necesita acceso a la música de este teléfono para leer una carpeta.</string>
 </resources>

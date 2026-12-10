@@ -22,7 +22,7 @@
     <string name="cast_disconnect">Disconnect</string>
     <string name="cast_nearby_devices">Nearby devices</string>
     <string name="cast_paused">Paused</string>
-    <string name="cast_perm_body">Allow Melo to see your nearby devices and current Wi‑Fi so we can keep your cast, Bluetooth audio, and speakers in sync.</string>
+    <string name="cast_perm_body">Allow Wave to see your nearby devices and current Wi‑Fi so we can keep your cast, Bluetooth audio, and speakers in sync.</string>
     <string name="cast_perm_footer">We only use these permissions for device interconnectivity — casting, controlling nearby speakers, and keeping audio in sync.</string>
     <string name="cast_perm_location_desc">Android requires Location to share the Wi‑Fi network (SSID) you\'re on so we can find compatible cast devices.</string>
     <string name="cast_perm_location_title">Location for Wi‑Fi</string>
@@ -212,7 +212,7 @@
     <string name="lyrics_share_image">Image</string>
     <string name="lyrics_share_story">Story</string>
     <string name="lyrics_share_story_revert">Card</string>
-    <string name="lyrics_share_show_logo">Show Melo</string>
+    <string name="lyrics_share_show_logo">Show Wave</string>
     <string name="lyrics_share_saving">Saving…</string>
     <string name="lyrics_share_saved">Saved!</string>
     <string name="lyrics_share_failed">Couldn’t make the share. Try again.</string>
@@ -297,7 +297,7 @@
     <string name="settings_album_art_palette_title">Album art palette</string>
     <string name="settings_album_art_palette_subtitle">Choose how artwork colors shape the player’s palette.</string>
     <string name="settings_app_language_title">Language</string>
-    <string name="settings_app_language_subtitle">Choose the language used across Melo.</string>
+    <string name="settings_app_language_subtitle">Choose the language used across Wave.</string>
     <string name="settings_app_theme_title">Theme</string>
     <string name="settings_app_theme_subtitle">Use your system setting or choose light or dark mode.</string>
     <string name="settings_auto_rotate_patterns_subtitle">Cycle through collage patterns each time you visit Home.</string>
@@ -318,7 +318,7 @@
     <string name="settings_compact_mode_subtitle">Show only icons and reduce the navbar height.</string>
     <string name="settings_compact_mode_title">Compact mode</string>
     <string name="settings_default_tab_title">Start tab</string>
-    <string name="settings_default_tab_subtitle">Choose which section opens when you start Melo.</string>
+    <string name="settings_default_tab_subtitle">Choose which section opens when you start Wave.</string>
     <string name="settings_ambient_background_title">Colour background</string>
     <string name="settings_ambient_background_subtitle">Soft colour from the playing song behind every page.</string>
     <string name="settings_disable_blur_all_over_subtitle">Turns off the blur behind the player, lyrics and pages. Saves battery on older phones.</string>
@@ -331,7 +331,7 @@
     <string name="settings_immersive_lyrics_subtitle">Auto-hide controls and enlarge text.</string>
     <string name="settings_immersive_lyrics_title">Immersive lyrics</string>
     <string name="settings_import_backup_title">Import a backup</string>
-    <string name="settings_keep_playing_subtitle">Keep playing after Melo is swiped away from recent apps.</string>
+    <string name="settings_keep_playing_subtitle">Keep playing after Wave is swiped away from recent apps.</string>
     <string name="settings_keep_playing_title">Keep playing after closing</string>
     <string name="settings_language_system">System default</string>
     <string name="settings_lyrics_screen_section">Lyrics Screen</string>
@@ -476,11 +476,11 @@
     <string name="settings_glass_tint_green">Green</string>
     <string name="settings_glass_tint_darkness">Tint darkness</string>
     <string name="home_page_for_you">For You</string>
-    <string name="onboarding_consent_title">Help make Melo better</string>
+    <string name="onboarding_consent_title">Help make Wave better</string>
     <string name="onboarding_consent_body">Share anonymous playback statistics through Firebase Analytics: when playback starts, how long it plays, buffering and errors. Never track titles, artists, searches or account details. You can change this any time in Settings › Privacy.</string>
     <string name="onboarding_consent_agree">Agree and continue</string>
     <string name="onboarding_consent_decline">Not now</string>
-    <string name="onboarding_welcome_title">Welcome to Melo</string>
+    <string name="onboarding_welcome_title">Welcome to Wave</string>
     <string name="onboarding_welcome_body">Pick a look to start with, then take a quick tour of where everything is.</string>
     <string name="onboarding_theme_system">System</string>
     <string name="onboarding_theme_light">Light</string>
@@ -500,13 +500,13 @@
     <string name="onboarding_home_menu_title">Make Home yours</string>
     <string name="onboarding_home_menu_body">This button holds Home’s own options: which dials show, how many rows they have and what fills them.</string>
     <string name="onboarding_history_title">Listening history</string>
-    <string name="onboarding_history_body">Everything you’ve played, newest first. When a new version of Melo is out, an update arrow takes this spot.</string>
+    <string name="onboarding_history_body">Everything you’ve played, newest first. When a new version of Wave is out, an update arrow takes this spot.</string>
     <string name="onboarding_profile_title">Accounts and settings</string>
     <string name="onboarding_profile_body">Your profile is where you connect Spotify and YouTube Music, and where Settings live.</string>
     <string name="onboarding_library_title">Your Library</string>
     <string name="onboarding_library_body">Your playlists, albums, artists, downloads and the music on this phone, all in one place.</string>
     <string name="onboarding_finish_title">You’re all set</string>
-    <string name="onboarding_finish_body">There’s much more to make Melo your own in Settings. You can replay this tour from Settings › About.</string>
+    <string name="onboarding_finish_body">There’s much more to make Wave your own in Settings. You can replay this tour from Settings › About.</string>
     <string name="settings_group_look">Look and feel</string>
     <string name="settings_group_listening">Listening</string>
     <string name="settings_group_app">App</string>
@@ -555,7 +555,7 @@
     <string name="car_repeat_all">Repeat All</string>
     <string name="car_repeat_one">Repeat One</string>
     <string name="car_start_radio">Start Radio</string>
-    <string name="auto_empty_list">Nothing here yet. Open Melo on your phone to load it.</string>
+    <string name="auto_empty_list">Nothing here yet. Open Wave on your phone to load it.</string>
     <string name="widget_square_label">Now playing 2×2</string>
     <string name="widget_wide_label">Now playing 4×2</string>
     <string name="widget_pill_label">Now playing 4×1</string>

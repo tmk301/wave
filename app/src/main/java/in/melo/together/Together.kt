@@ -167,7 +167,7 @@ object Together {
         profile = displayName?.trim()?.takeIf(String::isNotEmpty) to avatarUrl?.takeIf { it.startsWith("https://") }
     }
 
-    fun displayName(): String = nickname().ifBlank { profile.first ?: Build.MODEL.orEmpty().ifBlank { "Melo" } }.take(MAX_NAME)
+    fun displayName(): String = nickname().ifBlank { profile.first ?: Build.MODEL.orEmpty().ifBlank { "Wave" } }.take(MAX_NAME)
 
     // ----------------------------------------------------------------------------- membership --
 

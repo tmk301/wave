@@ -5,7 +5,7 @@
     <string name="discord_sign_in_title">Bei Discord anmelden</string>
     <string name="discord_enter_token_instead">Stattdessen einen Token eingeben</string>
     <string name="discord_enter_token_instead_subtitle">Verwende dies, wenn die Anmeldeseite nicht lädt</string>
-    <string name="discord_sign_in_footer">Beim Anmelden öffnet sich die Anmeldeseite von Discord. In Melo wird nichts eingegeben.</string>
+    <string name="discord_sign_in_footer">Beim Anmelden öffnet sich die Anmeldeseite von Discord. In Wave wird nichts eingegeben.</string>
     <string name="discord_token_warning">Discord bietet keine API an, mit der Apps deinen Status setzen können. Daher meldet sich diese Funktion als dein Konto an und nutzt das Discord-Protokoll. Dein Token bleibt verschlüsselt auf diesem Gerät und wird nur an Discord gesendet. Er gewährt Zugriff auf dein gesamtes Konto, und Kontoautomatisierung verstößt gegen die Nutzungsbedingungen von Discord. Verwende diese Funktion nur, wenn du dieses Risiko akzeptierst.</string>
     <string name="discord_rich_presence">Rich Presence</string>
     <string name="discord_presence_footer">Die Karte wird aktualisiert, wenn sich Titel, Position oder Wiedergabestatus ändern. Sie verschwindet, wenn die Wiedergabe stoppt.</string>

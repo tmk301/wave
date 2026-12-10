@@ -1,5 +1,26 @@
 # Changelog
 
+## Wave 1.0.0
+
+First standalone release of Wave (`com.tmk301.wave` / `com.tmk301.wave.tv`), built on upstream [Melo](https://github.com/aarush-io/melo) 1.4.1 under GPL-3.0.
+
+### Brand & visual identity
+
+- Wave concentric-ripples emblem across launcher icons (5 color variants + monochrome), splash screen animations, status bar, top bar and lyrics share cards.
+- Wave Material 3 palette (Navy `#0B3C5D`, Ocean `#1565C0`, Teal `#14B8A6`, Mint indicator `#CDEFEA`, Light `#F6FAFB`, Dark `#0E1416`).
+- Bundled offline **Be Vietnam Pro** typography across the app, widgets and share cards.
+- Localized UI strings updated to Wave across all 6 shipped languages (English, French, German, Spanish, Italian and Brazilian Portuguese).
+
+### Packaging & privacy
+
+- Independent package ID `com.tmk301.wave` (`com.tmk301.wave.tv` for Android TV) so Wave installs cleanly beside other music players.
+- In-app updater configured for `tmk301/wave` (`Wave-vX.Y.Z.apk` / `Wave-TV-vX.Y.Z.apk`).
+- Upstream Firebase configuration, default listener stats endpoint and Melo Discord prompts removed.
+
+### Stability
+
+- Fixed upstream UI token checks and Android Lint errors so CI builds, unit tests and lint pass cleanly.
+
 ## Melo 1.4.1
 
 ### Fixes

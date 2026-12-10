@@ -14,14 +14,14 @@ try { $rng.GetBytes($randomBytes) } finally { $rng.Dispose() }
 $env:MELO_SIGNING_PASSWORD = [Convert]::ToBase64String($randomBytes)
 try {
     $keytool = if ($env:JAVA_HOME) { Join-Path $env:JAVA_HOME 'bin/keytool.exe' } else { (Get-Command keytool.exe).Source }
-    & $keytool -genkeypair -noprompt -keystore $keyFile -storetype JKS -alias melo `
+    & $keytool -genkeypair -noprompt -keystore $keyFile -storetype JKS -alias wave `
         -storepass:env MELO_SIGNING_PASSWORD -keypass:env MELO_SIGNING_PASSWORD `
-        -keyalg RSA -keysize 4096 -validity 10000 -dname 'CN=Melo, OU=Android, O=Melo'
+        -keyalg RSA -keysize 4096 -validity 10000 -dname 'CN=Wave, OU=Android, O=Wave'
     if ($LASTEXITCODE -ne 0) { throw 'Signing key generation failed.' }
     @(
         'storeFile=.signing/melo-release.jks'
         "storePassword=$env:MELO_SIGNING_PASSWORD"
-        'keyAlias=melo'
+        'keyAlias=wave'
         "keyPassword=$env:MELO_SIGNING_PASSWORD"
     ) | Set-Content -LiteralPath $propertiesFile -Encoding ASCII
 } finally { Remove-Item Env:MELO_SIGNING_PASSWORD }

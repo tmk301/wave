@@ -179,4 +179,5 @@
     <string name="wave_whisper_error_rate_limit">Whisper AI đang bận, vui lòng thử lại sau 1 phút.</string>
     <string name="wave_whisper_error_no_speech">Không phát hiện giọng hát hoặc lời thoại rõ ràng trong bản này.</string>
     <string name="wave_whisper_error_generic">Không thể nhận diện âm thanh lúc này. Vui lòng thử lại sau.</string>
+    <string name="wave_online_music_needs_network">Cần kết nối mạng để phát nhạc trực tuyến.</string>
 </resources>

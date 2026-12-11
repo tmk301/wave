@@ -593,7 +593,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
             if (known == null) known = withContext(Dispatchers.IO) { store.loadDetail(item.id) }
             mutableDetails.update { it + (item.id to DetailUi(known, loading = online.value)) }
             if (!online.value) {
-                if (known == null) mutableDetails.update { it + (item.id to DetailUi(error = str(`in`.melo.R.string.youtube_playlist_failed))) }
+                if (known == null) mutableDetails.update { it + (item.id to DetailUi(error = str(`in`.melo.R.string.wave_online_music_needs_network))) }
                 return@launch
             }
             try { fetchYouTubePlaylist(item) }
@@ -601,8 +601,10 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
             catch (auth: YouTubeAuthRequired) { youTubeAccountLost(auth); mutableDetails.update { it + (item.id to DetailUi(known)) } }
             catch (failure: Exception) {
                 `in`.melo.data.diagnostics.DiagnosticLog.record("youtube-playlist", "${failure.javaClass.simpleName} \"${failure.message}\"")
+                // The connection can drop mid-request, before NetworkMonitor notices: name the cause when it has.
+                val reason = if (online.value) `in`.melo.R.string.youtube_playlist_failed else `in`.melo.R.string.wave_online_music_needs_network
                 mutableDetails.update { it + (item.id to if (known != null) DetailUi(known)
-                    else DetailUi(error = str(`in`.melo.R.string.youtube_playlist_failed))) }
+                    else DetailUi(error = str(reason))) }
             }
         }
     }
@@ -618,6 +620,10 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
             val age = withContext(Dispatchers.IO) { store.detailAgeMs(item.id) }
             if (known != null && (!online.value || (!refresh && age < YOUTUBE_PAGE_TTL_MS))) {
                 mutableDetails.update { it + (item.id to DetailUi(known)) }
+                return@launch
+            }
+            if (!online.value) {
+                mutableDetails.update { it + (item.id to DetailUi(error = str(`in`.melo.R.string.wave_online_music_needs_network))) }
                 return@launch
             }
             mutableDetails.update { it + (item.id to DetailUi(known, loading = true)) }
@@ -2620,7 +2626,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
         }
         if (trimmed.length < 2) return
         if (discovery.value.activeSource == SearchSource.Local) { showDeviceResults(trimmed); return }
-        if (!online.value) { showLocalResults(trimmed, null); return }
+        if (!online.value) { showLocalResults(trimmed, str(`in`.melo.R.string.wave_online_music_needs_network)); return }
         if (discovery.value.activeSource == SearchSource.Addons) { loadAddonResults(trimmed, debounce); return }
         loadResults(trimmed, debounce)
     }

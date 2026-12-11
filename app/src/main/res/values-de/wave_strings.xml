@@ -167,4 +167,5 @@
     <string name="wave_whisper_error_rate_limit">Whisper AI ist ausgelastet. Bitte in einer Minute erneut versuchen.</string>
     <string name="wave_whisper_error_no_speech">Keine deutliche Stimme in diesem Titel erkannt.</string>
     <string name="wave_whisper_error_generic">Audio kann derzeit nicht transkribiert werden.</string>
+    <string name="wave_online_music_needs_network">Für Online-Musik ist eine Internetverbindung erforderlich.</string>
 </resources>

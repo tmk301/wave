@@ -179,4 +179,5 @@
     <string name="wave_whisper_error_rate_limit">Whisper AI is busy. Please wait a minute and try again.</string>
     <string name="wave_whisper_error_no_speech">No clear vocals or speech detected in this track.</string>
     <string name="wave_whisper_error_generic">Unable to transcribe audio right now. Try again shortly.</string>
+    <string name="wave_online_music_needs_network">Connect to the internet to play online music.</string>
 </resources>

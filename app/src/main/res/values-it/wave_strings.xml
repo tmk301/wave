@@ -167,4 +167,5 @@
     <string name="wave_whisper_error_rate_limit">Whisper AI è occupato. Riprova tra un minuto.</string>
     <string name="wave_whisper_error_no_speech">Nessuna voce chiara rilevata in questo brano.</string>
     <string name="wave_whisper_error_generic">Impossibile trascrivere l\'audio in questo momento.</string>
+    <string name="wave_online_music_needs_network">Connettiti a Internet per ascoltare musica online.</string>
 </resources>

@@ -70,6 +70,7 @@ const HALLUCINATION_PATTERNS = [
   /^amara\.org\b/i,
   /^cảm ơn (các bạn )?đã (xem|theo dõi)/i,
   /^hãy đăng ký kênh/i,
+  /^hẹn gặp lại các bạn trong (những|các) video/i,
 ];
 
 export function bytesToBase64(bytes: Uint8Array): string {

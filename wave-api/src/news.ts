@@ -34,22 +34,94 @@ export interface ParsedFeedResult {
   items: NewsApiItem[];
 }
 
-export function decodeHtmlEntities(input: string): string {
-  return input
-    .replace(/&amp;/g, "&")
-    .replace(/&lt;/g, "<")
-    .replace(/&gt;/g, ">")
-    .replace(/&quot;/g, "\"")
-    .replace(/&#39;|&apos;/g, "'")
-    .replace(/&nbsp;/g, " ")
-    .replace(/&#(\d+);/g, (_, dec: string) => {
-      const code = Number.parseInt(dec, 10);
-      return Number.isFinite(code) ? String.fromCodePoint(code) : "";
-    })
-    .replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) => {
-      const code = Number.parseInt(hex, 16);
-      return Number.isFinite(code) ? String.fromCodePoint(code) : "";
-    });
+// ISO-8859-1 named entities, code points 160..255 in order, plus the typographic ones news sites use.
+const LATIN1_ENTITY_NAMES = (
+  "nbsp iexcl cent pound curren yen brvbar sect uml copy ordf laquo not shy reg macr " +
+  "deg plusmn sup2 sup3 acute micro para middot cedil sup1 ordm raquo frac14 frac12 frac34 iquest " +
+  "Agrave Aacute Acirc Atilde Auml Aring AElig Ccedil Egrave Eacute Ecirc Euml Igrave Iacute Icirc Iuml " +
+  "ETH Ntilde Ograve Oacute Ocirc Otilde Ouml times Oslash Ugrave Uacute Ucirc Uuml Yacute THORN szlig " +
+  "agrave aacute acirc atilde auml aring aelig ccedil egrave eacute ecirc euml igrave iacute icirc iuml " +
+  "eth ntilde ograve oacute ocirc otilde ouml divide oslash ugrave uacute ucirc uuml yacute thorn yuml"
+).split(" ");
+
+export const NAMED_HTML_ENTITIES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: "\"",
+  apos: "'",
+  ndash: "\u2013",
+  mdash: "\u2014",
+  lsquo: "\u2018",
+  rsquo: "\u2019",
+  sbquo: "\u201a",
+  ldquo: "\u201c",
+  rdquo: "\u201d",
+  bdquo: "\u201e",
+  bull: "\u2022",
+  hellip: "\u2026",
+  prime: "\u2032",
+  euro: "\u20ac",
+  trade: "\u2122",
+  ...Object.fromEntries(LATIN1_ENTITY_NAMES.map((name, i) => [name, String.fromCodePoint(160 + i)])),
+};
+NAMED_HTML_ENTITIES.nbsp = " ";
+
+function decodeEntitiesOnce(input: string): string {
+  return input.replace(/&(#\d+|#[xX][0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);/g, (whole: string, body: string) => {
+    if (body.startsWith("#")) {
+      const code = body[1] === "x" || body[1] === "X"
+        ? Number.parseInt(body.slice(2), 16)
+        : Number.parseInt(body.slice(1), 10);
+      return Number.isFinite(code) && code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : "";
+    }
+    return NAMED_HTML_ENTITIES[body] ?? whole;
+  });
+}
+
+/**
+ * Decodes HTML entities in one left-to-right pass, so "&amp;lt;" becomes "&lt;", not "<". Text that a feed
+ * encoded twice (Thanh Niên's "&amp;aacute;") needs `maxPasses` 2: it decodes again until stable.
+ */
+export function decodeHtmlEntities(input: string, maxPasses = 1): string {
+  let current = input;
+  for (let pass = 0; pass < maxPasses && current.includes("&"); pass++) {
+    const next = decodeEntitiesOnce(current);
+    if (next === current) break;
+    current = next;
+  }
+  return current;
+}
+
+const VIETNAM_UTC_OFFSET_MS = 7 * 60 * 60 * 1000;
+
+/**
+ * Reads a feed date. Dates with a zone go to Date.parse. Dates without one are Vietnam local time, as the
+ * official outlets are Vietnamese: Tuổi Trẻ writes "12/11/2026 6:57:00 PM" (month/day/year), which
+ * Date.parse on a Worker (UTC) would read as 18:57 UTC, seven hours late.
+ */
+export function parseFeedDateMs(raw: string): number | null {
+  const text = raw.trim();
+  if (!text) return null;
+  const us = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*([AaPp][Mm])?$/);
+  if (us) {
+    const [, month, day, year, hourRaw, minute, second, meridiem] = us;
+    let hour = Number(hourRaw);
+    if (meridiem) {
+      const pm = meridiem.toUpperCase() === "PM";
+      if (hour === 12) hour = pm ? 12 : 0;
+      else if (pm) hour += 12;
+    }
+    const utc = Date.UTC(Number(year), Number(month) - 1, Number(day), hour, Number(minute), Number(second ?? 0));
+    return Number.isFinite(utc) ? utc - VIETNAM_UTC_OFFSET_MS : null;
+  }
+  const isoLocal = text.match(/^\d{4}-\d{2}-\d{2}[T ]\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?$/);
+  if (isoLocal) {
+    const parsed = Date.parse(`${text.replace(" ", "T")}+07:00`);
+    return Number.isFinite(parsed) ? parsed : null;
+  }
+  const parsed = Date.parse(text);
+  return Number.isFinite(parsed) ? parsed : null;
 }
 
 function unwrapCdata(raw: string): string {
@@ -92,6 +164,7 @@ function stripHtml(html: string): string {
       .replace(/<style[\s\S]*?<\/style>/gi, " ")
       .replace(/<br\s*\/?>/gi, " ")
       .replace(/<[^>]+>/g, " "),
+    2,
   )
     .replace(/\s+/g, " ")
     .trim();
@@ -159,7 +232,7 @@ function parseJsonFeedItems(raw: string, spec: FeedParseSpec, limit: number): Pa
         (typeof row.date_published === "string" && row.date_published) ||
         (typeof row.date_modified === "string" && row.date_modified) ||
         "";
-      const parsedTime = dateRaw ? Date.parse(dateRaw) : Number.NaN;
+      const parsedTime = parseFeedDateMs(dateRaw) ?? Number.NaN;
       items.push({
         id: stableId(link),
         title,
@@ -209,7 +282,7 @@ function parseAtomItems(xml: string, spec: FeedParseSpec, limit: number): Parsed
     const description = stripHtml(rawDesc) || title;
     const imageUrl = extractImageUrl(block, rawDesc);
     const dateRaw = extractTag(block, "published") || extractTag(block, "updated");
-    const parsedTime = dateRaw ? Date.parse(dateRaw) : Number.NaN;
+    const parsedTime = parseFeedDateMs(dateRaw) ?? Number.NaN;
 
     items.push({
       id: stableId(link),
@@ -253,7 +326,7 @@ export function parseFeedItems(raw: string, spec: FeedParseSpec, limit = 15): Pa
     const description = stripHtml(rawDesc);
     const imageUrl = extractImageUrl(block, rawDesc);
     const pubDateRaw = extractTag(block, "pubDate") || extractTag(block, "dc:date");
-    const parsedTime = pubDateRaw ? Date.parse(pubDateRaw) : Number.NaN;
+    const parsedTime = parseFeedDateMs(pubDateRaw) ?? Number.NaN;
     const publishedAtMs = Number.isFinite(parsedTime) ? parsedTime : Date.now();
 
     items.push({

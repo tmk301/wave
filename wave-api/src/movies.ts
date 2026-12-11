@@ -63,7 +63,11 @@ export async function fetchEnrichedMovies(
         const backdropUrl = detail.backdrop_path ? `${TMDB_IMAGE_BASE}/w780${detail.backdrop_path}` : seed.backdropUrl;
         const synopsis = detail.overview?.trim() ? detail.overview.trim() : seed.synopsis;
         const title = detail.title?.trim() ? detail.title.trim() : seed.title;
-        const durationSec = detail.runtime && detail.runtime > 0 ? detail.runtime * 60 : seed.durationSec;
+        // The seed duration is measured from the file we stream; TMDB rounds to whole minutes and can
+        // describe another cut (Big Buck Bunny: TMDB 8 min, our file 9:56).
+        const durationSec = seed.durationSec > 0
+          ? seed.durationSec
+          : detail.runtime && detail.runtime > 0 ? detail.runtime * 60 : seed.durationSec;
         return {
           ...seed,
           title,

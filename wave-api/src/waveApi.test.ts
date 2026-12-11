@@ -4,7 +4,7 @@ import { discoverFeed, extractAlternateFeedLinks } from "./feedDiscovery.ts";
 import { handleRequest } from "./index.ts";
 import { validateSharedLrcPayload, validateSharedTrackId, type LyricsSqlStorage } from "./lyricsStore.ts";
 import { fetchEnrichedMovies } from "./movies.ts";
-import { parseFeedItems, parseRssItems } from "./news.ts";
+import { decodeHtmlEntities, parseFeedDateMs, parseFeedItems, parseRssItems } from "./news.ts";
 import { IpRateLimiter } from "./rateLimit.ts";
 import { isSafePublicUrl, normalizeUserUrl } from "./ssrf.ts";
 import { extractBulletsFromModelText, parseSummarizeBody } from "./summarize.ts";
@@ -51,6 +51,50 @@ describe("parseRssItems", () => {
   });
 });
 
+describe("feed dates and HTML entities", () => {
+  it("reads Tuổi Trẻ dates without a zone as Vietnam time and keeps zoned dates", () => {
+    const vn1857 = Date.UTC(2026, 11, 11, 11, 57, 0);
+    assert.equal(parseFeedDateMs("12/11/2026 6:57:00 PM"), vn1857);
+    assert.equal(parseFeedDateMs("12/11/2026 12:05:00 AM"), Date.UTC(2026, 11, 10, 17, 5, 0));
+    assert.equal(parseFeedDateMs("12/11/2026 12:05:00 PM"), Date.UTC(2026, 11, 11, 5, 5, 0));
+    assert.equal(parseFeedDateMs("2026-12-11T18:57:00"), vn1857);
+    assert.equal(parseFeedDateMs("Fri, 11 Dec 2026 18:57:00 +0700"), vn1857);
+    assert.equal(parseFeedDateMs("Fri, 11 Dec 26 18:57:00 +0700"), vn1857);
+    assert.equal(parseFeedDateMs("2026-12-11T11:57:00Z"), vn1857);
+    assert.equal(parseFeedDateMs(""), null);
+    assert.equal(parseFeedDateMs("not a date"), null);
+
+    const items = parseRssItems(
+      `<rss><channel><item><title><![CDATA[Tin Tuổi Trẻ]]></title>
+        <link><![CDATA[https://tuoitre.vn/tin-1.htm]]></link>
+        <pubDate>12/11/2026 6:57:00 PM</pubDate></item></channel></rss>`,
+      { sourceId: "tuoitre", sourceName: "Tuổi Trẻ", topic: "thoi-su", url: "https://tuoitre.vn/rss/thoi-su.rss" },
+    );
+    assert.equal(items[0].publishedAtMs, vn1857);
+  });
+
+  it("decodes named, numeric and double-encoded entities in Thanh Niên titles and descriptions", () => {
+    assert.equal(decodeHtmlEntities("Kh&aacute;t vọng &#039;h&ugrave;ng cường&#039;"), "Khát vọng 'hùng cường'");
+    assert.equal(decodeHtmlEntities("&amp;lt;b&amp;gt;"), "&lt;b&gt;");
+    assert.equal(decodeHtmlEntities("&amp;aacute;", 2), "á");
+    assert.equal(decodeHtmlEntities("&amp;amp;amp;", 2), "&amp;");
+    assert.equal(decodeHtmlEntities("AT&T &unknown; &#x1F600;"), "AT&T &unknown; \u{1F600}");
+
+    const items = parseRssItems(
+      `<rss><channel><item>
+        <title><![CDATA[C&ocirc;ng an Quảng Ng&atilde;i &amp;aacute;]]></title>
+        <description><![CDATA[<a href="https://thanhnien.vn/a.htm"><img src="https://images2.thanhnien.vn/a.jpg"></a> C&ocirc;ng an tỉnh ph&aacute;t th&ocirc;ng b&aacute;o &ndash; xong.]]></description>
+        <link>https://thanhnien.vn/a.htm</link>
+        <pubDate>Fri, 11 Dec 26 21:21:00 +0700</pubDate></item></channel></rss>`,
+      { sourceId: "thanhnien", sourceName: "Thanh Niên", topic: "thoi-su", url: "https://thanhnien.vn/rss/thoi-su.rss" },
+    );
+    assert.equal(items[0].title, "Công an Quảng Ngãi á");
+    assert.equal(items[0].description, "Công an tỉnh phát thông báo \u2013 xong.");
+    assert.equal(items[0].imageUrl, "https://images2.thanhnien.vn/a.jpg");
+    assert.equal(items[0].publishedAtMs, Date.UTC(2026, 11, 11, 14, 21, 0));
+  });
+});
+
 describe("fetchEnrichedMovies", () => {
   it("returns curated open catalog without TMDB credentials", async () => {
     const result = await fetchEnrichedMovies({ lang: "vi" });
@@ -80,6 +124,8 @@ describe("fetchEnrichedMovies", () => {
     assert.equal(bunny.posterUrl, "https://image.tmdb.org/t/p/w500/poster.jpg");
     assert.equal(bunny.rating, 7.2);
     assert.match(bunny.attribution, /TMDB/);
+     // The streamed file's own length wins over TMDB's rounded runtime (10 min here).
+    assert.equal(bunny.durationSec, 596);
   });
 });
 
@@ -255,6 +301,7 @@ describe("Whisper AI endpoint & segment normalization", () => {
         segments: [
           { start: 1.0, end: 3.5, text: "Hello everyone", no_speech_prob: 0.05 },
           { start: 4.0, end: 5.0, text: "Thank you for watching!", no_speech_prob: 0.1 },
+          { start: 8.0, end: 9.0, text: "Hẹn gặp lại các bạn trong những video tiếp theo.", no_speech_prob: 0.1 },
           { start: 5.5, end: 7.0, text: "silence noise", no_speech_prob: 0.9 },
         ],
       },

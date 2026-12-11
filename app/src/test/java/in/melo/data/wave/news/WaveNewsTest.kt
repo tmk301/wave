@@ -38,6 +38,60 @@ class WaveNewsTest {
         assertTrue(items[0].description.contains("tóm tắt tin nhanh chóng"))
     }
 
+    @Test fun tuoiTreDatesWithoutZoneAreReadAsVietnamTime() {
+        // Tuổi Trẻ writes month/day/year and 12-hour time with no zone; 18:57 in Vietnam is 11:57 UTC.
+        val expected = java.time.ZonedDateTime.of(2026, 12, 11, 18, 57, 0, 0, java.time.ZoneId.of("Asia/Ho_Chi_Minh"))
+            .toInstant().toEpochMilli()
+        assertEquals(expected, RssXmlParser.parseDateMs("12/11/2026 6:57:00 PM"))
+        assertEquals(expected - 12 * 3_600_000L, RssXmlParser.parseDateMs("12/11/2026 6:57:00 AM"))
+
+        val xml = """
+            <rss version="2.0"><channel><item>
+              <title><![CDATA[Tin Tuổi Trẻ]]></title>
+              <link><![CDATA[https://tuoitre.vn/tin-1.htm]]></link>
+              <pubDate>12/11/2026 6:57:00 PM</pubDate>
+            </item></channel></rss>
+        """.trimIndent()
+        val spec = DirectRssFeedSpec("tuoitre", "Tuổi Trẻ", "thoi-su", "https://tuoitre.vn/rss/thoi-su.rss")
+        assertEquals(expected, RssXmlParser.parse(xml, spec, nowMs = 1L).single().publishedAtMs)
+    }
+
+    @Test fun rfc822DatesKeepTheirZoneAndTwoDigitYears() {
+        val expected = java.time.ZonedDateTime.of(2026, 12, 11, 21, 28, 26, 0, java.time.ZoneId.of("Asia/Ho_Chi_Minh"))
+            .toInstant().toEpochMilli()
+        // Thanh Niên: two-digit year.
+        assertEquals(expected, RssXmlParser.parseDateMs("Fri, 11 Dec 26 21:28:26 +0700"))
+        assertEquals(expected, RssXmlParser.parseDateMs("Fri, 11 Dec 2026 21:28:26 +0700"))
+        assertEquals(expected, RssXmlParser.parseDateMs("2026-12-11T21:28:26+07:00"))
+        assertEquals(expected, RssXmlParser.parseDateMs("2026-12-11T14:28:26Z"))
+    }
+
+    @Test fun htmlEntitiesInThanhNienFeedAndProxyArticlesAreDecoded() {
+        val xml = """
+            <rss version="2.0"><channel><item>
+              <title><![CDATA[Thủ tướng: Kh&aacute;t vọng Việt Nam &#039;h&ugrave;ng cường&#039;]]></title>
+              <description><![CDATA[<a href="https://thanhnien.vn/a.htm"><img src="https://images2.thanhnien.vn/a.jpg"></a> C&ocirc;ng an t&igrave;m người &amp;amp;aacute;]]></description>
+              <link>https://thanhnien.vn/a.htm</link>
+              <pubDate>Fri, 11 Dec 26 21:21:00 +0700</pubDate>
+            </item></channel></rss>
+        """.trimIndent()
+        val spec = DirectRssFeedSpec("thanhnien", "Thanh Niên", "thoi-su", "https://thanhnien.vn/rss/thoi-su.rss")
+        val item = RssXmlParser.parse(xml, spec).single()
+        assertEquals("Thủ tướng: Khát vọng Việt Nam 'hùng cường'", item.title)
+        assertFalse(item.description, item.description.contains("&"))
+        assertTrue(item.description.startsWith("Công an tìm người"))
+
+        // Articles from wave-api can still carry named or double-encoded entities.
+        val fromProxy = WaveArticle("p1", "Kh&amp;aacute;t vọng", "M&ocirc; tả &amp; ghi ch&uacute;", "https://thanhnien.vn/p1.htm",
+            null, "thanhnien", "Thanh Niên", "thoi-su", 1L)
+        val cleaned = RssXmlParser.withDecodedText(fromProxy)
+        assertEquals("Khát vọng", cleaned.title)
+        assertEquals("Mô tả & ghi chú", cleaned.description)
+        // At most two passes: literal text that merely looks encoded three times keeps one level.
+        assertEquals("&amp;", RssXmlParser.decodeEntities("&amp;amp;amp;"))
+        assertEquals("Tom & Jerry", RssXmlParser.decodeEntities("Tom & Jerry"))
+    }
+
     @Test fun newsStoreKeepsSavedArticlesAcrossRefreshesAndClearsReadHistory() {
         val dir = Files.createTempDirectory("wave-news-store").toFile()
         try {

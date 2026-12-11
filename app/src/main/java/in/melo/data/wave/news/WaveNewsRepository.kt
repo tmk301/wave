@@ -149,7 +149,7 @@ class WaveNewsRepository internal constructor(
     private suspend fun fetchViaProxy(topicKey: String): List<WaveArticle> {
         val raw = proxyNewsFetcher(topicKey) ?: return emptyList()
         return runCatching {
-            WaveNewsStore.JSON.decodeFromString<NewsApiPayload>(raw).articles
+            WaveNewsStore.JSON.decodeFromString<NewsApiPayload>(raw).articles.map(RssXmlParser::withDecodedText)
         }.getOrDefault(emptyList())
     }
 
@@ -183,7 +183,9 @@ class WaveNewsRepository internal constructor(
         activeCustom.map { source ->
             async(Dispatchers.IO) {
                 val viaProxy = proxyCustomFeedFetcher(source, limit)?.let { raw ->
-                    runCatching { WaveNewsStore.JSON.decodeFromString<NewsApiPayload>(raw).articles }.getOrNull()
+                    runCatching {
+                        WaveNewsStore.JSON.decodeFromString<NewsApiPayload>(raw).articles.map(RssXmlParser::withDecodedText)
+                    }.getOrNull()
                 }.orEmpty()
                 if (viaProxy.isNotEmpty()) {
                     viaProxy

@@ -60,15 +60,30 @@ object RssXmlParser {
         DirectRssFeedSpec("dantri", "Dân Trí", "khoa-hoc", "https://dantri.com.vn/rss/khoa-hoc.rss"),
     )
 
+    // RFC 822 dates use "yy": it reads two-digit years (Thanh Niên writes "11 Dec 26") in the current
+    // century and four-digit years literally.
     private val dateFormats = listOf(
-        "EEE, dd MMM yyyy HH:mm:ss Z",
-        "EEE, d MMM yyyy HH:mm:ss Z",
-        "EEE, dd MMM yyyy HH:mm:ss zzz",
+        "EEE, dd MMM yy HH:mm:ss Z",
+        "EEE, d MMM yy HH:mm:ss Z",
+        "EEE, dd MMM yy HH:mm:ss zzz",
         "yyyy-MM-dd'T'HH:mm:ssXXX",
         "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
         "yyyy-MM-dd'T'HH:mm:ss'Z'",
         "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",
     )
+
+    /**
+     * Dates written without a zone, such as Tuổi Trẻ's "12/11/2026 6:57:00 PM". The outlets are Vietnamese,
+     * so these are Vietnam local time. Tried last: SimpleDateFormat ignores trailing text, so a zone-less
+     * ISO pattern would otherwise swallow dates that do carry an offset.
+     */
+    private val localDateFormats = listOf(
+        "MM/dd/yyyy h:mm:ss a",
+        "MM/dd/yyyy HH:mm:ss",
+        "yyyy-MM-dd'T'HH:mm:ss",
+        "yyyy-MM-dd HH:mm:ss",
+    )
+    private val vietnamTimeZone: TimeZone = TimeZone.getTimeZone("Asia/Ho_Chi_Minh")
 
     fun parse(raw: String, spec: DirectRssFeedSpec, limit: Int = 15, nowMs: Long = System.currentTimeMillis()): List<WaveArticle> =
         parseDocument(raw, spec, limit, nowMs).articles
@@ -94,7 +109,7 @@ object RssXmlParser {
             for (item in rssItems) {
                 if (out.size >= limit) break
                 val rawTitle = item.selectFirst("title")?.text().orEmpty()
-                val title = Jsoup.parse(rawTitle).text().trim()
+                val title = decodeEntities(Jsoup.parse(rawTitle).text()).trim()
                 val rawLink = item.selectFirst("link")?.text().orEmpty().trim()
                 val canonicalLink = canonicalLink(rawLink) ?: continue
                 if (title.isBlank()) continue
@@ -102,7 +117,7 @@ object RssXmlParser {
                 val rawDesc = item.selectFirst("description")?.text().orEmpty()
                     .ifBlank { item.selectFirst("content|encoded")?.text().orEmpty() }
                 val descDoc = Jsoup.parse(rawDesc)
-                val cleanDesc = descDoc.text().replace(Regex("\\s+"), " ").trim().ifBlank { title }
+                val cleanDesc = decodeEntities(descDoc.text()).replace(Regex("\\s+"), " ").trim().ifBlank { title }
 
                 val enclosureUrl = item.selectFirst("enclosure")?.attr("url").orEmpty()
                 val mediaUrl = item.selectFirst("media|content, media|thumbnail")?.attr("url").orEmpty()
@@ -138,7 +153,7 @@ object RssXmlParser {
             for (entry in atomEntries) {
                 if (out.size >= limit) break
                 val rawTitle = entry.selectFirst("title")?.text().orEmpty()
-                val title = Jsoup.parse(rawTitle).text().trim()
+                val title = decodeEntities(Jsoup.parse(rawTitle).text()).trim()
                 val altLink = entry.select("link").firstOrNull { linkEl ->
                     val rel = linkEl.attr("rel").lowercase(Locale.ROOT)
                     (rel.isBlank() || rel == "alternate") && linkEl.attr("href").isNotBlank()
@@ -153,7 +168,7 @@ object RssXmlParser {
                 val rawDesc = entry.selectFirst("summary")?.text().orEmpty()
                     .ifBlank { entry.selectFirst("content")?.text().orEmpty() }
                 val descDoc = Jsoup.parse(rawDesc)
-                val cleanDesc = descDoc.text().replace(Regex("\\s+"), " ").trim().ifBlank { title }
+                val cleanDesc = decodeEntities(descDoc.text()).replace(Regex("\\s+"), " ").trim().ifBlank { title }
 
                 val mediaUrl = entry.selectFirst("media|content, media|thumbnail")?.attr("url").orEmpty()
                 val imgUrl = descDoc.selectFirst("img")?.let { img ->
@@ -196,7 +211,7 @@ object RssXmlParser {
         for (i in 0 until itemsArr.length()) {
             if (out.size >= limit) break
             val row = itemsArr.optJSONObject(i) ?: continue
-            val title = Jsoup.parse(row.optString("title", "")).text().trim()
+            val title = decodeEntities(Jsoup.parse(row.optString("title", "")).text()).trim()
             val link = canonicalLink(
                 row.optString("url", "").ifBlank { row.optString("external_url", "") }
             ) ?: continue
@@ -206,7 +221,7 @@ object RssXmlParser {
                 .ifBlank { row.optString("content_text", "") }
                 .ifBlank { row.optString("content_html", "") }
             val descDoc = Jsoup.parse(rawDesc)
-            val cleanDesc = descDoc.text().replace(Regex("\\s+"), " ").trim().ifBlank { title }
+            val cleanDesc = decodeEntities(descDoc.text()).replace(Regex("\\s+"), " ").trim().ifBlank { title }
             val imageUrl = firstHttpImage(
                 row.optString("image", ""),
                 row.optString("banner_image", ""),
@@ -242,7 +257,7 @@ object RssXmlParser {
             .firstOrNull { it.startsWith("http://") || it.startsWith("https://") }
             ?.let { if (it.startsWith("http://")) "https://${it.removePrefix("http://")}" else it }
 
-    private fun parseDateMs(raw: String): Long? {
+    internal fun parseDateMs(raw: String): Long? {
         if (raw.isBlank()) return null
         for (pattern in dateFormats) {
             val parsed = runCatching {
@@ -252,7 +267,40 @@ object RssXmlParser {
             }.getOrNull()
             if (parsed != null) return parsed
         }
+        for (pattern in localDateFormats) {
+            val parsed = runCatching {
+                SimpleDateFormat(pattern, Locale.US).apply { timeZone = vietnamTimeZone }.parse(raw)?.time
+            }.getOrNull()
+            if (parsed != null) return parsed
+        }
         return null
+    }
+
+    /**
+     * Decodes HTML entities left in already-extracted text. Some feeds (Thanh Niên) put entities such as
+     * "&aacute;" inside CDATA, and `wave-api` passed named entities through, sometimes encoded twice
+     * ("&amp;aacute;"). Decodes until stable, at most two passes, so literal text is not over-decoded.
+     */
+    internal fun decodeEntities(raw: String): String {
+        var current = raw
+        repeat(2) {
+            if ('&' !in current) return current
+            val next = Parser.unescapeEntities(current, false)
+            if (next == current) return current
+            current = next
+        }
+        return current
+    }
+
+    /** Cleans title and description of an article that came from `wave-api` rather than this parser. */
+    fun withDecodedText(article: WaveArticle): WaveArticle {
+        val title = decodeEntities(article.title).trim()
+        val description = decodeEntities(article.description).trim()
+        return if (title == article.title && description == article.description) {
+            article
+        } else {
+            article.copy(title = title, description = description)
+        }
     }
 
     internal fun sha1Short(value: String): String {

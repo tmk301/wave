@@ -58,10 +58,23 @@ class WaveMovieRepository internal constructor(
                 WaveMovieStore.JSON.decodeFromString<MoviesApiPayload>(raw)
             }.getOrNull() ?: return false
             if (payload.movies.isEmpty()) return false
-            store.saveCatalog(payload.movies)
+            store.saveCatalog(withSeedDurations(payload.movies))
             true
         } finally {
             mutableRefreshing.value = false
+        }
+    }
+
+    /**
+     * The bundled seed's durations are measured from the files we stream, while the server may pass TMDB's
+     * runtime, rounded to minutes and sometimes of another cut (Big Buck Bunny: 8:00 instead of 9:56).
+     */
+    private fun withSeedDurations(movies: List<WaveMovie>): List<WaveMovie> {
+        val seedDurations = runCatching { seedLoader() }.getOrDefault(emptyList())
+            .associate { it.id to it.durationSec }
+        return movies.map { movie ->
+            val seeded = seedDurations[movie.id]
+            if (seeded != null && seeded > 0 && seeded != movie.durationSec) movie.copy(durationSec = seeded) else movie
         }
     }
 

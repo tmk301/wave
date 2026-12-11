@@ -85,6 +85,21 @@ class WaveMovieStoreTest {
         }
     }
 
+    @Test fun refreshKeepsTheSeedDurationOverTheServerRuntime() = runTest {
+        val dir = Files.createTempDirectory("wave-movie-duration").toFile()
+        try {
+            // Server (TMDB) says 8 minutes for Big Buck Bunny; the bundled seed has the streamed file's 596 s.
+            val remoteJson = """{"movies":[{"id":"m1","title":"Big Buck Bunny","durationSec":480,"streamUrl":"https://example.test/bbb.mp4"},{"id":"m9","title":"Other","durationSec":300,"streamUrl":"https://example.test/o.mp4"}]}"""
+            val seed = sampleMovies.map { if (it.id == "m1") it.copy(durationSec = 596) else it }
+            val repo = WaveMovieRepository(store = WaveMovieStore(dir), seedLoader = { seed }, remoteFetcher = { remoteJson })
+            assertTrue(repo.refresh(force = true))
+            assertEquals(596, repo.findById("m1")?.durationSec)
+            assertEquals(300, repo.findById("m9")?.durationSec)
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
+
     @Test fun legacySchemaCatalogCacheIsUpgradedToSeedWhileKeepingProgress() {
         val dir = Files.createTempDirectory("wave-movie-upgrade").toFile()
         try {

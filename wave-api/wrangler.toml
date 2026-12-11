@@ -2,11 +2,16 @@ name = "wave-api"
 main = "src/index.ts"
 compatibility_date = "2025-06-01"
 
+[ai]
+binding = "AI"
+
 [vars]
 AI_RATE_LIMIT_PER_MINUTE = "20"
+WHISPER_RATE_LIMIT_PER_MINUTE = "24"
 NEWS_CACHE_TTL_SEC = "600"
 MOVIES_CACHE_TTL_SEC = "86400"
 AI_CACHE_TTL_SEC = "86400"
+WHISPER_CACHE_TTL_SEC = "86400"
 GEMINI_MODEL = "gemini-flash-lite-latest"
 
 [[durable_objects.bindings]]

@@ -8,11 +8,13 @@
  */
 package `in`.melo.data.wave.news
 
+import org.json.JSONObject
 import org.jsoup.Jsoup
 import org.jsoup.parser.Parser
 import java.security.MessageDigest
 import java.text.SimpleDateFormat
 import java.util.Locale
+import java.util.TimeZone
 
 data class DirectRssFeedSpec(
     val sourceId: String,
@@ -21,9 +23,15 @@ data class DirectRssFeedSpec(
     val url: String,
 )
 
+data class ParsedFeedDocument(
+    val format: String?,
+    val feedTitle: String?,
+    val articles: List<WaveArticle>,
+)
+
 /**
- * Direct RSS XML parser (Jsoup XML mode) used as fallback whenever the `wave-api` proxy
- * is not configured or temporarily unreachable. Strictly reads official public RSS endpoints.
+ * Multi-format feed parser (RSS 2.0, Atom 1.0, JSON Feed 1.1) used for both official RSS fallbacks
+ * and user-added custom feeds. Strictly parses valid feed payloads without HTML article scraping.
  */
 object RssXmlParser {
     val officialFeeds: List<DirectRssFeedSpec> = listOf(
@@ -57,44 +65,161 @@ object RssXmlParser {
         "EEE, d MMM yyyy HH:mm:ss Z",
         "EEE, dd MMM yyyy HH:mm:ss zzz",
         "yyyy-MM-dd'T'HH:mm:ssXXX",
+        "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+        "yyyy-MM-dd'T'HH:mm:ss'Z'",
+        "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",
     )
 
-    fun parse(xml: String, spec: DirectRssFeedSpec, limit: Int = 15, nowMs: Long = System.currentTimeMillis()): List<WaveArticle> {
-        if (xml.isBlank()) return emptyList()
-        val doc = Jsoup.parse(xml, "", Parser.xmlParser())
-        val out = ArrayList<WaveArticle>()
-        for (item in doc.select("item")) {
-            if (out.size >= limit) break
-            val rawTitle = item.selectFirst("title")?.text().orEmpty()
-            val title = Jsoup.parse(rawTitle).text().trim()
-            val rawLink = item.selectFirst("link")?.text().orEmpty().trim()
-            if (title.isBlank() || !rawLink.startsWith("http")) continue
+    fun parse(raw: String, spec: DirectRssFeedSpec, limit: Int = 15, nowMs: Long = System.currentTimeMillis()): List<WaveArticle> =
+        parseDocument(raw, spec, limit, nowMs).articles
 
-            val canonicalLink = rawLink.substringBefore('#').let {
-                if (it.startsWith("http://")) "https://${it.removePrefix("http://")}" else it
+    fun parseDocument(
+        raw: String,
+        spec: DirectRssFeedSpec,
+        limit: Int = 15,
+        nowMs: Long = System.currentTimeMillis(),
+    ): ParsedFeedDocument {
+        val trimmed = raw.trimStart()
+        if (trimmed.isBlank()) return ParsedFeedDocument(null, null, emptyList())
+        if (trimmed.startsWith("{")) {
+            return parseJsonFeed(trimmed, spec, limit, nowMs)
+        }
+
+        val doc = Jsoup.parse(trimmed, "", Parser.xmlParser())
+        val rssItems = doc.select("item")
+        if (rssItems.isNotEmpty()) {
+            val feedTitle = doc.selectFirst("channel > title")?.text()?.let { Jsoup.parse(it).text().trim() }
+                ?.takeIf { it.isNotBlank() }?.take(120)
+            val out = ArrayList<WaveArticle>()
+            for (item in rssItems) {
+                if (out.size >= limit) break
+                val rawTitle = item.selectFirst("title")?.text().orEmpty()
+                val title = Jsoup.parse(rawTitle).text().trim()
+                val rawLink = item.selectFirst("link")?.text().orEmpty().trim()
+                val canonicalLink = canonicalLink(rawLink) ?: continue
+                if (title.isBlank()) continue
+
+                val rawDesc = item.selectFirst("description")?.text().orEmpty()
+                    .ifBlank { item.selectFirst("content|encoded")?.text().orEmpty() }
+                val descDoc = Jsoup.parse(rawDesc)
+                val cleanDesc = descDoc.text().replace(Regex("\\s+"), " ").trim().ifBlank { title }
+
+                val enclosureUrl = item.selectFirst("enclosure")?.attr("url").orEmpty()
+                val mediaUrl = item.selectFirst("media|content, media|thumbnail")?.attr("url").orEmpty()
+                val imgUrl = descDoc.selectFirst("img")?.let { img ->
+                    img.attr("data-original").ifBlank { img.attr("src") }
+                }.orEmpty()
+                val imageUrl = firstHttpImage(enclosureUrl, mediaUrl, imgUrl)
+
+                val pubDateRaw = item.selectFirst("pubDate")?.text().orEmpty().trim()
+                    .ifBlank { item.selectFirst("dc|date")?.text().orEmpty().trim() }
+                val publishedAtMs = parseDateMs(pubDateRaw) ?: nowMs
+
+                out += WaveArticle(
+                    id = sha1Short(canonicalLink),
+                    title = title,
+                    description = cleanDesc,
+                    link = canonicalLink,
+                    imageUrl = imageUrl,
+                    sourceId = spec.sourceId,
+                    sourceName = spec.sourceName,
+                    topic = spec.topic,
+                    publishedAtMs = publishedAtMs,
+                )
             }
-            val rawDesc = item.selectFirst("description")?.text().orEmpty()
+            return ParsedFeedDocument(if (out.isNotEmpty()) "rss" else null, feedTitle, out)
+        }
+
+        val atomEntries = doc.select("entry")
+        if (atomEntries.isNotEmpty()) {
+            val feedTitle = doc.selectFirst("feed > title")?.text()?.let { Jsoup.parse(it).text().trim() }
+                ?.takeIf { it.isNotBlank() }?.take(120)
+            val out = ArrayList<WaveArticle>()
+            for (entry in atomEntries) {
+                if (out.size >= limit) break
+                val rawTitle = entry.selectFirst("title")?.text().orEmpty()
+                val title = Jsoup.parse(rawTitle).text().trim()
+                val altLink = entry.select("link").firstOrNull { linkEl ->
+                    val rel = linkEl.attr("rel").lowercase(Locale.ROOT)
+                    (rel.isBlank() || rel == "alternate") && linkEl.attr("href").isNotBlank()
+                }?.attr("href").orEmpty().ifBlank {
+                    entry.selectFirst("link[href]")?.attr("href").orEmpty()
+                }.ifBlank {
+                    entry.selectFirst("link")?.text().orEmpty()
+                }
+                val canonicalLink = canonicalLink(altLink) ?: continue
+                if (title.isBlank()) continue
+
+                val rawDesc = entry.selectFirst("summary")?.text().orEmpty()
+                    .ifBlank { entry.selectFirst("content")?.text().orEmpty() }
+                val descDoc = Jsoup.parse(rawDesc)
+                val cleanDesc = descDoc.text().replace(Regex("\\s+"), " ").trim().ifBlank { title }
+
+                val mediaUrl = entry.selectFirst("media|content, media|thumbnail")?.attr("url").orEmpty()
+                val imgUrl = descDoc.selectFirst("img")?.let { img ->
+                    img.attr("data-original").ifBlank { img.attr("src") }
+                }.orEmpty()
+                val imageUrl = firstHttpImage(mediaUrl, imgUrl)
+
+                val dateRaw = entry.selectFirst("published")?.text().orEmpty().trim()
+                    .ifBlank { entry.selectFirst("updated")?.text().orEmpty().trim() }
+                val publishedAtMs = parseDateMs(dateRaw) ?: nowMs
+
+                out += WaveArticle(
+                    id = sha1Short(canonicalLink),
+                    title = title,
+                    description = cleanDesc,
+                    link = canonicalLink,
+                    imageUrl = imageUrl,
+                    sourceId = spec.sourceId,
+                    sourceName = spec.sourceName,
+                    topic = spec.topic,
+                    publishedAtMs = publishedAtMs,
+                )
+            }
+            return ParsedFeedDocument(if (out.isNotEmpty()) "atom" else null, feedTitle, out)
+        }
+
+        return ParsedFeedDocument(null, null, emptyList())
+    }
+
+    private fun parseJsonFeed(
+        raw: String,
+        spec: DirectRssFeedSpec,
+        limit: Int,
+        nowMs: Long,
+    ): ParsedFeedDocument {
+        val obj = runCatching { JSONObject(raw) }.getOrNull() ?: return ParsedFeedDocument(null, null, emptyList())
+        val itemsArr = obj.optJSONArray("items") ?: return ParsedFeedDocument(null, null, emptyList())
+        val feedTitle = obj.optString("title", "").trim().takeIf { it.isNotBlank() }?.take(120)
+        val out = ArrayList<WaveArticle>()
+        for (i in 0 until itemsArr.length()) {
+            if (out.size >= limit) break
+            val row = itemsArr.optJSONObject(i) ?: continue
+            val title = Jsoup.parse(row.optString("title", "")).text().trim()
+            val link = canonicalLink(
+                row.optString("url", "").ifBlank { row.optString("external_url", "") }
+            ) ?: continue
+            if (title.isBlank()) continue
+
+            val rawDesc = row.optString("summary", "")
+                .ifBlank { row.optString("content_text", "") }
+                .ifBlank { row.optString("content_html", "") }
             val descDoc = Jsoup.parse(rawDesc)
             val cleanDesc = descDoc.text().replace(Regex("\\s+"), " ").trim().ifBlank { title }
-
-            val enclosureUrl = item.selectFirst("enclosure")?.attr("url").orEmpty()
-            val mediaUrl = item.selectFirst("media|content, media|thumbnail")?.attr("url").orEmpty()
-            val imgUrl = descDoc.selectFirst("img")?.let { img ->
-                img.attr("data-original").ifBlank { img.attr("src") }
-            }.orEmpty()
-            val imageUrl = listOf(enclosureUrl, mediaUrl, imgUrl)
-                .map { it.trim() }
-                .firstOrNull { it.startsWith("http") }
-                ?.let { if (it.startsWith("http://")) "https://${it.removePrefix("http://")}" else it }
-
-            val pubDateRaw = item.selectFirst("pubDate")?.text().orEmpty().trim()
-            val publishedAtMs = parseDateMs(pubDateRaw) ?: nowMs
+            val imageUrl = firstHttpImage(
+                row.optString("image", ""),
+                row.optString("banner_image", ""),
+                descDoc.selectFirst("img")?.attr("src").orEmpty(),
+            )
+            val dateRaw = row.optString("date_published", "").ifBlank { row.optString("date_modified", "") }
+            val publishedAtMs = parseDateMs(dateRaw) ?: nowMs
 
             out += WaveArticle(
-                id = sha1Short(canonicalLink),
+                id = sha1Short(link),
                 title = title,
                 description = cleanDesc,
-                link = canonicalLink,
+                link = link,
                 imageUrl = imageUrl,
                 sourceId = spec.sourceId,
                 sourceName = spec.sourceName,
@@ -102,14 +227,28 @@ object RssXmlParser {
                 publishedAtMs = publishedAtMs,
             )
         }
-        return out
+        return ParsedFeedDocument(if (out.isNotEmpty()) "json" else null, feedTitle, out)
     }
+
+    private fun canonicalLink(raw: String): String? {
+        val cleaned = raw.trim().substringBefore('#')
+        if (!cleaned.startsWith("http://") && !cleaned.startsWith("https://")) return null
+        return if (cleaned.startsWith("http://")) "https://${cleaned.removePrefix("http://")}" else cleaned
+    }
+
+    private fun firstHttpImage(vararg candidates: String): String? =
+        candidates.asSequence()
+            .map { it.trim() }
+            .firstOrNull { it.startsWith("http://") || it.startsWith("https://") }
+            ?.let { if (it.startsWith("http://")) "https://${it.removePrefix("http://")}" else it }
 
     private fun parseDateMs(raw: String): Long? {
         if (raw.isBlank()) return null
         for (pattern in dateFormats) {
             val parsed = runCatching {
-                SimpleDateFormat(pattern, Locale.US).parse(raw)?.time
+                SimpleDateFormat(pattern, Locale.US).apply {
+                    if (pattern.endsWith("'Z'")) timeZone = TimeZone.getTimeZone("UTC")
+                }.parse(raw)?.time
             }.getOrNull()
             if (parsed != null) return parsed
         }

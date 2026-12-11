@@ -222,6 +222,10 @@ data class AppSettings(
     /** Wave 3-in-1 AI & Privacy toggles (FR-04, FR-16, FR-18, FR-19). */
     val aiRecommendationsEnabled: Boolean = true,
     val aiNewsSummaryEnabled: Boolean = true,
+    /** Automatically generate synced lyrics with Wave Whisper AI when standard providers return none. */
+    val aiWhisperAutoLyrics: Boolean = false,
+    /** Preferred movie subtitle mode: "off", "original", "vi", or "bilingual". */
+    val aiMovieSubtitleMode: String = SUBTITLE_MODE_OFF,
     /** Optional HTTPS (or localhost) override for the Wave proxy base URL. */
     val waveApiCustomUrl: String = "",
 ) {
@@ -298,6 +302,8 @@ data class AppSettings(
         .put("discordInfoDismissed", discordInfoDismissed)
         .put("aiRecommendationsEnabled", aiRecommendationsEnabled)
         .put("aiNewsSummaryEnabled", aiNewsSummaryEnabled)
+        .put("aiWhisperAutoLyrics", aiWhisperAutoLyrics)
+        .put("aiMovieSubtitleMode", aiMovieSubtitleMode)
         .put("waveApiCustomUrl", waveApiCustomUrl)
 
     companion object {
@@ -331,6 +337,10 @@ data class AppSettings(
         const val DIAL_TILE_STYLE_PLAIN = "plain"
         const val DIAL_TILE_STYLE_EDGE = "edge"
         const val DIAL_TILE_STYLE_GLASS = "glass"
+        const val SUBTITLE_MODE_OFF = "off"
+        const val SUBTITLE_MODE_ORIGINAL = "original"
+        const val SUBTITLE_MODE_VIETNAMESE = "vi"
+        const val SUBTITLE_MODE_BILINGUAL = "bilingual"
 
         /** Unknown or missing fields keep their default, so old backups stay valid. */
         fun fromJson(json: JSONObject): AppSettings {
@@ -475,6 +485,10 @@ data class AppSettings(
                 discordInfoDismissed = json.optBoolean("discordInfoDismissed", d.discordInfoDismissed),
                 aiRecommendationsEnabled = json.optBoolean("aiRecommendationsEnabled", d.aiRecommendationsEnabled),
                 aiNewsSummaryEnabled = json.optBoolean("aiNewsSummaryEnabled", d.aiNewsSummaryEnabled),
+                aiWhisperAutoLyrics = json.optBoolean("aiWhisperAutoLyrics", d.aiWhisperAutoLyrics),
+                aiMovieSubtitleMode = json.optString("aiMovieSubtitleMode", d.aiMovieSubtitleMode)
+                    .takeIf { it in setOf(SUBTITLE_MODE_OFF, SUBTITLE_MODE_ORIGINAL, SUBTITLE_MODE_VIETNAMESE, SUBTITLE_MODE_BILINGUAL) }
+                    ?: d.aiMovieSubtitleMode,
                 waveApiCustomUrl = json.optString("waveApiCustomUrl", d.waveApiCustomUrl),
             )
         }

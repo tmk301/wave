@@ -19,13 +19,14 @@ import java.io.IOException
 
 /**
  * Atomic file-backed offline store for Wave News: cached RSS feed, explicitly saved offline
- * articles, cached AI summaries, and local reading history.
+ * articles, cached AI summaries, local reading history, and user-managed news sources.
  */
 class WaveNewsStore(private val rootDir: File) {
     private val feedFile = File(rootDir, "feed-cache.json")
     private val savedFile = File(rootDir, "saved-articles.json")
     private val summariesFile = File(rootDir, "summaries.json")
     private val historyFile = File(rootDir, "read-history.json")
+    private val sourcesFile = File(rootDir, "sources.json")
 
     private val mutableFeed = MutableStateFlow<List<WaveArticle>>(emptyList())
     val feed: StateFlow<List<WaveArticle>> = mutableFeed.asStateFlow()
@@ -42,6 +43,12 @@ class WaveNewsStore(private val rootDir: File) {
     private val mutableReadHistory = MutableStateFlow<List<ReadArticleRecord>>(emptyList())
     val readHistory: StateFlow<List<ReadArticleRecord>> = mutableReadHistory.asStateFlow()
 
+    private val mutableCustomSources = MutableStateFlow<List<CustomNewsSource>>(emptyList())
+    val customSources: StateFlow<List<CustomNewsSource>> = mutableCustomSources.asStateFlow()
+
+    private val mutableDisabledDefaults = MutableStateFlow<Set<String>>(emptySet())
+    val disabledDefaultSources: StateFlow<Set<String>> = mutableDisabledDefaults.asStateFlow()
+
     private var loaded = false
 
     @Synchronized
@@ -55,20 +62,112 @@ class WaveNewsStore(private val rootDir: File) {
         mutableSaved.value = readJson<List<WaveArticle>>(savedFile).orEmpty()
         mutableSummaries.value = readJson<List<ArticleAiSummary>>(summariesFile).orEmpty().associateBy { it.articleId }
         mutableReadHistory.value = readJson<List<ReadArticleRecord>>(historyFile).orEmpty()
+        readJson<NewsSourcesConfig>(sourcesFile)?.let { cfg ->
+            mutableCustomSources.value = cfg.customSources
+            mutableDisabledDefaults.value = cfg.disabledDefaultSources
+        }
     }
 
     @Synchronized
-    fun saveFeed(articles: List<WaveArticle>, updatedAtMs: Long = System.currentTimeMillis()) {
-        if (articles.isEmpty()) return
+    fun saveFeed(articles: List<WaveArticle>, updatedAtMs: Long = System.currentTimeMillis(), replaceAll: Boolean = false) {
         ensureLoaded()
-        // Merge newly fetched articles with existing cached topics while deduplicating by id.
+        if (articles.isEmpty() && !replaceAll) return
+        val allowedSources = activeSourceIds()
         val merged = LinkedHashMap<String, WaveArticle>()
-        articles.forEach { merged[it.id] = it }
-        mutableFeed.value.forEach { old -> if (old.id !in merged) merged[old.id] = old }
+        articles.forEach { if (it.sourceId in allowedSources) merged[it.id] = it }
+        if (!replaceAll) {
+            mutableFeed.value.forEach { old ->
+                if (old.id !in merged && old.sourceId in allowedSources) merged[old.id] = old
+            }
+        }
         val sorted = merged.values.sortedByDescending { it.publishedAtMs }.take(MAX_CACHED_FEED)
         mutableFeed.value = sorted
         mutableLastUpdatedMs.value = updatedAtMs
         writeJson(feedFile, NewsFeedCache(sorted, updatedAtMs))
+    }
+
+    @Synchronized
+    fun upsertCustomSource(source: CustomNewsSource) {
+        ensureLoaded()
+        val current = mutableCustomSources.value.toMutableList()
+        val existingIdx = current.indexOfFirst {
+            it.id == source.id || it.feedUrl.equals(source.feedUrl, ignoreCase = true)
+        }
+        if (existingIdx >= 0) {
+            current[existingIdx] = source
+        } else {
+            current.add(0, source)
+        }
+        mutableCustomSources.value = current
+        persistSourcesAndPruneFeed()
+    }
+
+    @Synchronized
+    fun deleteCustomSource(sourceId: String) {
+        ensureLoaded()
+        mutableCustomSources.value = mutableCustomSources.value.filterNot { it.id == sourceId }
+        persistSourcesAndPruneFeed()
+    }
+
+    @Synchronized
+    fun toggleCustomSource(sourceId: String, enabled: Boolean) {
+        ensureLoaded()
+        mutableCustomSources.value = mutableCustomSources.value.map {
+            if (it.id == sourceId) it.copy(enabled = enabled) else it
+        }
+        persistSourcesAndPruneFeed()
+    }
+
+    @Synchronized
+    fun setDefaultSourceEnabled(defaultSourceId: String, enabled: Boolean) {
+        ensureLoaded()
+        val next = mutableDisabledDefaults.value.toMutableSet()
+        if (enabled) next.remove(defaultSourceId) else next.add(defaultSourceId)
+        mutableDisabledDefaults.value = next
+        persistSourcesAndPruneFeed()
+    }
+
+    @Synchronized
+    fun exportSourcesConfig(): NewsSourcesConfig {
+        ensureLoaded()
+        return NewsSourcesConfig(
+            customSources = mutableCustomSources.value,
+            disabledDefaultSources = mutableDisabledDefaults.value,
+        )
+    }
+
+    @Synchronized
+    fun replaceSourcesConfig(config: NewsSourcesConfig) {
+        ensureLoaded()
+        mutableCustomSources.value = config.customSources
+        mutableDisabledDefaults.value = config.disabledDefaultSources
+        persistSourcesAndPruneFeed()
+    }
+
+    private fun activeSourceIds(): Set<String> {
+        val enabledDefaults = NewsSourceDirectory.defaultOutlets
+            .map { it.id }
+            .filterNot { it in mutableDisabledDefaults.value }
+        val enabledCustom = mutableCustomSources.value
+            .filter { it.enabled }
+            .map { it.id }
+        return (enabledDefaults + enabledCustom).toSet()
+    }
+
+    private fun persistSourcesAndPruneFeed() {
+        writeJson(
+            sourcesFile,
+            NewsSourcesConfig(
+                customSources = mutableCustomSources.value,
+                disabledDefaultSources = mutableDisabledDefaults.value,
+            )
+        )
+        val allowed = activeSourceIds()
+        val pruned = mutableFeed.value.filter { it.sourceId in allowed }
+        if (pruned.size != mutableFeed.value.size) {
+            mutableFeed.value = pruned
+            writeJson(feedFile, NewsFeedCache(pruned, mutableLastUpdatedMs.value))
+        }
     }
 
     fun findArticle(articleId: String): WaveArticle? {
@@ -170,7 +269,7 @@ class WaveNewsStore(private val rootDir: File) {
     }
 
     companion object {
-        private const val MAX_CACHED_FEED = 180
+        private const val MAX_CACHED_FEED = 220
         private const val MAX_CACHED_SUMMARIES = 120
         private const val MAX_HISTORY = 200
 

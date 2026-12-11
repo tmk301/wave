@@ -1,10 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { discoverFeed, extractAlternateFeedLinks } from "./feedDiscovery.ts";
 import { handleRequest } from "./index.ts";
+import { validateSharedLrcPayload, validateSharedTrackId, type LyricsSqlStorage } from "./lyricsStore.ts";
 import { fetchEnrichedMovies } from "./movies.ts";
-import { parseRssItems } from "./news.ts";
+import { parseFeedItems, parseRssItems } from "./news.ts";
 import { IpRateLimiter } from "./rateLimit.ts";
+import { isSafePublicUrl, normalizeUserUrl } from "./ssrf.ts";
 import { extractBulletsFromModelText, parseSummarizeBody } from "./summarize.ts";
+import { MAX_WHISPER_AUDIO_BYTES, normalizeWhisperSegments, type WhisperAiRunner } from "./whisper.ts";
 
 describe("IpRateLimiter", () => {
   it("allows up to max requests and blocks subsequent ones until window expires", () => {
@@ -139,8 +143,338 @@ describe("summarize helpers & router", () => {
     assert.equal(res.status, 200);
     const text = await res.text();
     assert.ok(!text.includes("secret-123"));
-    const body = JSON.parse(text) as { ok: boolean; geminiConfigured: boolean };
+    const body = JSON.parse(text) as { ok: boolean; geminiConfigured: boolean; whisperConfigured: boolean };
     assert.equal(body.ok, true);
     assert.equal(body.geminiConfigured, true);
+    assert.equal(body.whisperConfigured, false);
+  });
+});
+
+describe("SSRF guard & custom feed discovery", () => {
+  it("blocks localhost, IP literals, private suffixes, and non-standard ports", () => {
+    const blocked = [
+      "http://localhost/rss",
+      "http://127.0.0.1/feed",
+      "http://169.254.169.254/latest/meta-data",
+      "http://192.168.1.1/rss",
+      "http://[::1]/feed",
+      "https://intranet.local/rss",
+      "https://tinhte.vn:8080/rss",
+      "ftp://tinhte.vn/rss",
+    ];
+    for (const raw of blocked) {
+      const parsed = normalizeUserUrl(raw);
+      assert.equal(parsed ? isSafePublicUrl(parsed) : false, false, `Expected blocked: ${raw}`);
+    }
+    const ok = normalizeUserUrl("tinhte.vn");
+    assert.ok(ok);
+    assert.equal(isSafePublicUrl(ok), true);
+    assert.equal(ok.toString(), "https://tinhte.vn/");
+  });
+
+  it("parses Atom 1.0 and JSON Feed 1.1 feeds cleanly", () => {
+    const atom = `<?xml version="1.0" encoding="utf-8"?>
+      <feed xmlns="http://www.w3.org/2005/Atom">
+        <title>The Verge</title>
+        <entry>
+          <title>New mobile chip arrives</title>
+          <link rel="alternate" href="https://theverge.com/2026/12/chip" />
+          <updated>2026-12-10T10:00:00Z</updated>
+          <summary>Faster efficiency and cooler thermals.</summary>
+        </entry>
+      </feed>`;
+    const parsedAtom = parseFeedItems(atom, { sourceId: "verge", sourceName: "The Verge", topic: "cong-nghe", url: "https://theverge.com/rss" });
+    assert.equal(parsedAtom.format, "atom");
+    assert.equal(parsedAtom.feedTitle, "The Verge");
+    assert.equal(parsedAtom.items.length, 1);
+    assert.equal(parsedAtom.items[0].link, "https://theverge.com/2026/12/chip");
+
+    const jsonFeed = JSON.stringify({
+      version: "https://jsonfeed.org/version/1.1",
+      title: "JSON Blog",
+      items: [
+        {
+          id: "1",
+          url: "https://jsonblog.example/post-1",
+          title: "Hello JSON Feed",
+          summary: "Clean JSON summary",
+          image: "https://jsonblog.example/cover.jpg",
+          date_published: "2026-12-10T09:00:00Z",
+        },
+      ],
+    });
+    const parsedJson = parseFeedItems(jsonFeed, { sourceId: "jb", sourceName: "JSON Blog", topic: "cong-nghe", url: "https://jsonblog.example/feed.json" });
+    assert.equal(parsedJson.format, "json");
+    assert.equal(parsedJson.items.length, 1);
+    assert.equal(parsedJson.items[0].imageUrl, "https://jsonblog.example/cover.jpg");
+  });
+
+  it("discovers RSS feed via HTML <link rel='alternate'> and serves /api/news/discover", async () => {
+    const html = `<html><head><title>Tinh Tế</title><link rel="alternate" type="application/rss+xml" href="/rss" /></head><body></body></html>`;
+    const rss = `<rss version="2.0"><channel><title>Tinh Tế RSS</title><item><title>Bài công nghệ mới</title><link>https://tinhte.vn/thread/1</link><description>Mô tả</description></item></channel></rss>`;
+
+    assert.deepEqual(extractAlternateFeedLinks(html, "https://tinhte.vn/"), ["https://tinhte.vn/rss"]);
+
+    const mockFetch: typeof fetch = async (input) => {
+      const url = String(input);
+      if (url === "https://tinhte.vn/") return new Response(html, { status: 200, headers: { "Content-Type": "text/html" } });
+      if (url === "https://tinhte.vn/rss") return new Response(rss, { status: 200, headers: { "Content-Type": "application/rss+xml" } });
+      return new Response("Not Found", { status: 404 });
+    };
+
+    const found = await discoverFeed("tinhte.vn", mockFetch);
+    assert.equal(found.feedUrl, "https://tinhte.vn/rss");
+    assert.equal(found.title, "Tinh Tế RSS");
+    assert.equal(found.format, "rss");
+
+    const res = await handleRequest(
+      new Request("https://wave-api.example/api/news/discover?url=tinhte.vn"),
+      {},
+      undefined,
+      mockFetch,
+    );
+    assert.equal(res.status, 200);
+    const body = (await res.json()) as { feedUrl: string; sampleCount: number };
+    assert.equal(body.feedUrl, "https://tinhte.vn/rss");
+    assert.equal(body.sampleCount, 1);
+
+    const blockedRes = await handleRequest(
+      new Request("https://wave-api.example/api/news/discover?url=http://127.0.0.1/rss"),
+      {},
+      undefined,
+      mockFetch,
+    );
+    assert.equal(blockedRes.status, 400);
+  });
+});
+
+describe("Whisper AI endpoint & segment normalization", () => {
+  it("filters high no_speech_prob and hallucination phrases and applies chunk offset", () => {
+    const segments = normalizeWhisperSegments(
+      {
+        segments: [
+          { start: 1.0, end: 3.5, text: "Hello everyone", no_speech_prob: 0.05 },
+          { start: 4.0, end: 5.0, text: "Thank you for watching!", no_speech_prob: 0.1 },
+          { start: 5.5, end: 7.0, text: "silence noise", no_speech_prob: 0.9 },
+        ],
+      },
+      45,
+      "subtitle",
+    );
+    assert.equal(segments.length, 1);
+    assert.equal(segments[0].startMs, 46_000);
+    assert.equal(segments[0].endMs, 48_500);
+    assert.equal(segments[0].text, "Hello everyone");
+  });
+
+  it("handles POST /api/ai/whisper with mocked Workers AI + Gemini translation and enforces rate/size limits", async () => {
+    const whisperLimiter = new IpRateLimiter(60_000, 1);
+    const mockAi: WhisperAiRunner = {
+      async run(_model, _input) {
+        return {
+          transcription_info: { language: "en" },
+          segments: [{ start: 0.5, end: 2.5, text: "Good morning", no_speech_prob: 0.02 }],
+        };
+      },
+    };
+    const mockFetch: typeof fetch = async () =>
+      new Response(
+        JSON.stringify({
+          candidates: [
+            {
+              content: {
+                parts: [{ text: '{"translations": [{"i": 0, "t": "Chào buổi sáng"}]}' }],
+              },
+            },
+          ],
+        }),
+        { status: 200, headers: { "Content-Type": "application/json" } },
+      );
+
+    const form = new FormData();
+    form.append("mediaId", "movie-charade");
+    form.append("chunkIndex", "2");
+    form.append("chunkOffsetSec", "90");
+    form.append("mode", "subtitle");
+    form.append("translateTo", "vi");
+    form.append("audio", new Blob([new Uint8Array([1, 2, 3, 4, 5])], { type: "audio/mp4" }), "chunk.m4a");
+
+    const res1 = await handleRequest(
+      new Request("https://wave-api.example/api/ai/whisper", {
+        method: "POST",
+        headers: { "CF-Connecting-IP": "10.0.0.9" },
+        body: form,
+      }),
+      { AI: mockAi, GEMINI_API_KEY: "test-key" },
+      undefined,
+      mockFetch,
+      undefined,
+      whisperLimiter,
+    );
+    assert.equal(res1.status, 200);
+    const body1 = (await res1.json()) as {
+      language: string;
+      segments: Array<{ startMs: number; text: string; translatedText?: string }>;
+    };
+    assert.equal(body1.language, "en");
+    assert.equal(body1.segments.length, 1);
+    assert.equal(body1.segments[0].startMs, 90_500);
+    assert.equal(body1.segments[0].translatedText, "Chào buổi sáng");
+
+    // Second request hits per-IP rate limit
+    const res2 = await handleRequest(
+      new Request("https://wave-api.example/api/ai/whisper", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "CF-Connecting-IP": "10.0.0.9" },
+        body: JSON.stringify({ mediaId: "movie-charade", chunkIndex: 3, audioBase64: "AQIDBA==" }),
+      }),
+      { AI: mockAi },
+      undefined,
+      mockFetch,
+      undefined,
+      whisperLimiter,
+    );
+    assert.equal(res2.status, 429);
+
+    // Oversized audio rejected with 413
+    const oversized = "A".repeat(Math.ceil((MAX_WHISPER_AUDIO_BYTES + 10_000) * 1.4));
+    const resOversized = await handleRequest(
+      new Request("https://wave-api.example/api/ai/whisper", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "CF-Connecting-IP": "10.0.0.10" },
+        body: JSON.stringify({ mediaId: "movie-big", chunkIndex: 0, audioBase64: oversized }),
+      }),
+      { AI: mockAi },
+      undefined,
+      mockFetch,
+      undefined,
+      whisperLimiter,
+    );
+    assert.equal(resOversized.status, 413);
+  });
+});
+
+describe("Shared SQLite Whisper lyrics store (/api/ai/lyrics)", () => {
+  function createMockSql(): LyricsSqlStorage {
+    const rows = new Map<string, Record<string, unknown>>();
+    return {
+      exec(query: string, ...bindings: unknown[]) {
+        const q = query.trim().toUpperCase();
+        if (q.startsWith("SELECT")) {
+          const trackId = String(bindings[0] ?? "");
+          const found = rows.get(trackId);
+          let yielded = false;
+          return {
+            next() {
+              if (!yielded && found) {
+                yielded = true;
+                return { done: false, value: found };
+              }
+              return { done: true };
+            },
+          };
+        }
+        if (q.startsWith("INSERT")) {
+          const [trackId, lrc, language, createdAt] = bindings;
+          const key = String(trackId);
+          if (!rows.has(key)) {
+            rows.set(key, { track_id: key, lrc, language, created_at: createdAt });
+          }
+        }
+        return { next: () => ({ done: true }) };
+      },
+    };
+  }
+
+  it("validates canonical online track IDs and rejects local or non-Whisper payloads", () => {
+    assert.equal(validateSharedTrackId("ytm:track:dQw4w9WgXcQ"), "ytm:track:dQw4w9WgXcQ");
+    assert.equal(validateSharedTrackId("spotify:track:4cOdK2wGLETKBW3PvgPWqT"), "spotify:track:4cOdK2wGLETKBW3PvgPWqT");
+    assert.equal(validateSharedTrackId("local:12345"), null);
+    assert.equal(validateSharedTrackId("../etc/passwd"), null);
+    assert.equal(validateSharedLrcPayload({ trackId: "ytm:track:dQw4w9WgXcQ", lrc: "[00:01.00] No marker" }), null);
+    assert.ok(validateSharedLrcPayload({ trackId: "ytm:track:dQw4w9WgXcQ", lrc: "[by:Wave Whisper AI]\n[00:01.00] Hello" }));
+  });
+
+  it("stores, serves, and protects shared Whisper lyrics from overwrites", async () => {
+    const sql = createMockSql();
+    const limiter = new IpRateLimiter(60_000, 10);
+
+    const miss = await handleRequest(
+      new Request("https://wave-api.example/api/ai/lyrics?trackId=ytm:track:dQw4w9WgXcQ"),
+      {},
+      undefined,
+      fetch,
+      limiter,
+      undefined,
+      sql,
+    );
+    assert.equal(miss.status, 404);
+
+    const post1 = await handleRequest(
+      new Request("https://wave-api.example/api/ai/lyrics", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "CF-Connecting-IP": "10.0.0.2" },
+        body: JSON.stringify({
+          trackId: "ytm:track:dQw4w9WgXcQ",
+          lrc: "[by:Wave Whisper AI]\n[00:01.00] First version",
+          language: "en",
+        }),
+      }),
+      {},
+      undefined,
+      fetch,
+      limiter,
+      undefined,
+      sql,
+    );
+    assert.equal(post1.status, 200);
+    assert.equal(((await post1.json()) as { stored: boolean }).stored, true);
+
+    // Second POST must not overwrite existing cached lyrics
+    const post2 = await handleRequest(
+      new Request("https://wave-api.example/api/ai/lyrics", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "CF-Connecting-IP": "10.0.0.2" },
+        body: JSON.stringify({
+          trackId: "ytm:track:dQw4w9WgXcQ",
+          lrc: "[by:Wave Whisper AI]\n[00:01.00] Vandalized overwrite",
+          language: "en",
+        }),
+      }),
+      {},
+      undefined,
+      fetch,
+      limiter,
+      undefined,
+      sql,
+    );
+    assert.equal(post2.status, 200);
+    assert.equal(((await post2.json()) as { stored: boolean }).stored, false);
+
+    const hit = await handleRequest(
+      new Request("https://wave-api.example/api/ai/lyrics?trackId=ytm:track:dQw4w9WgXcQ"),
+      {},
+      undefined,
+      fetch,
+      limiter,
+      undefined,
+      sql,
+    );
+    assert.equal(hit.status, 200);
+    const body = (await hit.json()) as { found: boolean; lrc: string; language: string };
+    assert.equal(body.found, true);
+    assert.match(body.lrc, /First version/);
+    assert.equal(body.language, "en");
+
+    const bad = await handleRequest(
+      new Request("https://wave-api.example/api/ai/lyrics?trackId=local:track1"),
+      {},
+      undefined,
+      fetch,
+      limiter,
+      undefined,
+      sql,
+    );
+    assert.equal(bad.status, 400);
   });
 });

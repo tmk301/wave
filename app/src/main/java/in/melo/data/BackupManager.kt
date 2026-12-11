@@ -17,13 +17,18 @@ import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import `in`.melo.data.preferences.AppSettings
 import `in`.melo.data.preferences.SettingsStore
+import `in`.melo.data.repository.LyricsRepository
+import `in`.melo.data.wave.news.NewsSourcesConfig
+import `in`.melo.data.wave.news.WaveNewsRepository
+import `in`.melo.data.wave.news.WaveNewsStore
 import `in`.melo.playback.equalizerDataStore
 import kotlinx.coroutines.flow.first
+import kotlinx.serialization.encodeToString
 import org.json.JSONArray
 import org.json.JSONObject
 
 /**
- * What a backup holds: settings, pins, local playlists, search history and equalizer.
+ * What a backup holds: settings, pins, local playlists, search history, equalizer, and Wave custom news sources.
  * It never holds the Spotify session, which stays in Android Keystore, nor any audio.
  */
 class BackupManager(
@@ -33,6 +38,7 @@ class BackupManager(
 ) {
     private val app = context.applicationContext
     private val settings = SettingsStore.get(app)
+    private val lyricsRepo by lazy { LyricsRepository(app) }
 
     suspend fun export(searchHistory: List<Music>): String {
         val equalizer = JSONObject()
@@ -40,6 +46,13 @@ class BackupManager(
             equalizer.put(key.name, JSONObject().put("type", value::class.java.simpleName).put("value", value.toString()))
         }
         val exportSettings = settings.settings.value.toJson().apply { remove("analyticsEnabled"); remove("crashReportsEnabled") }
+        val newsSourcesJson = JSONObject(
+            WaveNewsStore.JSON.encodeToString(WaveNewsRepository.get(app).store.exportSourcesConfig())
+        )
+        val savedLyricsJson = JSONObject()
+        lyricsRepo.exportSavedLyrics().forEach { (hash, lrc) ->
+            savedLyricsJson.put(hash, lrc)
+        }
         return JSONObject()
             .put("format", FORMAT).put("version", VERSION)
             .put("settings", exportSettings)
@@ -47,6 +60,8 @@ class BackupManager(
             .put("localPlaylists", JSONArray(encodeLocalPlaylists(playlists.playlists.value)))
             .put("searchHistory", JSONArray(encodePins(searchHistory)))
             .put("equalizer", equalizer)
+            .put("waveNewsSources", newsSourcesJson)
+            .put("savedLyrics", savedLyricsJson)
             .toString(2)
     }
 
@@ -66,9 +81,25 @@ class BackupManager(
         val history = root.optJSONArray("searchHistory")?.let { list ->
             decodePins(JSONArray((0 until list.length()).mapNotNull { list.optJSONObject(it) }).toString())
         }.orEmpty()
+        val restoredNewsSources = root.optJSONObject("waveNewsSources")?.let { obj ->
+            runCatching { WaveNewsStore.JSON.decodeFromString<NewsSourcesConfig>(obj.toString()) }.getOrNull()
+        }
         settings.update { restoredSettings }
         pins.replaceAll(restoredPins)
         playlists.replaceAll(restoredPlaylists)
+        if (restoredNewsSources != null) {
+            WaveNewsRepository.get(app).store.replaceSourcesConfig(restoredNewsSources)
+        }
+        root.optJSONObject("savedLyrics")?.let { savedObj ->
+            val entries = LinkedHashMap<String, String>()
+            savedObj.keys().forEach { key ->
+                val value = savedObj.optString(key, "")
+                if (value.isNotBlank()) entries[key] = value
+            }
+            if (entries.isNotEmpty()) {
+                lyricsRepo.restoreSavedLyrics(entries)
+            }
+        }
         root.optJSONObject("equalizer")?.let { equalizer ->
             app.equalizerDataStore.edit { store ->
                 store.clear()

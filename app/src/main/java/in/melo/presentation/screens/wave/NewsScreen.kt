@@ -30,6 +30,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bookmark
 import androidx.compose.material.icons.rounded.BookmarkBorder
 import androidx.compose.material.icons.rounded.Search
+import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -59,6 +60,7 @@ import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
 import `in`.melo.MeloModel
 import `in`.melo.R
+import `in`.melo.data.wave.news.NewsSourceDirectory
 import `in`.melo.data.wave.news.NewsTopic
 import `in`.melo.data.wave.news.WaveArticle
 import `in`.melo.data.wave.news.WaveNewsRepository
@@ -72,13 +74,6 @@ import `in`.melo.ui.theme.MeloLayout
 import kotlinx.coroutines.launch
 
 private const val SOURCE_ALL = "all"
-private val NEWS_SOURCES = listOf(
-    SOURCE_ALL to "",
-    "vnexpress" to "VnExpress",
-    "tuoitre" to "Tuổi Trẻ",
-    "thanhnien" to "Thanh Niên",
-    "dantri" to "Dân Trí",
-)
 
 @Composable
 internal fun newsTopicLabel(topic: NewsTopic): String = stringResource(
@@ -107,13 +102,34 @@ fun NewsScreen(
     val saved by repo.savedArticles.collectAsStateWithLifecycle()
     val refreshing by repo.refreshing.collectAsStateWithLifecycle()
     val lastUpdatedMs by repo.lastUpdatedMs.collectAsStateWithLifecycle()
+    val customSources by repo.customSources.collectAsStateWithLifecycle()
+    val disabledDefaultSources by repo.disabledDefaultSources.collectAsStateWithLifecycle()
     val online by model.online.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
 
     var selectedTopicKey by rememberSaveable { mutableStateOf(NewsTopic.ALL.apiKey) }
     var selectedSource by rememberSaveable { mutableStateOf(SOURCE_ALL) }
+    var showSourcesSheet by remember { mutableStateOf(false) }
     val selectedTopic = remember(selectedTopicKey) {
         NewsTopic.entries.firstOrNull { it.apiKey == selectedTopicKey } ?: NewsTopic.ALL
+    }
+
+    val activeSources = remember(customSources, disabledDefaultSources) {
+        buildList {
+            add(SOURCE_ALL to "")
+            NewsSourceDirectory.defaultOutlets
+                .filterNot { it.id in disabledDefaultSources }
+                .forEach { add(it.id to it.name) }
+            customSources
+                .filter { it.enabled }
+                .forEach { add(it.id to it.name) }
+        }
+    }
+
+    LaunchedEffect(activeSources, selectedSource) {
+        if (selectedSource != SOURCE_ALL && activeSources.none { it.first == selectedSource }) {
+            selectedSource = SOURCE_ALL
+        }
     }
 
     LaunchedEffect(online, selectedTopic) {
@@ -154,6 +170,16 @@ fun NewsScreen(
             )
             Spacer(Modifier.weight(1f))
             IconButton(
+                onClick = { showSourcesSheet = true },
+                modifier = Modifier.size(MeloLayout.ControlSize),
+            ) {
+                Icon(
+                    imageVector = Icons.Rounded.Tune,
+                    contentDescription = stringResource(R.string.wave_news_sources_manage_cd),
+                    tint = MaterialTheme.colorScheme.onSurface,
+                )
+            }
+            IconButton(
                 onClick = { navController.navigateSafely(Screen.UnifiedSearch.route) },
                 modifier = Modifier.size(MeloLayout.ControlSize),
             ) {
@@ -190,7 +216,7 @@ fun NewsScreen(
             contentPadding = PaddingValues(horizontal = MeloLayout.PageGutter, vertical = MeloLayout.Space1),
             horizontalArrangement = Arrangement.spacedBy(MeloLayout.Space2),
         ) {
-            items(NEWS_SOURCES, key = { it.first }) { (id, name) ->
+            items(activeSources, key = { it.first }) { (id, name) ->
                 val label = if (id == SOURCE_ALL) stringResource(R.string.wave_news_source_all) else name
                 val isSelected = selectedSource == id
                 Surface(
@@ -260,6 +286,20 @@ fun NewsScreen(
                 }
             }
         }
+    }
+
+    if (showSourcesSheet) {
+        NewsSourcesSheet(
+            repo = repo,
+            customSources = customSources,
+            disabledDefaultSources = disabledDefaultSources,
+            onDismiss = { showSourcesSheet = false },
+            onSourcesChanged = {
+                scope.launch {
+                    repo.refresh(if (selectedTopic == NewsTopic.SAVED) NewsTopic.ALL else selectedTopic, force = true)
+                }
+            },
+        )
     }
 }
 

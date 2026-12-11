@@ -65,7 +65,7 @@ fun SmartImage(
     useMemoryCache: Boolean = true,
     // Hardware bitmaps decode and upload far cheaper while scrolling lists;
     // callers that read pixels must opt into software with allowHardware = false.
-    allowHardware: Boolean = true,
+    allowHardware: Boolean = `in`.melo.utils.HardwareBitmaps.allow,
     targetSize: Size = DefaultSmartImageSize,
     colorFilter: ColorFilter? = null,
     alpha: Float = 1f,
@@ -117,10 +117,12 @@ fun SmartImage(
         requestTargetSize,
         online
     ) {
+        val effectiveHardware = allowHardware && `in`.melo.utils.HardwareBitmaps.allow
         if (model is ImageRequest) {
             model.newBuilder(context)
                 .size(requestTargetSize)
                 .crossfade(effectiveCrossfade)
+                .allowHardware(effectiveHardware)
                 .build()
         } else {
             ImageRequest.Builder(context)
@@ -128,7 +130,7 @@ fun SmartImage(
                 .crossfade(effectiveCrossfade)
                 .diskCachePolicy(if (useDiskCache) CachePolicy.ENABLED else CachePolicy.DISABLED)
                 .memoryCachePolicy(if (useMemoryCache) CachePolicy.ENABLED else CachePolicy.DISABLED)
-                .allowHardware(allowHardware)
+                .allowHardware(effectiveHardware)
                 .size(requestTargetSize)
                 .setParameter("online", online, memoryCacheKey = null)
                 .build()

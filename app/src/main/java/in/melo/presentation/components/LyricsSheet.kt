@@ -242,6 +242,7 @@ fun LyricsSheet(
     onManualSearch: (String, String?) -> Unit,
     onImportLyrics: () -> Unit,
     onDismissLyricsSearch: () -> Unit,
+    onGenerateWhisperLyrics: (() -> Unit)? = null,
     lyricsSyncOffset: Int,
     onLyricsSyncOffsetChange: (Int) -> Unit,
     lyricsTextStyle: TextStyle,
@@ -621,7 +622,8 @@ fun LyricsSheet(
                         onBackClick()
                     }
                 },
-                onImport = onImportLyrics
+                onImport = onImportLyrics,
+                onGenerateWithWhisper = onGenerateWhisperLyrics,
             )
         }
     }
@@ -893,7 +895,19 @@ fun LyricsSheet(
                                 onLineLongPress = { picker.pick(it) },
                                 onLineToggle = { picker.toggle(it) },
                                 footer = {
-                                    if (lyrics?.areFromRemote == true) {
+                                    if (lyrics?.isAiGenerated == true) {
+                                        item(key = "whisper_ai_badge") {
+                                            Text(
+                                                text = stringResource(R.string.wave_whisper_lyrics_badge),
+                                                style = MaterialTheme.typography.labelMedium,
+                                                color = lyricHighlightColor.copy(alpha = 0.8f),
+                                                textAlign = TextAlign.Center,
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .padding(vertical = 16.dp)
+                                            )
+                                        }
+                                    } else if (lyrics?.areFromRemote == true) {
                                         item(key = "provider_text") {
                                             ProviderText(
                                                 providerText = stringResource(R.string.lyrics_provided_by),
@@ -1137,6 +1151,7 @@ fun LyricsSheet(
                         wasResetTriggered = true
                         resetLyricsForCurrentSong()
                     },
+                    onGenerateWithWhisper = onGenerateWhisperLyrics,
                     isTranslated = translatedLyrics != null,
                     isTranslating = translating,
                     translationLanguageName = translationLanguageName,

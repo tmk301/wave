@@ -67,6 +67,21 @@ class LyricsRepository(context: Context) {
     suspend fun clear() = withContext(Dispatchers.IO) { directory.listFiles()?.forEach(File::delete); Unit }
 
     /**
+     * Exports saved `.lrc` files keyed by their SHA-256 filename hash for [in.melo.data.BackupManager].
+     * Prioritizes Wave Whisper AI generated `.lrc` files so they are never evicted by the cap.
+     */
+    suspend fun exportSavedLyrics(maxEntries: Int = 2000, maxFileBytes: Int = 65_536): Map<String, String> =
+        withContext(Dispatchers.IO) {
+            exportSavedLyricsFromDir(directory, maxEntries, maxFileBytes)
+        }
+
+    /** Restores saved `.lrc` entries from a backup, strictly validating SHA-256 keys against path traversal. */
+    suspend fun restoreSavedLyrics(entries: Map<String, String>, maxFileBytes: Int = 65_536) =
+        withContext(Dispatchers.IO) {
+            restoreSavedLyricsToDir(directory, entries, maxFileBytes)
+        }
+
+    /**
      * Every enabled source is asked at once; their answers are read in priority order (Spotify, then
      * [enabled] as given). The first word-timed answer wins. Until one arrives, the first line-timed
      * answer is passed to [show] so the screen is not left empty while slower sources finish.
@@ -160,3 +175,48 @@ private fun Lyrics.toStoredText(): String = synced?.joinToString("\n") { line ->
     val hundredths = line.time % 1000 / 10
     String.format(java.util.Locale.ROOT, "[%02d:%02d.%02d]%s", minutes, seconds, hundredths, line.line)
 } ?: plain.orEmpty().joinToString("\n")
+
+private val LYRICS_HASH_KEY_RE = Regex("^[0-9a-f]{64}$")
+
+internal fun exportSavedLyricsFromDir(
+    directory: File,
+    maxEntries: Int = 2000,
+    maxFileBytes: Int = 65_536,
+): Map<String, String> {
+    if (!directory.isDirectory) return emptyMap()
+    val candidates = directory.listFiles().orEmpty()
+        .filter { it.isFile && it.extension.equals("lrc", ignoreCase = true) }
+        .filter { LYRICS_HASH_KEY_RE.matches(it.nameWithoutExtension) && it.length() in 1..maxFileBytes }
+        .mapNotNull { file ->
+            val text = runCatching { file.readText() }.getOrNull()?.takeIf { it.isNotBlank() && it.length <= maxFileBytes }
+                ?: return@mapNotNull null
+            Triple(file.nameWithoutExtension, text, file.lastModified())
+        }
+    val sorted = candidates.sortedWith(
+        compareByDescending<Triple<String, String, Long>> {
+            `in`.melo.data.wave.whisper.WhisperLrcFormatter.isWhisperGeneratedLrc(it.second)
+        }.thenByDescending { it.third }
+    )
+    val result = LinkedHashMap<String, String>()
+    for ((hash, text, _) in sorted.take(maxEntries.coerceAtLeast(1))) {
+        result[hash] = text
+    }
+    return result
+}
+
+internal fun restoreSavedLyricsToDir(
+    directory: File,
+    entries: Map<String, String>,
+    maxFileBytes: Int = 65_536,
+) {
+    if (entries.isEmpty()) return
+    directory.mkdirs()
+    for ((hash, content) in entries) {
+        if (!LYRICS_HASH_KEY_RE.matches(hash)) continue
+        if (content.isBlank() || content.length > maxFileBytes) continue
+        val target = File(directory, "$hash.lrc")
+        if (!target.exists() || target.length() == 0L) {
+            runCatching { target.writeText(content) }
+        }
+    }
+}

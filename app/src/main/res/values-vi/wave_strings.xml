@@ -97,8 +97,8 @@
     <string name="wave_section_ai_privacy">AI &amp; QUYỀN RIÊNG TƯ</string>
     <string name="wave_ai_recs_title">Gợi ý cá nhân hoá</string>
     <string name="wave_ai_recs_subtitle">Dùng lịch sử nghe, xem, đọc trên máy để gợi ý</string>
-    <string name="wave_ai_lyrics_title">Lời bài hát bằng AI</string>
-    <string name="wave_ai_lyrics_subtitle">Xử lý trên máy – âm thanh không rời điện thoại</string>
+    <string name="wave_ai_lyrics_title">Tự tạo lời bằng Whisper AI</string>
+    <string name="wave_ai_lyrics_subtitle">Tự động tạo lời đồng bộ qua Wave Whisper AI khi bài hát chưa có sẵn</string>
     <string name="wave_ai_subtitles_title">Phụ đề tự động</string>
     <string name="wave_ai_subtitles_subtitle">Hiện phụ đề AI khi phim chưa có sẵn</string>
     <string name="wave_ai_news_title">Tóm tắt tin bằng AI</string>
@@ -139,4 +139,44 @@
     <string name="wave_rec_from_news">Chủ đề bạn quan tâm: %1$s</string>
     <string name="wave_rec_from_music">Nghe gần đây</string>
     <string name="wave_rec_curated">Gợi ý từ Wave</string>
+
+    <!-- Quản lý nguồn báo tuỳ chỉnh -->
+    <string name="wave_news_sources_manage_cd">Quản lý nguồn báo</string>
+    <string name="wave_news_sources_title">Nguồn báo</string>
+    <string name="wave_news_sources_subtitle">Thêm bất kỳ trang web có RSS, Atom hoặc JSON Feed, hoặc bật/tắt 4 báo mặc định.</string>
+    <string name="wave_news_sources_add_section">Thêm nguồn báo mới</string>
+    <string name="wave_news_sources_edit_title">Sửa nguồn báo</string>
+    <string name="wave_news_sources_url_label">Tên miền hoặc đường dẫn RSS</string>
+    <string name="wave_news_sources_url_placeholder">tinhte.vn hoặc https://example.com/rss</string>
+    <string name="wave_news_sources_discover_button">Tìm nguồn</string>
+    <string name="wave_news_sources_error_invalid_url">Vui lòng nhập tên miền hoặc liên kết công khai hợp lệ.</string>
+    <string name="wave_news_sources_error_not_found">Không tìm thấy RSS, Atom hoặc JSON Feed hợp lệ trên trang này.</string>
+    <string name="wave_news_sources_discovered_summary">Đã tìm thấy %1$s · %2$d bài mẫu</string>
+    <string name="wave_news_sources_name_label">Tên hiển thị</string>
+    <string name="wave_news_sources_topic_label">Chủ đề</string>
+    <string name="wave_news_sources_add_confirm">Thêm nguồn</string>
+    <string name="wave_news_sources_save_changes">Lưu thay đổi</string>
+    <string name="wave_news_sources_presets_title">Nguồn gợi ý</string>
+    <string name="wave_news_sources_custom_section">Nguồn của bạn (%1$d)</string>
+    <string name="wave_news_sources_custom_empty">Chưa có nguồn tuỳ chỉnh nào. Nhập tên miền ở trên hoặc chạm vào nguồn gợi ý.</string>
+    <string name="wave_news_sources_delete">Xoá nguồn báo</string>
+    <string name="wave_news_sources_defaults_section">Nguồn mặc định</string>
+
+    <!-- Whisper AI Phụ đề & Lời bài hát -->
+    <string name="wave_subtitle_mode_off">Tắt</string>
+    <string name="wave_subtitle_mode_original">Ngôn ngữ gốc</string>
+    <string name="wave_subtitle_mode_vi">Tiếng Việt (AI)</string>
+    <string name="wave_subtitle_mode_bilingual">Song ngữ (Việt + Gốc)</string>
+    <string name="wave_whisper_subtitles_title">Phụ đề Whisper AI</string>
+    <string name="wave_whisper_subtitles_hint">Nhận diện theo từng đoạn âm thanh 45 giây và lưu cục bộ để xem lại ngoại tuyến.</string>
+    <string name="wave_whisper_subtitles_generating">Đang tạo phụ đề AI…</string>
+    <string name="wave_whisper_lyrics_generate_cta">Tạo lời bằng Whisper AI</string>
+    <string name="wave_whisper_lyrics_menu_subtitle">Tự động nhận diện lời đồng bộ từ âm thanh bài hát</string>
+    <string name="wave_whisper_lyrics_generating">Đang tạo lời đồng bộ bằng Whisper AI…</string>
+    <string name="wave_whisper_lyrics_ready">Đã tạo lời đồng bộ bằng Whisper AI.</string>
+    <string name="wave_whisper_lyrics_badge">Tạo bởi Wave Whisper AI</string>
+    <string name="wave_whisper_error_offline">Cần kết nối mạng để sử dụng Whisper AI.</string>
+    <string name="wave_whisper_error_rate_limit">Whisper AI đang bận, vui lòng thử lại sau 1 phút.</string>
+    <string name="wave_whisper_error_no_speech">Không phát hiện giọng hát hoặc lời thoại rõ ràng trong bản này.</string>
+    <string name="wave_whisper_error_generic">Không thể nhận diện âm thanh lúc này. Vui lòng thử lại sau.</string>
 </resources>

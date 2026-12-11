@@ -73,6 +73,7 @@ import `in`.melo.data.wave.WaveSearchHistoryStore
 import `in`.melo.data.wave.movies.MovieDownloadStatus
 import `in`.melo.data.wave.movies.WaveMovieRepository
 import `in`.melo.data.wave.news.WaveNewsRepository
+import `in`.melo.data.wave.whisper.MovieSubtitleMode
 import `in`.melo.playback.AudioCache
 import `in`.melo.playback.DownloadCenter
 import `in`.melo.presentation.components.MeloMark
@@ -113,6 +114,7 @@ fun ProfileScreen(
     var audioCacheBytes by remember { mutableLongStateOf(0L) }
     var showAccountOptions by remember { mutableStateOf(false) }
     var showClearHistoryDialog by remember { mutableStateOf(false) }
+    var showSubtitleModeSheet by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         movieRepo.ensureLoaded()
@@ -298,21 +300,57 @@ fun ProfileScreen(
                                 icon = Icons.Rounded.Lyrics,
                                 title = stringResource(R.string.wave_ai_lyrics_title),
                                 subtitle = stringResource(R.string.wave_ai_lyrics_subtitle),
-                                checked = false,
-                                enabled = false,
-                                badge = stringResource(R.string.wave_post_mvp_badge),
-                                onCheckedChange = {},
+                                checked = settings.aiWhisperAutoLyrics,
+                                enabled = true,
+                                onCheckedChange = { enabled ->
+                                    model.ui.updateSettings { it.copy(aiWhisperAutoLyrics = enabled) }
+                                },
                             )
                             HorizontalDivider(color = colors.outlineVariant, thickness = MeloLayout.Hairline)
-                            ProfileToggleRow(
-                                icon = Icons.Rounded.Subtitles,
-                                title = stringResource(R.string.wave_ai_subtitles_title),
-                                subtitle = stringResource(R.string.wave_ai_subtitles_subtitle),
-                                checked = false,
-                                enabled = false,
-                                badge = stringResource(R.string.wave_post_mvp_badge),
-                                onCheckedChange = {},
-                            )
+                            val activeSubtitleMode = MovieSubtitleMode.fromStorageKey(settings.aiMovieSubtitleMode)
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .defaultMinSize(minHeight = MeloLayout.RowMinHeight)
+                                    .clickable { showSubtitleModeSheet = true }
+                                    .padding(horizontal = MeloLayout.Space4, vertical = MeloLayout.Space3),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(MeloLayout.Space3),
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Rounded.Subtitles,
+                                    contentDescription = null,
+                                    tint = colors.tertiary,
+                                    modifier = Modifier.size(MeloLayout.IconDefault),
+                                )
+                                Column(
+                                    modifier = Modifier.weight(1f),
+                                    verticalArrangement = Arrangement.spacedBy(MeloLayout.Space1),
+                                ) {
+                                    Text(
+                                        text = stringResource(R.string.wave_ai_subtitles_title),
+                                        style = MaterialTheme.typography.titleSmall,
+                                        fontWeight = FontWeight.SemiBold,
+                                        color = colors.onSurface,
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.wave_ai_subtitles_subtitle),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = colors.onSurfaceVariant,
+                                    )
+                                }
+                                Surface(
+                                    shape = MeloLayout.PillShape,
+                                    color = if (activeSubtitleMode == MovieSubtitleMode.OFF) colors.surfaceVariant else colors.tertiaryContainer,
+                                ) {
+                                    Text(
+                                        text = subtitleModeLabel(activeSubtitleMode),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        color = if (activeSubtitleMode == MovieSubtitleMode.OFF) colors.onSurfaceVariant else colors.onTertiaryContainer,
+                                        modifier = Modifier.padding(horizontal = MeloLayout.Space3, vertical = MeloLayout.Space1),
+                                    )
+                                }
+                            }
                             HorizontalDivider(color = colors.outlineVariant, thickness = MeloLayout.Hairline)
                             ProfileToggleRow(
                                 icon = Icons.Rounded.Summarize,
@@ -510,6 +548,16 @@ fun ProfileScreen(
                 }
             }
         }
+    }
+
+    if (showSubtitleModeSheet) {
+        MovieSubtitleModeSheet(
+            currentMode = MovieSubtitleMode.fromStorageKey(settings.aiMovieSubtitleMode),
+            onSelect = { selected ->
+                model.ui.updateSettings { it.copy(aiMovieSubtitleMode = selected.storageKey) }
+            },
+            onDismiss = { showSubtitleModeSheet = false },
+        )
     }
 
     if (showClearHistoryDialog) {

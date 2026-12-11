@@ -929,6 +929,7 @@ fun FullPlayerContent(
             onManualSearch = { title, artist -> playerViewModel.searchLyricsManually(title, artist) },
             onImportLyrics = { filePickerLauncher.launch(LyricsImportSecurity.pickerMimeTypes()) },
             onDismissLyricsSearch = { playerViewModel.resetLyricsSearchState() },
+            onGenerateWhisperLyrics = { playerViewModel.generateWhisperLyricsForCurrentSong() },
             lyricsSyncOffset = lyricsSyncOffset,
             onLyricsSyncOffsetChange = { playerViewModel.setLyricsSyncOffset(song.id, it) },
             lyricsTextStyle = MaterialTheme.typography.titleLarge.copy(fontFamily = null),

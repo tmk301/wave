@@ -31,6 +31,8 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.ArrowBack
+import androidx.compose.material.icons.rounded.ClosedCaption
+import androidx.compose.material.icons.rounded.ClosedCaptionOff
 import androidx.compose.material.icons.rounded.Fullscreen
 import androidx.compose.material.icons.rounded.FullscreenExit
 import androidx.compose.material.icons.rounded.Refresh
@@ -57,6 +59,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
@@ -76,10 +79,20 @@ import androidx.media3.ui.PlayerView
 import androidx.navigation.NavHostController
 import `in`.melo.MeloModel
 import `in`.melo.R
+import `in`.melo.data.preferences.SettingsStore
 import `in`.melo.data.wave.WaveApiClient
 import `in`.melo.data.wave.movies.WaveMovieRepository
+import `in`.melo.data.wave.whisper.ActiveSubtitleCue
+import `in`.melo.data.wave.whisper.MovieSubtitleMode
+import `in`.melo.data.wave.whisper.WaveAudioChunkExtractor
+import `in`.melo.data.wave.whisper.WaveSubtitleStore
+import `in`.melo.data.wave.whisper.WaveWhisperClient
+import `in`.melo.data.wave.whisper.WhisperLrcFormatter
+import `in`.melo.data.wave.whisper.WhisperResult
+import `in`.melo.data.wave.whisper.WhisperSegment
 import `in`.melo.ui.theme.MeloLayout
 import kotlinx.coroutines.delay
+import java.io.File
 
 private val PLAYBACK_SPEEDS = listOf(0.75f, 1.0f, 1.25f, 1.5f)
 
@@ -122,6 +135,21 @@ fun MoviePlayerScreen(
     var controllerVisible by remember { mutableStateOf(true) }
     var isFullscreen by remember { mutableStateOf(false) }
     var speedIndex by remember { mutableIntStateOf(1) } // 1.0x
+    var showSubtitleSheet by remember { mutableStateOf(false) }
+    val settings by SettingsStore.get(context).settings.collectAsStateWithLifecycle()
+    val subtitleMode = remember(settings.aiMovieSubtitleMode) {
+        MovieSubtitleMode.fromStorageKey(settings.aiMovieSubtitleMode)
+    }
+    val subtitleStore = remember(context) { WaveSubtitleStore.get(context) }
+    var subtitleChunks by remember(movieId) {
+        mutableStateOf(subtitleStore.readAllChunks(movieId))
+    }
+    var currentChunkIndex by remember(movieId) { mutableIntStateOf(0) }
+    var activeSubtitleCue by remember(movieId) { mutableStateOf<ActiveSubtitleCue?>(null) }
+    var subtitleLoading by remember(movieId) { mutableStateOf(false) }
+    var subtitleError by remember(movieId) { mutableStateOf<String?>(null) }
+    val subtitleRateLimitMsg = stringResource(R.string.wave_whisper_error_rate_limit)
+    val subtitleGenericErrorMsg = stringResource(R.string.wave_whisper_error_generic)
     val localFile = remember(movieId, downloadsMap) { repo.completedFileFor(movieId) }
     val savedProgress = remember(movieId) { repo.store.getProgress(movieId) }
 
@@ -212,6 +240,100 @@ fun MoviePlayerScreen(
         exoPlayer.playbackParameters = PlaybackParameters(PLAYBACK_SPEEDS[speedIndex])
     }
 
+    // Sync active Whisper subtitle cue with ExoPlayer playback position without rebuilding MediaItem.
+    LaunchedEffect(exoPlayer, subtitleMode, subtitleChunks) {
+        if (subtitleMode == MovieSubtitleMode.OFF) {
+            activeSubtitleCue = null
+            subtitleLoading = false
+            subtitleError = null
+            return@LaunchedEffect
+        }
+        while (true) {
+            val posMs = exoPlayer.currentPosition.coerceAtLeast(0L)
+            val idx = (posMs / WhisperLrcFormatter.MOVIE_CHUNK_DURATION_MS).toInt()
+            if (idx != currentChunkIndex) currentChunkIndex = idx
+            val candidateSegments = (subtitleChunks[idx].orEmpty() + subtitleChunks[idx - 1].orEmpty())
+            activeSubtitleCue = WhisperLrcFormatter.findActiveCue(candidateSegments, posMs, subtitleMode)
+            delay(150L)
+        }
+    }
+
+    // Rolling 45s audio-only chunk transcription: prioritize current chunk N, then prefetch chunk N + 1.
+    LaunchedEffect(movie.id, localFile, subtitleMode, currentChunkIndex) {
+        if (subtitleMode == MovieSubtitleMode.OFF) return@LaunchedEffect
+        val sourcePathOrUrl = localFile?.absolutePath ?: movie.streamUrl
+        val needVi = subtitleMode.needsVietnameseTranslation
+        val durationMs = exoPlayer.duration.takeIf { it > 0L } ?: (movie.durationSec * 1000L)
+        val maxChunk = if (durationMs > 0L) {
+            ((durationMs - 1L) / WhisperLrcFormatter.MOVIE_CHUNK_DURATION_MS).toInt().coerceAtLeast(0)
+        } else {
+            currentChunkIndex + 1
+        }
+
+        suspend fun ensureChunk(idx: Int, showSpinner: Boolean): Boolean {
+            if (idx < 0 || idx > maxChunk) return true
+            if (subtitleStore.hasChunkSatisfying(movie.id, idx, needVi)) {
+                subtitleChunks = subtitleStore.readAllChunks(movie.id)
+                return true
+            }
+            if (showSpinner) {
+                subtitleLoading = true
+                subtitleError = null
+            }
+            val tmpFile = File(context.cacheDir, "whisper/movie_${movie.id}_${idx}_${System.nanoTime()}.m4a")
+            return try {
+                val startMs = idx * WhisperLrcFormatter.MOVIE_CHUNK_DURATION_MS
+                val extracted = WaveAudioChunkExtractor.extractMovieAudioChunk(
+                    sourceUrlOrPath = sourcePathOrUrl,
+                    startMs = startMs,
+                    durationMs = WhisperLrcFormatter.MOVIE_CHUNK_DURATION_MS,
+                    outFile = tmpFile,
+                )
+                if (!extracted) {
+                    if (showSpinner) subtitleError = subtitleGenericErrorMsg
+                    false
+                } else {
+                    when (
+                        val res = WaveWhisperClient.transcribeAudioChunk(
+                            context = context,
+                            mediaId = "movie_${movie.id}",
+                            chunkIndex = idx,
+                            chunkOffsetSec = startMs / 1000.0,
+                            audioFile = tmpFile,
+                            mode = "subtitle",
+                            translateTo = if (needVi) "vi" else null,
+                        )
+                    ) {
+                        is WhisperResult.Success -> {
+                            subtitleChunks = subtitleStore.saveChunk(
+                                movieId = movie.id,
+                                chunkIndex = idx,
+                                segments = res.data.segments,
+                                language = res.data.language,
+                            )
+                            if (showSpinner) subtitleError = null
+                            true
+                        }
+                        is WhisperResult.Failure -> {
+                            if (showSpinner) {
+                                subtitleError = if (res.code == "rate_limit") subtitleRateLimitMsg else subtitleGenericErrorMsg
+                            }
+                            false
+                        }
+                    }
+                }
+            } finally {
+                tmpFile.delete()
+                if (showSpinner) subtitleLoading = false
+            }
+        }
+
+        val currentReady = ensureChunk(currentChunkIndex, showSpinner = true)
+        if (currentReady && currentChunkIndex + 1 <= maxChunk) {
+            ensureChunk(currentChunkIndex + 1, showSpinner = false)
+        }
+    }
+
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -237,6 +359,17 @@ fun MoviePlayerScreen(
             update = { view -> view.player = exoPlayer },
             modifier = Modifier.fillMaxSize(),
         )
+
+        if (subtitleMode != MovieSubtitleMode.OFF && playbackError == null) {
+            MovieSubtitleOverlay(
+                cue = activeSubtitleCue,
+                isGenerating = subtitleLoading,
+                errorMessage = subtitleError,
+                modifier = Modifier
+                    .align(Alignment.BottomCenter)
+                    .padding(bottom = if (controllerVisible) 96.dp else 28.dp),
+            )
+        }
 
         if (isBuffering && playbackError == null) {
             CircularProgressIndicator(
@@ -288,6 +421,16 @@ fun MoviePlayerScreen(
                         )
                     }
                     Spacer(Modifier.width(MeloLayout.Space1))
+                }
+                IconButton(
+                    onClick = { showSubtitleSheet = true },
+                    modifier = Modifier.size(MeloLayout.ControlSize),
+                ) {
+                    Icon(
+                        imageVector = if (subtitleMode != MovieSubtitleMode.OFF) Icons.Rounded.ClosedCaption else Icons.Rounded.ClosedCaptionOff,
+                        contentDescription = stringResource(R.string.wave_whisper_subtitles_title),
+                        tint = if (subtitleMode != MovieSubtitleMode.OFF) MaterialTheme.colorScheme.tertiary else Color.White,
+                    )
                 }
                 IconButton(
                     onClick = { speedIndex = (speedIndex + 1) % PLAYBACK_SPEEDS.size },
@@ -356,6 +499,16 @@ fun MoviePlayerScreen(
                     }
                 }
             }
+        }
+
+        if (showSubtitleSheet) {
+            MovieSubtitleModeSheet(
+                currentMode = subtitleMode,
+                onSelect = { selected ->
+                    SettingsStore.get(context).update { it.copy(aiMovieSubtitleMode = selected.storageKey) }
+                },
+                onDismiss = { showSubtitleSheet = false },
+            )
         }
     }
 }

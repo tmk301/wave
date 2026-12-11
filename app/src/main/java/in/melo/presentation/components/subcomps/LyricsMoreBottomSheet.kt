@@ -31,6 +31,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
@@ -72,6 +74,7 @@ fun LyricsMoreBottomSheet(
     isSyncControlsVisible: Boolean,
     onSaveLyricsAsLrc: () -> Unit,
     onResetImportedLyrics: () -> Unit,
+    onGenerateWithWhisper: (() -> Unit)? = null,
     isTranslated: Boolean,
     isTranslating: Boolean,
     translationLanguageName: String,
@@ -181,6 +184,22 @@ fun LyricsMoreBottomSheet(
                             .clickable(enabled = !isTranslating) {
                                 onDismissRequest()
                                 onTranslate()
+                            })
+                }
+
+                // Generate or regenerate synced lyrics with Wave Whisper AI
+                if (onGenerateWithWhisper != null) {
+                    MeloListItem(
+                        headlineContent = { Text(stringResource(R.string.wave_whisper_lyrics_generate_cta)) },
+                        supportingContent = { Text(stringResource(R.string.wave_whisper_lyrics_menu_subtitle)) },
+                        leadingContent = { Icon(imageVector = Icons.Rounded.AutoAwesome, contentDescription = null) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(MeloLayout.CornerArtwork))
+                            .background(itemBackgroundColor)
+                            .clickable {
+                                onDismissRequest()
+                                onGenerateWithWhisper()
                             })
                 }
 

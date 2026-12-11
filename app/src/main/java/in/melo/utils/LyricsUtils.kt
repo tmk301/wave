@@ -98,6 +98,7 @@ object LyricsUtils {
         }
 
         val entireLyricsHasKana = lyricsText.any { it in '\u3040'..'\u309F' || it in '\u30A0'..'\u30FF' }
+        val isAiGenerated = `in`.melo.data.wave.whisper.WhisperLrcFormatter.isWhisperGeneratedLrc(lyricsText)
 
         val normalizedInput = stripLeadingLyricsDocumentNoise(lyricsText)
         if (looksLikeTtmlDocument(normalizedInput)) {
@@ -235,7 +236,7 @@ object LyricsUtils {
         if (isSynced && syncedLines.size > 2 && syncedLines.all { it.time == syncedLines.first().time }) {
             val text = syncedLines.flatMap { it.line.lines() }.map(String::trim)
                 .filter { it.isNotEmpty() && !UNTIMED_HEADER_REGEX.matches(it) }
-            return Lyrics(synced = emptyList(), plain = plainLines + text)
+            return Lyrics(synced = emptyList(), plain = plainLines + text, isAiGenerated = isAiGenerated)
         }
 
         return if (isSynced && syncedLines.isNotEmpty()) {
@@ -252,14 +253,14 @@ object LyricsUtils {
                     if (!line.translation.isNullOrEmpty()) append("\n").append(line.translation)
                 }
             }
-            Lyrics(synced = pairedLines, plain = plainVersion)
+            Lyrics(synced = pairedLines, plain = plainVersion, isAiGenerated = isAiGenerated)
         } else {
             val processedPlain = plainLines.map { line ->
                 val romanized: String? = null
 
                 if (!romanized.isNullOrEmpty()) "$line\n$romanized" else line
             }
-            Lyrics(plain = processedPlain)
+            Lyrics(plain = processedPlain, isAiGenerated = isAiGenerated)
         }
     }
 

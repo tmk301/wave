@@ -728,11 +728,65 @@ class PlayerViewModel(val model: MeloModel, private val scope: CoroutineScope) {
         lyricsJob?.cancel()
         mutableLyrics.value = LyricsState(song.id, loading = true, offset = offset)
         lyricsJob = scope.launch {
-            val lyrics = lyricsRepository.cached(song.id)
+            var lyrics = lyricsRepository.cached(song.id)
                 ?: lyricsRepository.find(song, model.lyricsSource(), settings.value.lyricsProviderList()) { early ->
                     mutableLyrics.value = LyricsState(song.id, lyrics = early, loading = true, offset = offset)
                 }
+            // Zero-cost shared Wave Whisper cache lookup for online tracks (0 Whisper Neurons),
+            // followed by optional automatic transcription when enabled in Profile settings.
+            if (lyrics == null && `in`.melo.data.NetworkMonitor.online.value) {
+                val shared = if (!song.isLocal) {
+                    `in`.melo.data.wave.whisper.WaveWhisperClient.fetchSharedLyrics(context, song.id)
+                } else null
+                if (!shared.isNullOrBlank()) {
+                    lyricsRepository.store(song.id, shared)
+                    lyrics = `in`.melo.utils.LyricsUtils.parseLyrics(shared).copy(areFromRemote = true, isAiGenerated = true)
+                } else if (settings.value.aiWhisperAutoLyrics) {
+                    val generated = `in`.melo.data.wave.whisper.WaveWhisperClient.transcribeSongToLrc(context, song.toMusic())
+                    if (generated is `in`.melo.data.wave.whisper.WhisperResult.Success) {
+                        lyricsRepository.store(song.id, generated.data)
+                        lyrics = `in`.melo.utils.LyricsUtils.parseLyrics(generated.data).copy(areFromRemote = true, isAiGenerated = true)
+                    }
+                }
+            }
             mutableLyrics.value = LyricsState(song.id, lyrics = lyrics, offset = offset)
+        }
+    }
+
+    private fun str(resId: Int, vararg args: Any): String {
+        val res = AppLocales.localizedResources(context)
+        return if (args.isEmpty()) res.getString(resId) else res.getString(resId, *args)
+    }
+
+    /** Generates synced `.lrc` lyrics via Wave Whisper AI and stores them in [lyricsRepository]. */
+    fun generateWhisperLyricsForCurrentSong() {
+        val song = stablePlayerState.value.currentSong ?: return
+        val offset = uiPrefs.getInt(KEY_LYRICS_OFFSET + song.id, 0)
+        lyricsJob?.cancel()
+        mutableLyrics.update { it.copy(songId = song.id, loading = true, offset = offset) }
+        mutableLyricsSearch.value = LyricsSearchUiState.Loading
+        sendToast(str(R.string.wave_whisper_lyrics_generating))
+        lyricsJob = scope.launch {
+            when (val res = `in`.melo.data.wave.whisper.WaveWhisperClient.transcribeSongToLrc(context, song.toMusic())) {
+                is `in`.melo.data.wave.whisper.WhisperResult.Success -> {
+                    lyricsRepository.store(song.id, res.data)
+                    val parsed = `in`.melo.utils.LyricsUtils.parseLyrics(res.data).copy(areFromRemote = true, isAiGenerated = true)
+                    mutableLyrics.value = LyricsState(song.id, lyrics = parsed, loading = false, offset = offset)
+                    mutableLyricsSearch.value = LyricsSearchUiState.Success(parsed)
+                    sendToast(str(R.string.wave_whisper_lyrics_ready))
+                }
+                is `in`.melo.data.wave.whisper.WhisperResult.Failure -> {
+                    val errorMsg = when (res.code) {
+                        "offline" -> str(R.string.wave_whisper_error_offline)
+                        "rate_limit" -> str(R.string.wave_whisper_error_rate_limit)
+                        "no_speech" -> str(R.string.wave_whisper_error_no_speech)
+                        else -> str(R.string.wave_whisper_error_generic)
+                    }
+                    mutableLyrics.update { it.copy(loading = false) }
+                    mutableLyricsSearch.value = LyricsSearchUiState.Error(errorMsg)
+                    sendToast(errorMsg)
+                }
+            }
         }
     }
     /** Called by the "fetch" dialog: the source chain, then its picker when asked for. */
@@ -757,7 +811,7 @@ class PlayerViewModel(val model: MeloModel, private val scope: CoroutineScope) {
     }
     private suspend fun showLyricsResults(title: String, artist: String?) {
         val results = lyricsRepository.search(title, artist)
-        mutableLyricsSearch.value = if (results.isEmpty()) LyricsSearchUiState.NotFound(context.getString(R.string.lyrics_not_found))
+        mutableLyricsSearch.value = if (results.isEmpty()) LyricsSearchUiState.NotFound(str(R.string.lyrics_not_found))
         else LyricsSearchUiState.PickResult(title, results)
     }
     fun acceptLyricsSearchResultForCurrentSong(result: LyricsSearchResult) {

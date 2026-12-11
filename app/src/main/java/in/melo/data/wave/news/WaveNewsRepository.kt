@@ -30,14 +30,15 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.encodeToString
 import java.io.File
+import java.net.URLEncoder
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 
 /**
- * Offline-first News + AI Summary repository.
- * Reads cached RSS articles immediately, syncs in background from `wave-api` (or official RSS
- * XML fallback), schedules a WorkManager retry when offline, and summarizes via `wave-api` Gemini
- * proxy with local cache and deterministic offline fallback.
+ * Offline-first News + Custom Sources + AI Summary repository.
+ * Reads cached RSS/Atom/JSON articles immediately, syncs enabled built-in and custom sources in
+ * background from `wave-api` (or direct XML/JSON fallback), schedules a WorkManager retry when
+ * offline, and summarizes via `wave-api` Gemini proxy with local cache and deterministic fallback.
  */
 class WaveNewsRepository internal constructor(
     val store: WaveNewsStore,
@@ -46,12 +47,16 @@ class WaveNewsRepository internal constructor(
     private val aiSummaryFetcher: suspend (SummarizeApiRequest) -> SummarizeApiResponse?,
     private val scheduleOfflineRetry: () -> Unit = {},
     private val isOnline: () -> Boolean = { true },
+    private val proxyDiscoverFetcher: suspend (encodedUrl: String) -> String? = { null },
+    private val proxyCustomFeedFetcher: suspend (CustomNewsSource, Int) -> String? = { _, _ -> null },
 ) {
     val feed: StateFlow<List<WaveArticle>> = store.feed
     val lastUpdatedMs: StateFlow<Long> = store.lastUpdatedMs
     val savedArticles: StateFlow<List<WaveArticle>> = store.savedArticles
     val summaries: StateFlow<Map<String, ArticleAiSummary>> = store.summaries
     val readHistory: StateFlow<List<ReadArticleRecord>> = store.readHistory
+    val customSources: StateFlow<List<CustomNewsSource>> = store.customSources
+    val disabledDefaultSources: StateFlow<Set<String>> = store.disabledDefaultSources
 
     private val mutableRefreshing = MutableStateFlow(false)
     val refreshing: StateFlow<Boolean> = mutableRefreshing.asStateFlow()
@@ -70,6 +75,30 @@ class WaveNewsRepository internal constructor(
 
     fun clearSavedArticles() = store.clearSavedArticles()
 
+    suspend fun discoverFeed(rawInput: String): FeedDiscoveryOutcome = withContext(Dispatchers.IO) {
+        RssFeedDiscovery.discover(
+            rawInput = rawInput,
+            proxyDiscoverFetcher = proxyDiscoverFetcher,
+            directTextFetcher = directRssFetcher,
+        )
+    }
+
+    fun upsertCustomSource(source: CustomNewsSource) {
+        store.upsertCustomSource(source)
+    }
+
+    fun deleteCustomSource(sourceId: String) {
+        store.deleteCustomSource(sourceId)
+    }
+
+    fun toggleCustomSource(sourceId: String, enabled: Boolean) {
+        store.toggleCustomSource(sourceId, enabled)
+    }
+
+    fun setDefaultSourceEnabled(defaultSourceId: String, enabled: Boolean) {
+        store.setDefaultSourceEnabled(defaultSourceId, enabled)
+    }
+
     suspend fun refresh(topic: NewsTopic = NewsTopic.ALL, force: Boolean = false): Boolean {
         ensureLoaded()
         if (!isOnline()) {
@@ -83,10 +112,31 @@ class WaveNewsRepository internal constructor(
         mutableRefreshing.value = true
         return try {
             val topicKey = if (topic == NewsTopic.SAVED) NewsTopic.ALL.apiKey else topic.apiKey
-            val fromProxy = fetchViaProxy(topicKey)
-            val articles = if (fromProxy.isNotEmpty()) fromProxy else fetchDirectly(topicKey)
-            if (articles.isNotEmpty()) {
-                store.saveFeed(articles)
+            val disabledDefaults = store.disabledDefaultSources.value
+            val enabledDefaultCount = NewsSourceDirectory.defaultOutlets.count { it.id !in disabledDefaults }
+
+            val (defaultArticles, customArticles) = coroutineScope {
+                val defaultsDeferred = async(Dispatchers.IO) {
+                    if (enabledDefaultCount == 0) {
+                        emptyList()
+                    } else {
+                        val fromProxy = fetchViaProxy(topicKey).filterNot { it.sourceId in disabledDefaults }
+                        if (fromProxy.isNotEmpty()) fromProxy else fetchDirectly(topicKey, disabledDefaults)
+                    }
+                }
+                val customDeferred = async(Dispatchers.IO) {
+                    fetchEnabledCustomFeeds(topicKey)
+                }
+                defaultsDeferred.await() to customDeferred.await()
+            }
+
+            val seen = HashSet<String>()
+            val merged = (customArticles + defaultArticles)
+                .filter { seen.add(it.id) }
+                .sortedByDescending { it.publishedAtMs }
+
+            if (merged.isNotEmpty()) {
+                store.saveFeed(merged)
                 true
             } else {
                 false
@@ -103,13 +153,14 @@ class WaveNewsRepository internal constructor(
         }.getOrDefault(emptyList())
     }
 
-    private suspend fun fetchDirectly(topicKey: String): List<WaveArticle> = coroutineScope {
+    private suspend fun fetchDirectly(topicKey: String, disabledDefaults: Set<String>): List<WaveArticle> = coroutineScope {
+        val allowed = RssXmlParser.officialFeeds.filterNot { it.sourceId in disabledDefaults }
         val specs = if (topicKey == NewsTopic.ALL.apiKey) {
-            RssXmlParser.officialFeeds.filter {
+            allowed.filter {
                 it.topic == "thoi-su" || it.topic == "cong-nghe" || it.topic == "giai-tri" || it.topic == "kinh-doanh"
             }
         } else {
-            RssXmlParser.officialFeeds.filter { it.topic == topicKey }
+            allowed.filter { it.topic == topicKey }
         }
         val perFeedLimit = if (topicKey == NewsTopic.ALL.apiKey) 6 else 12
         val parsed = specs.map { spec ->
@@ -120,6 +171,37 @@ class WaveNewsRepository internal constructor(
         }.awaitAll().flatten()
         val seen = HashSet<String>()
         parsed.filter { seen.add(it.id) }.sortedByDescending { it.publishedAtMs }
+    }
+
+    private suspend fun fetchEnabledCustomFeeds(topicKey: String): List<WaveArticle> = coroutineScope {
+        val activeCustom = store.customSources.value.filter { source ->
+            source.enabled && (topicKey == NewsTopic.ALL.apiKey || source.topic == topicKey)
+        }
+        if (activeCustom.isEmpty()) return@coroutineScope emptyList()
+        val limit = if (topicKey == NewsTopic.ALL.apiKey) 12 else 20
+
+        activeCustom.map { source ->
+            async(Dispatchers.IO) {
+                val viaProxy = proxyCustomFeedFetcher(source, limit)?.let { raw ->
+                    runCatching { WaveNewsStore.JSON.decodeFromString<NewsApiPayload>(raw).articles }.getOrNull()
+                }.orEmpty()
+                if (viaProxy.isNotEmpty()) {
+                    viaProxy
+                } else {
+                    val raw = directRssFetcher(source.feedUrl) ?: return@async emptyList()
+                    RssXmlParser.parse(
+                        raw = raw,
+                        spec = DirectRssFeedSpec(
+                            sourceId = source.id,
+                            sourceName = source.name,
+                            topic = source.topic,
+                            url = source.feedUrl,
+                        ),
+                        limit = limit,
+                    )
+                }
+            }
+        }.awaitAll().flatten()
     }
 
     /**
@@ -134,7 +216,7 @@ class WaveNewsRepository internal constructor(
         ensureLoaded()
         if (!aiEnabled) return SummaryState.Disabled
 
-        val normalizedLang = lang.trim().lowercase(java.util.Locale.ROOT).ifBlank { "vi" }
+        val normalizedLang = lang.trim().lowercase(Locale.ROOT).ifBlank { "vi" }
         val cacheKey = if (normalizedLang.startsWith("vi")) article.id else "${article.id}:$normalizedLang"
         val cached = store.getSummary(cacheKey)
         if (cached != null && (cached.aiGenerated || !isOnline())) {
@@ -188,6 +270,25 @@ class WaveNewsRepository internal constructor(
             val directRssFetcher: suspend (String) -> String? = { url ->
                 WaveApiClient.getText(url, maxAttempts = 1)
             }
+            val proxyDiscoverFetcher: suspend (String) -> String? = { encodedUrl ->
+                withContext(Dispatchers.IO) {
+                    val base = WaveApiClient.resolveBaseUrl(appContext) ?: return@withContext null
+                    WaveApiClient.getText("$base/api/news/discover?url=$encodedUrl", maxAttempts = 1)
+                }
+            }
+            val proxyCustomFeedFetcher: suspend (CustomNewsSource, Int) -> String? = { source, limit ->
+                withContext(Dispatchers.IO) {
+                    val base = WaveApiClient.resolveBaseUrl(appContext) ?: return@withContext null
+                    val urlEnc = URLEncoder.encode(source.feedUrl, "UTF-8")
+                    val idEnc = URLEncoder.encode(source.id, "UTF-8")
+                    val nameEnc = URLEncoder.encode(source.name, "UTF-8")
+                    val topicEnc = URLEncoder.encode(source.topic, "UTF-8")
+                    WaveApiClient.getText(
+                        "$base/api/news/feed?url=$urlEnc&sourceId=$idEnc&name=$nameEnc&topic=$topicEnc&limit=$limit",
+                        maxAttempts = 1,
+                    )
+                }
+            }
             val aiSummaryFetcher: suspend (SummarizeApiRequest) -> SummarizeApiResponse? = { req ->
                 withContext(Dispatchers.IO) {
                     if (!SettingsStore.get(appContext).settings.value.aiNewsSummaryEnabled) return@withContext null
@@ -204,6 +305,8 @@ class WaveNewsRepository internal constructor(
                 aiSummaryFetcher = aiSummaryFetcher,
                 scheduleOfflineRetry = { WaveNewsSyncWorker.enqueue(appContext) },
                 isOnline = { NetworkMonitor.online.value },
+                proxyDiscoverFetcher = proxyDiscoverFetcher,
+                proxyCustomFeedFetcher = proxyCustomFeedFetcher,
             ).apply { ensureLoaded() }
         }
     }

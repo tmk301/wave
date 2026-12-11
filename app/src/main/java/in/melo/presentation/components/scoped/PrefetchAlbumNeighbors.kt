@@ -52,6 +52,7 @@ fun PrefetchAlbumNeighborsImg(
                     }
                     .diskCacheKey(if (diskPolicy == CachePolicy.DISABLED) null else memoryCacheKey)
                     .diskCachePolicy(diskPolicy)
+                    .allowHardware(`in`.melo.utils.HardwareBitmaps.allow)
                     .size(targetSize)
                     .build()
                 loader.enqueue(req)
@@ -104,7 +105,7 @@ fun PrefetchAlbumNeighbors(
                             }
                             .diskCachePolicy(diskPolicy)
                             .networkCachePolicy(coil.request.CachePolicy.ENABLED)
-                            .allowHardware(true)
+                            .allowHardware(`in`.melo.utils.HardwareBitmaps.allow)
                             .build()
                         imageLoader.enqueue(req) // fire-and-forget
                     }

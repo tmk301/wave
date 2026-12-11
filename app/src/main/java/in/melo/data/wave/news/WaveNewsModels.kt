@@ -21,6 +21,8 @@ enum class NewsTopic(val apiKey: String) {
     SAVED("saved");
 
     companion object {
+        val assignableTopics: List<NewsTopic> = listOf(GENERAL, TECH, ENTERTAINMENT, SPORTS, BUSINESS, SCIENCE)
+
         fun fromKey(key: String): NewsTopic = entries.firstOrNull { it.apiKey == key } ?: GENERAL
     }
 }
@@ -37,6 +39,68 @@ data class WaveArticle(
     val topic: String,
     val publishedAtMs: Long = 0L,
 )
+
+@Serializable
+data class CustomNewsSource(
+    val id: String,
+    val name: String,
+    val feedUrl: String,
+    val siteUrl: String = "",
+    val topic: String = NewsTopic.GENERAL.apiKey,
+    val enabled: Boolean = true,
+    val addedAtMs: Long = 0L,
+)
+
+@Serializable
+data class NewsSourcesConfig(
+    val customSources: List<CustomNewsSource> = emptyList(),
+    val disabledDefaultSources: Set<String> = emptySet(),
+)
+
+@Serializable
+data class DiscoveredFeedResult(
+    val feedUrl: String,
+    val siteUrl: String = "",
+    val title: String = "",
+    val format: String = "rss",
+    val sampleCount: Int = 0,
+    val sampleTitles: List<String> = emptyList(),
+)
+
+data class DefaultNewsOutlet(
+    val id: String,
+    val name: String,
+    val domain: String,
+)
+
+data class NewsSourcePreset(
+    val id: String,
+    val name: String,
+    val feedUrl: String,
+    val siteUrl: String,
+    val topic: NewsTopic,
+    val regionTag: String,
+)
+
+object NewsSourceDirectory {
+    val defaultOutlets: List<DefaultNewsOutlet> = listOf(
+        DefaultNewsOutlet("vnexpress", "VnExpress", "vnexpress.net"),
+        DefaultNewsOutlet("tuoitre", "Tuổi Trẻ", "tuoitre.vn"),
+        DefaultNewsOutlet("thanhnien", "Thanh Niên", "thanhnien.vn"),
+        DefaultNewsOutlet("dantri", "Dân Trí", "dantri.com.vn"),
+    )
+
+    val presets: List<NewsSourcePreset> = listOf(
+        NewsSourcePreset("preset_tinhte", "Tinh Tế", "https://tinhte.vn/rss", "https://tinhte.vn", NewsTopic.TECH, "VN"),
+        NewsSourcePreset("preset_genk", "GenK", "https://genk.vn/rss/home.rss", "https://genk.vn", NewsTopic.TECH, "VN"),
+        NewsSourcePreset("preset_cafef", "CafeF", "https://cafef.vn/trang-chu.rss", "https://cafef.vn", NewsTopic.BUSINESS, "VN"),
+        NewsSourcePreset("preset_spiderum", "Spiderum", "https://spiderum.com/rss", "https://spiderum.com", NewsTopic.GENERAL, "VN"),
+        NewsSourcePreset("preset_bbc_vi", "BBC Tiếng Việt", "https://feeds.bbci.co.uk/vietnamese/rss.xml", "https://www.bbc.com/vietnamese", NewsTopic.GENERAL, "VN"),
+        NewsSourcePreset("preset_theverge", "The Verge", "https://www.theverge.com/rss/index.xml", "https://www.theverge.com", NewsTopic.TECH, "INTL"),
+        NewsSourcePreset("preset_arstechnica", "Ars Technica", "https://feeds.arstechnica.com/arstechnica/index", "https://arstechnica.com", NewsTopic.SCIENCE, "INTL"),
+        NewsSourcePreset("preset_hackernews", "Hacker News", "https://hnrss.org/frontpage", "https://news.ycombinator.com", NewsTopic.TECH, "INTL"),
+    )
+}
 
 @Serializable
 data class NewsApiPayload(

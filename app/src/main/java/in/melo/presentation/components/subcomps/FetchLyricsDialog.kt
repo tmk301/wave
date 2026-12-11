@@ -27,6 +27,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -84,7 +86,8 @@ fun FetchLyricsDialog(
     onPickResult: (LyricsSearchResult) -> Unit,
     onManualSearch: (String, String?) -> Unit,
     onDismiss: () -> Unit,
-    onImport: () -> Unit
+    onImport: () -> Unit,
+    onGenerateWithWhisper: (() -> Unit)? = null,
 ) {
     if (uiState is LyricsSearchUiState.Success) return
 
@@ -107,6 +110,7 @@ fun FetchLyricsDialog(
                         onToggleForcePickResults = { forcePickResults = it },
                         onSearch = { onConfirm(forcePickResults) },
                         onImport = onImport,
+                        onGenerateWithWhisper = onGenerateWithWhisper,
                         onCancel = onDismiss
                     )
                     LyricsSearchUiState.Loading -> LoadingContent()
@@ -119,6 +123,7 @@ fun FetchLyricsDialog(
                         initialTitle = currentSong?.title.orEmpty(),
                         initialArtist = currentSong?.displayArtist,
                         onManualSearch = onManualSearch,
+                        onGenerateWithWhisper = onGenerateWithWhisper,
                         onCancel = onDismiss
                     )
                     is LyricsSearchUiState.Error -> ErrorContent(
@@ -187,6 +192,7 @@ private fun IdleContent(
     onToggleForcePickResults: (Boolean) -> Unit,
     onSearch: () -> Unit,
     onImport: () -> Unit,
+    onGenerateWithWhisper: (() -> Unit)?,
     onCancel: () -> Unit
 ) {
     Badge(MeloIcons.MusicNote)
@@ -240,6 +246,16 @@ private fun IdleContent(
             icon = MeloIcons.Search,
             size = MeloButtonSize.Large,
         )
+        if (onGenerateWithWhisper != null) {
+            MeloButton(
+                text = stringResource(R.string.wave_whisper_lyrics_generate_cta),
+                onClick = onGenerateWithWhisper,
+                modifier = Modifier.fillMaxWidth(),
+                icon = Icons.Rounded.AutoAwesome,
+                size = MeloButtonSize.Large,
+                style = MeloButtonStyle.Tonal,
+            )
+        }
         MeloButton(
             text = stringResource(R.string.common_import),
             onClick = onImport,
@@ -365,6 +381,7 @@ private fun NotFoundContent(
     initialTitle: String,
     initialArtist: String?,
     onManualSearch: (String, String?) -> Unit,
+    onGenerateWithWhisper: (() -> Unit)?,
     onCancel: () -> Unit
 ) {
     val normalizedArtist = rememberSaveable(initialArtist) {
@@ -412,6 +429,16 @@ private fun NotFoundContent(
             icon = MeloIcons.Search,
             size = MeloButtonSize.Large,
         )
+        if (onGenerateWithWhisper != null) {
+            MeloButton(
+                text = stringResource(R.string.wave_whisper_lyrics_generate_cta),
+                onClick = onGenerateWithWhisper,
+                modifier = Modifier.fillMaxWidth(),
+                icon = Icons.Rounded.AutoAwesome,
+                size = MeloButtonSize.Large,
+                style = MeloButtonStyle.Tonal,
+            )
+        }
         CancelButton(onCancel)
     }
 }

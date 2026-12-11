@@ -47,12 +47,21 @@ class MeloApplication : Application(), ImageLoaderFactory {
 
     /** Covers stay on disk whatever the CDN's cache headers say: they never change for a given address. */
     override fun newImageLoader(): ImageLoader = ImageLoader.Builder(this)
+        .allowHardware(`in`.melo.utils.HardwareBitmaps.allow)
         .diskCache {
             DiskCache.Builder().directory(File(noBackupFilesDir, "image-cache")).maxSizeBytes(IMAGE_CACHE_BYTES).build()
         }
         .respectCacheHeaders(false)
         // Every cover at its sharpest, whatever size the list it came from asked for.
         .components {
+            add(coil.intercept.Interceptor { chain ->
+                val request = if (!`in`.melo.utils.HardwareBitmaps.allow && chain.request.allowHardware) {
+                    chain.request.newBuilder().allowHardware(false).build()
+                } else {
+                    chain.request
+                }
+                chain.proceed(request)
+            })
             add(`in`.melo.data.LocalTrackArtFetcher.Factory())
             add(coil.map.Mapper<String, String> { data, _ -> `in`.melo.data.highestArtwork(data) })
             add(coil.map.Mapper<android.net.Uri, android.net.Uri> { data, _ ->

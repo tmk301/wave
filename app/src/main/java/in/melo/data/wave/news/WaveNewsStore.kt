@@ -56,10 +56,11 @@ class WaveNewsStore(private val rootDir: File) {
         if (loaded) return
         loaded = true
         readJson<NewsFeedCache>(feedFile)?.let { cache ->
-            mutableFeed.value = cache.articles
+            // Articles cached before entity decoding existed (Thanh Niên "&aacute;") are cleaned on load.
+            mutableFeed.value = cache.articles.map(RssXmlParser::withDecodedText)
             mutableLastUpdatedMs.value = cache.lastUpdatedMs
         }
-        mutableSaved.value = readJson<List<WaveArticle>>(savedFile).orEmpty()
+        mutableSaved.value = readJson<List<WaveArticle>>(savedFile).orEmpty().map(RssXmlParser::withDecodedText)
         mutableSummaries.value = readJson<List<ArticleAiSummary>>(summariesFile).orEmpty().associateBy { it.articleId }
         mutableReadHistory.value = readJson<List<ReadArticleRecord>>(historyFile).orEmpty()
         readJson<NewsSourcesConfig>(sourcesFile)?.let { cfg ->

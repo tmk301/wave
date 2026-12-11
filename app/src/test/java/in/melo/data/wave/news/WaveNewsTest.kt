@@ -92,6 +92,21 @@ class WaveNewsTest {
         assertEquals("Tom & Jerry", RssXmlParser.decodeEntities("Tom & Jerry"))
     }
 
+    @Test fun cachedArticlesFromBeforeTheFixAreDecodedOnLoad() {
+        val dir = Files.createTempDirectory("wave-news-entities").toFile()
+        try {
+            val old = WaveArticle("t1", "Kh&aacute;t vọng", "V&igrave; sao", "https://thanhnien.vn/t1.htm", null,
+                "thanhnien", "Thanh Niên", "thoi-su", 100L)
+            WaveNewsStore(dir).saveFeed(listOf(old), updatedAtMs = 500L)
+            val reloaded = WaveNewsStore(dir)
+            reloaded.ensureLoaded()
+            assertEquals("Khát vọng", reloaded.feed.value.single().title)
+            assertEquals("Vì sao", reloaded.feed.value.single().description)
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
+
     @Test fun newsStoreKeepsSavedArticlesAcrossRefreshesAndClearsReadHistory() {
         val dir = Files.createTempDirectory("wave-news-store").toFile()
         try {

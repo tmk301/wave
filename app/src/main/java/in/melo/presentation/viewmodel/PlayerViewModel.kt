@@ -776,12 +776,7 @@ class PlayerViewModel(val model: MeloModel, private val scope: CoroutineScope) {
                     sendToast(str(R.string.wave_whisper_lyrics_ready))
                 }
                 is `in`.melo.data.wave.whisper.WhisperResult.Failure -> {
-                    val errorMsg = when (res.code) {
-                        "offline" -> str(R.string.wave_whisper_error_offline)
-                        "rate_limit" -> str(R.string.wave_whisper_error_rate_limit)
-                        "no_speech" -> str(R.string.wave_whisper_error_no_speech)
-                        else -> str(R.string.wave_whisper_error_generic)
-                    }
+                    val errorMsg = str(`in`.melo.data.wave.whisper.whisperErrorMessageRes(res.code))
                     mutableLyrics.update { it.copy(loading = false) }
                     mutableLyricsSearch.value = LyricsSearchUiState.Error(errorMsg)
                     sendToast(errorMsg)

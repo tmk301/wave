@@ -26,6 +26,7 @@ import `in`.melo.data.wave.whisper.WaveWhisperChunkCache
 import `in`.melo.data.wave.whisper.WaveWhisperClient
 import `in`.melo.data.wave.whisper.WhisperLrcFormatter
 import `in`.melo.data.wave.whisper.WhisperSegment
+import `in`.melo.data.wave.whisper.whisperErrorMessageRes
 import `in`.melo.utils.LyricsUtils
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -282,5 +283,33 @@ class WaveCustomNewsAndWhisperTest {
         assertTrue(java.io.File(dstDir, "$validHash.lrc").isFile)
         assertEquals(lrc, java.io.File(dstDir, "$validHash.lrc").readText())
         assertEquals(1, dstDir.listFiles()?.size ?: 0)
+    }
+
+    @Test
+    fun whisperErrorCodesMapToTheirMessages() {
+        assertEquals(`in`.melo.R.string.wave_whisper_error_offline, whisperErrorMessageRes("offline"))
+        assertEquals(`in`.melo.R.string.wave_whisper_error_rate_limit, whisperErrorMessageRes("rate_limit"))
+        assertEquals(`in`.melo.R.string.wave_whisper_error_no_speech, whisperErrorMessageRes("no_speech"))
+        assertEquals(`in`.melo.R.string.wave_whisper_error_generic, whisperErrorMessageRes("network_error"))
+        assertEquals(`in`.melo.R.string.wave_whisper_error_generic, whisperErrorMessageRes("http_500"))
+    }
+
+    @Test
+    fun whisperHallucinationsAreDroppedFromSongLyrics() {
+        fun seg(at: Long, text: String) = WhisperSegment(at, at + 1_000L, text)
+
+        // Instrumental track: only fillers, so no lyrics at all.
+        val instrumental = listOf(seg(0, "The"), seg(2_000, "The"), seg(4_000, "Thank you."), seg(6_000, "Thank you."))
+        assertTrue(WhisperLrcFormatter.dropHallucinations(instrumental).isEmpty())
+
+        // Real lyrics keep their lines, a "Thank you" sung among them included; the video outro goes.
+        val song = listOf(
+            seg(0, "Như một người rưng rưng"),
+            seg(2_000, "Thank you."),
+            seg(4_000, "Hẹn gặp lại các bạn trong những video tiếp theo."),
+            seg(6_000, "Cảm ơn các bạn đã theo dõi"),
+        )
+        val kept = WhisperLrcFormatter.dropHallucinations(song).map { it.text }
+        assertEquals(listOf("Như một người rưng rưng", "Thank you."), kept)
     }
 }

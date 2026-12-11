@@ -9,7 +9,9 @@
 package `in`.melo.data.wave.whisper
 
 import android.content.Context
+import androidx.annotation.StringRes
 import `in`.melo.BuildConfig
+import `in`.melo.R
 import `in`.melo.data.Music
 import `in`.melo.data.NetworkMonitor
 import `in`.melo.data.isLocalTrack
@@ -33,6 +35,15 @@ import java.util.concurrent.TimeUnit
 sealed interface WhisperResult<out T> {
     data class Success<T>(val data: T) : WhisperResult<T>
     data class Failure(val code: String) : WhisperResult<Nothing>
+}
+
+/** The message for a [WhisperResult.Failure] code, shared by movie subtitles and song lyrics. */
+@StringRes
+fun whisperErrorMessageRes(code: String): Int = when (code) {
+    "offline" -> R.string.wave_whisper_error_offline
+    "rate_limit" -> R.string.wave_whisper_error_rate_limit
+    "no_speech" -> R.string.wave_whisper_error_no_speech
+    else -> R.string.wave_whisper_error_generic
 }
 
 @Serializable
@@ -238,7 +249,9 @@ object WaveWhisperClient {
                 return@withContext WhisperResult.Failure(failedError ?: "network_error")
             }
 
-            val allSegments = chunks.flatMap { segmentsByChunk[it.chunkIndex].orEmpty() }
+            val allSegments = WhisperLrcFormatter.dropHallucinations(
+                chunks.flatMap { segmentsByChunk[it.chunkIndex].orEmpty() }
+            )
             if (allSegments.isEmpty()) {
                 chunkCache.clearTrack(music.id)
                 return@withContext WhisperResult.Failure("no_speech")

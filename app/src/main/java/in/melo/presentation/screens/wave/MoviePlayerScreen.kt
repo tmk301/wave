@@ -79,6 +79,7 @@ import androidx.media3.ui.PlayerView
 import androidx.navigation.NavHostController
 import `in`.melo.MeloModel
 import `in`.melo.R
+import `in`.melo.data.NetworkMonitor
 import `in`.melo.data.preferences.SettingsStore
 import `in`.melo.data.wave.WaveApiClient
 import `in`.melo.data.wave.movies.WaveMovieRepository
@@ -90,6 +91,7 @@ import `in`.melo.data.wave.whisper.WaveWhisperClient
 import `in`.melo.data.wave.whisper.WhisperLrcFormatter
 import `in`.melo.data.wave.whisper.WhisperResult
 import `in`.melo.data.wave.whisper.WhisperSegment
+import `in`.melo.data.wave.whisper.whisperErrorMessageRes
 import `in`.melo.ui.theme.MeloLayout
 import kotlinx.coroutines.delay
 import java.io.File
@@ -149,6 +151,7 @@ fun MoviePlayerScreen(
     var subtitleLoading by remember(movieId) { mutableStateOf(false) }
     var subtitleError by remember(movieId) { mutableStateOf<String?>(null) }
     val subtitleRateLimitMsg = stringResource(R.string.wave_whisper_error_rate_limit)
+    val subtitleOfflineMsg = stringResource(R.string.wave_whisper_error_offline)
     val subtitleGenericErrorMsg = stringResource(R.string.wave_whisper_error_generic)
     val localFile = remember(movieId, downloadsMap) { repo.completedFileFor(movieId) }
     val savedProgress = remember(movieId) { repo.store.getProgress(movieId) }
@@ -290,7 +293,10 @@ fun MoviePlayerScreen(
                     outFile = tmpFile,
                 )
                 if (!extracted) {
-                    if (showSpinner) subtitleError = subtitleGenericErrorMsg
+                    // A streamed movie cannot be read without a network either: say so rather than a generic error.
+                    if (showSpinner) {
+                        subtitleError = if (NetworkMonitor.online.value) subtitleGenericErrorMsg else subtitleOfflineMsg
+                    }
                     false
                 } else {
                     when (
@@ -316,7 +322,11 @@ fun MoviePlayerScreen(
                         }
                         is WhisperResult.Failure -> {
                             if (showSpinner) {
-                                subtitleError = if (res.code == "rate_limit") subtitleRateLimitMsg else subtitleGenericErrorMsg
+                                subtitleError = when (whisperErrorMessageRes(res.code)) {
+                                    R.string.wave_whisper_error_offline -> subtitleOfflineMsg
+                                    R.string.wave_whisper_error_rate_limit -> subtitleRateLimitMsg
+                                    else -> subtitleGenericErrorMsg
+                                }
                             }
                             false
                         }

@@ -83,6 +83,34 @@ object WhisperLrcFormatter {
         return sb.toString().trimEnd()
     }
 
+    /** Sign-offs Whisper invents from video subtitles it was trained on; never song lyrics. */
+    private val outroHallucinations = listOf(
+        Regex("^h[eẹ]n g[aặ]p l[aạ]i c[aá]c b[aạ]n trong (nh[uữ]ng|c[aá]c) video"),
+        Regex("^c[aả]m [oơ]n c[aá]c b[aạ]n [dđ][aã] (xem|theo d[oõ]i|l[aắ]ng nghe)"),
+        Regex("^(h[aã]y )?([dđ][aă]ng k[yý]|subscribe) (k[eê]nh|cho k[eê]nh)"),
+        Regex("^thanks? (you )?for watching"),
+        Regex("^please subscribe"),
+    )
+
+    /** Fillers Whisper produces from instrumental audio: dropped only when they are all a track has. */
+    private val fillerHallucinations = setOf("thank you", "thanks", "the", "you", "cảm ơn", "cảm ơn các bạn")
+
+    private fun normalizedLine(text: String): String =
+        text.lowercase(Locale.ROOT).trim().trimEnd('.', '!', '?', '…', ' ')
+
+    /**
+     * Removes Whisper's known no-speech hallucinations from song lyrics: outro phrases wherever they are,
+     * and filler lines ("Thank you.", "The") when nothing else was heard, so an instrumental track ends
+     * up with no lyrics (and the "no vocals" message) rather than invented ones.
+     */
+    fun dropHallucinations(segments: List<WhisperSegment>): List<WhisperSegment> {
+        val kept = segments.filterNot { seg ->
+            val line = normalizedLine(seg.text)
+            line.isEmpty() || outroHallucinations.any { it.containsMatchIn(line) }
+        }
+        return if (kept.all { normalizedLine(it.text) in fillerHallucinations }) emptyList() else kept
+    }
+
     fun isWhisperGeneratedLrc(rawLrc: String): Boolean =
         rawLrc.contains(AI_LRC_MARKER, ignoreCase = true)
 

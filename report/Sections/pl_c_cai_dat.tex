@@ -1,0 +1,46 @@
+\section{Cài đặt và chạy}
+\label{sec:cai-dat}
+
+\subsection{Yêu cầu}
+\begin{itemize}
+  \item Điện thoại hoặc máy tính bảng Android 8.0 (API 26) trở lên.
+  \item Để build: Android Studio bản mới (nhóm dùng JDK đi kèm Android Studio -- JetBrains Runtime 25, mục \textit{Gradle JVM} để Version 25), Android SDK (platform 37, build-tools 36). Trên Windows, nếu máy có nhiều JDK, nên trỏ \code{JAVA_HOME} tới thư mục \code{jbr} của Android Studio để Gradle không chọn nhầm JRE thiếu \code{jlink}.
+  \item Để chạy máy chủ: Node.js và tài khoản Cloudflare.
+\end{itemize}
+
+\subsection{Cài APK}
+\begin{enumerate}
+  \item Tải tệp \code{Wave-vX.Y.Z-arm64-v8a.apk} (máy 64-bit) hoặc \code{Wave-vX.Y.Z.apk} (mọi máy) từ trang phát hành.
+  \item Cho phép cài ứng dụng từ nguồn không xác định, mở tệp APK để cài.
+  \item Hoặc cài từ máy tính: \code{adb install Wave-vX.Y.Z.apk}.
+\end{enumerate}
+
+\subsection{Build từ mã nguồn}
+Địa chỉ máy chủ trung gian được đọc lúc build từ thuộc tính Gradle \code{WAVE_API_BASE_URL} (dòng lệnh \code{-P...}) hoặc từ tệp \code{local.properties}; nếu để trống, bản build dùng máy chủ mặc định của nhóm (\code{https://wave-api.truongminhkhue301.workers.dev}). Địa chỉ phải là HTTPS (hoặc \code{localhost} khi phát triển), nếu không Gradle báo lỗi ngay khi cấu hình. Người dùng cũng có thể đổi địa chỉ máy chủ trong phần Cài đặt của ứng dụng.
+
+\begin{lstlisting}[numbers=none, caption={Tệp local.properties (tuỳ chọn)}]
+sdk.dir=C\:\\Users\\<ten>\\AppData\\Local\\Android\\Sdk
+WAVE_API_BASE_URL=https://<ten-worker>.workers.dev
+\end{lstlisting}
+
+\begin{lstlisting}[language=bash, numbers=none, caption={Build, cài và kiểm thử (PowerShell trên Windows)}]
+cd wave
+# build ban debug va cai len may ao/dien thoai dang cam
+.\gradlew.bat :app:installDebug
+# hoac truyen dia chi may chu qua dong lenh
+.\gradlew.bat :app:installDebug -PWAVE_API_BASE_URL=https://<ten-worker>.workers.dev
+# chay kiem thu don vi (509 ca o v1.2.1; 501 ca o v1.2.0)
+.\gradlew.bat :app:testDebugUnitTest
+\end{lstlisting}
+Trên macOS/Linux thay \texttt{.\textbackslash gradlew.bat} bằng \code{./gradlew}. Lưu ý: tệp README kế thừa từ Melo còn ghi lệnh \code{assemblePhoneDebug}, lệnh này không còn dùng được vì bản hiện tại không chia \textit{product flavor}.
+
+\subsection{Chạy máy chủ \code{wave-api}}
+\begin{lstlisting}[language=bash, numbers=none, caption={Triển khai wave-api}]
+cd wave/wave-api
+npm install
+npm test                      # kiem thu
+npx wrangler login
+npx wrangler secret put GEMINI_API_KEY
+npx wrangler secret put TMDB_API_KEY
+npm run deploy
+\end{lstlisting}

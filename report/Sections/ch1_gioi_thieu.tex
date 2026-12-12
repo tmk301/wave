@@ -1,0 +1,140 @@
+\section{Giới thiệu}
+
+\subsection{Bối cảnh}
+Điện thoại thông minh là thiết bị giải trí chính của người trẻ: nghe nhạc khi di chuyển, xem video lúc rảnh và đọc tin vào đầu ngày. Mỗi nhu cầu thường do một ứng dụng riêng đảm nhận, ví dụ Spotify hoặc YouTube Music cho nhạc, một ứng dụng xem phim, và ứng dụng của từng tờ báo.
+
+Số liệu cho thấy nhu cầu này lớn. Cuối năm 2025, Việt Nam có 85,6 triệu người dùng Internet (84,2\% dân số) và 137 triệu thuê bao di động, tức trung bình hơn một thuê bao mỗi người~\cite{datareportal}. Theo báo cáo nhu cầu giải trí số 2024--2025 của Appota, mỗi ngày người Việt dành trung bình khoảng 120 phút xem phim trên nền tảng OTT, 70 phút xem YouTube và 45 phút nghe nhạc số~\cite{appota}. Ba hoạt động này cộng lại gần 4 giờ mỗi ngày, nhưng đang nằm rải rác trên nhiều ứng dụng khác nhau.
+
+\textbf{Một tình huống điển hình:} một sinh viên đi xe buýt 40 phút tới trường. Bạn mở Spotify nghe nhạc, chuyển sang ứng dụng báo để đọc tin, rồi muốn xem nốt một bộ phim. Khi xe vào đoạn sóng yếu, cả ba ứng dụng cùng quay vòng tải hoặc báo lỗi, dù tin và phim có thể đã được tải trước đó. \appname{} được thiết kế cho đúng tình huống này.
+
+\subsection{Vấn đề}
+Nhóm xác định bốn vấn đề chính:
+\begin{enumerate}
+  \item \textbf{Phân mảnh:} người dùng phải chuyển qua lại giữa nhiều ứng dụng với giao diện và cách điều khiển khác nhau.
+  \item \textbf{Phụ thuộc mạng:} khi đi tàu xe, vào vùng sóng yếu hoặc hết dung lượng 4G, phần lớn ứng dụng không dùng được.
+  \item \textbf{Quá tải thông tin:} bài báo dài, khó nắm ý chính khi chỉ có vài phút.
+  \item \textbf{Quảng cáo và tài khoản:} nhiều ứng dụng buộc đăng nhập hoặc trả phí để bỏ quảng cáo và nghe offline.
+\end{enumerate}
+
+\subsection{Giải pháp và điểm khác biệt}
+\appname{} gom Nhạc, Phim và Tin tức vào một ứng dụng với chung một hệ thống giao diện, chung thanh điều hướng 5 tab và một trình phát thu nhỏ (mini player) luôn hiện ở mọi tab. Điểm khác biệt:
+\begin{itemize}
+  \item \textbf{Offline-first:} tin đã tải, bài đã lưu, phim đã tải về và nhạc trên máy dùng được khi không có mạng. Khi mất mạng, app hiện dữ liệu đã lưu cùng thời điểm cập nhật thay vì báo lỗi.
+  \item \textbf{AI tóm tắt tin:} mỗi bài báo có thể tóm thành 2--3 ý chính, gắn nhãn ``Tạo bởi AI''. Khi không có mạng, app dùng bộ tóm tắt trích câu chạy ngay trên máy.
+  \item \textbf{Không cần đăng nhập:} mọi chức năng chính dùng được ngay. Người dùng có thể tuỳ chọn liên kết YouTube Music hoặc Spotify để lấy thư viện nhạc của mình.
+  \item \textbf{Nội dung hợp pháp:} phim lấy từ kho giấy phép mở (Blender Open Movies, Internet Archive); tin lấy từ RSS chính thức của các báo, luôn ghi nguồn và có liên kết đến bài gốc.
+  \item \textbf{Nhận diện tiếng Việt:} font Be Vietnam Pro hiển thị dấu rõ ràng, giao diện tiếng Việt đầy đủ.
+\end{itemize}
+So với Melo, mã nguồn gốc mà nhóm dùng làm nền, \appname{} bổ sung toàn bộ phần Phim, Tin tức, AI tóm tắt, tìm kiếm hợp nhất, trang Cá nhân và nhận diện thương hiệu mới (chi tiết ở Mục~\ref{sec:thay-doi}).
+
+Hình~\ref{fig:tong-quan-wave} là ba tab nội dung của \appname{} chụp từ app thật (v1.2.0): cùng một kiểu thẻ, cùng thanh điều hướng 5 tab, và mini player của bài đang phát vẫn nằm trên thanh điều hướng khi chuyển sang Phim hay Tin tức.
+% --- Phần dưới (SWOT, bảng kiểm chứng) lấy từ báo cáo bao-cao ---
+\begin{figure}[H]
+  \centering
+  \begin{subfigure}[t]{0.27\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{Images/nhac.png}
+    \caption{Nhạc}
+  \end{subfigure}
+  \hspace{0.04\textwidth}
+  \begin{subfigure}[t]{0.27\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{Images/phim.png}
+    \caption{Phim (mini player ở đáy)}
+  \end{subfigure}
+  \hspace{0.04\textwidth}
+  \begin{subfigure}[t]{0.27\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{Images/tin_tuc.png}
+    \caption{Tin tức}
+  \end{subfigure}
+  \caption{Ba mảng nội dung của \appname{} trên cùng một giao diện (ảnh chụp app v1.2.0)}
+  \label{fig:tong-quan-wave}
+\end{figure}
+
+\subsubsection*{Phân tích SWOT} Bảng~\ref{tab:swot} tổng hợp điểm mạnh, điểm yếu, cơ hội và thách thức của Wave tại mốc hoàn thiện phiên bản \texttt{v1.2.1}.
+
+\begin{table}[H]
+  \centering
+  \caption{Phân tích SWOT của dự án Wave (v1.2.1)}
+  \label{tab:swot}
+  \small\begin{tabularx}{\textwidth}{|L{1.8cm}|Y|Y|}
+    \hline
+    & \textbf{Tích cực} & \textbf{Tiêu cực} \\
+    \hline
+    \textbf{Bên trong} &
+    \textbf{Điểm mạnh:} Hợp nhất 3 loại nội dung trong một ứng dụng thuần Android mượt mà; không bắt buộc đăng nhập; ưu tiên ngoại tuyến rõ ràng; không chứa khoá API trong APK; ở bản v1.2.1 có 509 ca kiểm thử đơn vị của app và 17 ca \code{wave-api}, tất cả đạt (thêm 12 ca \code{sharedUi} đạt ở v1.2.0); có bản cho điện thoại, máy tính bảng và Android TV. &
+    \textbf{Điểm yếu:} Gói APK tương đối lớn (68--100 MB tuỳ ABI) do tích hợp nhân âm thanh gốc ONNX/AutoMix và đa bộ giải mã; chỉ hỗ trợ Android (từ Android 8.0 / API 26); chưa có đồng bộ tài khoản đám mây; mới đo hiệu năng trên máy ảo (Chương~\ref{sec:kiem-thu}). \\
+    \hline
+    \textbf{Bên ngoài} &
+    \textbf{Cơ hội:} Nhu cầu cao về ứng dụng nhẹ quyền riêng tư, đọc tin nhanh và xem phim nguồn mở có phụ đề tiếng Việt; dễ mở rộng nguồn báo RSS tuỳ chỉnh và tiện ích mở rộng âm thanh nhờ kiến trúc mô-đun. &
+    \textbf{Thách thức:} Cạnh tranh từ các ứng dụng đơn năng có kho nội dung độc quyền; phụ thuộc hạn ngạch miễn phí của Cloudflare Workers AI/Gemini và tính ổn định của các liên kết nguồn mở bên ngoài (Archive.org, RSS). \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsubsection*{Điểm khác biệt và cách kiểm chứng} Điểm khác biệt cốt lõi của Wave không nằm ở việc tự tạo kho nội dung độc quyền mà ở \emph{gộp 3 trong 1 không bắt buộc đăng nhập, ưu tiên ngoại tuyến (kiểm chứng được bằng bản build không có quyền mạng), giữ toàn bộ khoá API trên máy chủ trung gian và cho người dùng tắt từng tính năng AI}. Bảng~\ref{tab:kiem-chung-khac-biet} chỉ rõ cách kiểm chứng từng vế.
+
+\begin{table}[H]
+  \centering
+  \caption{Cách kiểm chứng từng vế trong điểm khác biệt của Wave}
+  \label{tab:kiem-chung-khac-biet}
+  \small\begin{tabularx}{\textwidth}{|L{3.6cm}|Y|}
+    \hline
+    \textbf{Vế khác biệt} & \textbf{Cách kiểm chứng trong mã nguồn và kiểm thử} \\
+    \hline
+    Hợp nhất 3 trong 1 cùng mini player liên tục & Một tiến trình điều hướng 5 tab trong \texttt{NavTabsTest}, giữ nguyên trạng thái trình phát Media3 khi chuyển giữa \emph{Trang chủ, Nhạc, Phim, Tin tức, Cá nhân}. \\ \hline
+    Ưu tiên ngoại tuyến không cần đăng nhập & Khởi chạy trực tiếp vào Trang chủ không qua màn hình đăng nhập; cờ build \texttt{-PmeloNoInternet} gỡ quyền \texttt{INTERNET} trong Manifest để xác minh đọc danh mục phim mẫu (\texttt{wave\_movies\_seed.json}), tin đã lưu và tóm tắt rút trích cục bộ. \\ \hline
+    Không lộ khoá API trong APK & Kiểm tra tĩnh \texttt{app/build.gradle.kts} và \texttt{WaveApiClient.kt}: APK chỉ lưu URL HTTPS của \texttt{wave-api}; toàn bộ khoá Gemini/TMDB nằm dưới dạng Wrangler Secrets trên Cloudflare Workers. \\ \hline
+    AI minh bạch, tôn trọng quyền riêng tư & Bốn công tắc độc lập trong \texttt{ProfileScreen.kt}; nhãn \emph{``Tạo bởi AI''} bắt buộc; hệ gợi ý \texttt{WaveRecommendationEngine} chạy 100\% cục bộ; bài hát cục bộ trên máy bị chặn không bao giờ tải lên kho \texttt{/api/ai/lyrics} (\texttt{WaveCustomNewsAndWhisperTest}). \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Mục tiêu}
+\begin{enumerate}
+  \item Xây dựng ứng dụng Android hoàn chỉnh gồm ba mảng Nhạc, Phim, Tin tức trên một kiến trúc thống nhất.
+  \item Bảo đảm các chức năng cốt lõi vẫn dùng được khi mất mạng (offline-first).
+  \item Tích hợp AI một cách minh bạch: có nhãn, có công tắc tắt, có phương án dự phòng.
+  \item Áp dụng nhận diện thương hiệu và nguyên tắc UI/UX nhất quán trên mọi màn hình.
+  \item Kiểm chứng bằng kiểm thử tự động, kiểm thử trên thiết bị thật và thử nghiệm với người dùng.
+\end{enumerate}
+
+\subsection{Người dùng}
+Người dùng mục tiêu là sinh viên và người đi làm trẻ (18--30 tuổi) tại Việt Nam, thường xuyên di chuyển bằng xe buýt, tàu điện hoặc xe máy, dùng điện thoại Android tầm trung và có kết nối mạng không ổn định. Họ dùng app trong các khoảng thời gian ngắn: trên đường đi học, đi làm, giờ nghỉ trưa. Chi tiết ở phần Persona (Mục~\ref{sec:persona}).
+
+\subsection{Phạm vi}
+\textbf{Trong phạm vi học kỳ này (\appversion):}
+\begin{itemize}
+  \item Nhạc: phát nhạc từ ba nguồn là tệp trên máy, YouTube Music và thư viện Spotify; playlist, hàng đợi, phát nền.
+  \item Phim: duyệt kho phim giấy phép mở, xem trực tuyến, nhớ vị trí xem dở, tải về xem offline.
+  \item Tin tức: đọc tin RSS theo chủ đề từ các báo chính thống, lưu bài đọc offline, mở bài gốc; người dùng tự thêm nguồn báo (RSS, Atom, JSON Feed) và bật/tắt 4 báo mặc định.
+  \item AI: tóm tắt bài báo thành 2--3 ý; phụ đề phim và lời bài hát tạo bằng Whisper AI (chạy trên máy chủ, mặc định tắt); gợi ý ``Dành cho bạn'' dựa trên lịch sử trên máy.
+  \item Chung: tìm kiếm hợp nhất, trang Cá nhân (giao diện sáng/tối, bật/tắt AI, quản lý tải về, xoá lịch sử).
+\end{itemize}
+\textbf{Ngoài phạm vi:}
+\begin{itemize}
+  \item Người dùng tự thêm nguồn video riêng (đưa vào hướng phát triển; nguồn báo riêng đã làm được ở v1.2.0).
+  \item Tài khoản \appname{} riêng và đồng bộ đám mây.
+\end{itemize}
+
+\subsection{Chỉ số thành công}
+Mỗi chỉ số có mục tiêu đo được; cột Kết quả điền sau khi kiểm thử ở Chương~\ref{sec:kiem-thu}.
+\begin{table}[H]
+\centering
+\caption{Chỉ số thành công}
+\label{tab:chi-so}
+\begin{tabular}{|P{4.6cm}|P{3.8cm}|P{2.0cm}|P{2.4cm}|}
+\hline
+\textbf{Chỉ số} & \textbf{Mục tiêu} & \textbf{Liên quan} & \textbf{Kết quả} \\ \hline
+Thời gian mở app (khởi động nguội) & Dưới 2 giây trên máy tầm trung & NFR-01 & 1,318 giây bản release trên máy thật (đạt) \\ \hline
+Thời gian bắt đầu phát nhạc & Dưới 1 giây (Wi-Fi) & NFR-03 & Tệp trên máy 0,311 giây; YouTube Music 2,010 giây: chưa đạt \\ \hline
+Số lần chạm tới nội dung & Tối đa 3 lần chạm từ Trang chủ & NFR-06 & Mọi đích tối đa 3 chạm (đạt); còn 2 chỗ vùng chạm dưới 48 dp \\ \hline
+Dùng được khi mất mạng & 100\% chức năng offline trong NFR-04 hoạt động & NFR-04 & Mở app khi offline: 5/5; mất mạng khi đang mở app thì app thường không nhận ra (v1.2.1): đạt một phần \\ \hline
+Kiểm thử tự động & 100\% ca kiểm thử đạt trên CI & NFR-08 & 509/509 ca đạt (v1.2.1; v1.2.0: 501/501); lint 0 lỗi; chạy trên máy, chưa xem được kết quả CI (đạt một phần) \\ \hline
+Mức dễ dùng & Điểm SUS từ 70 trở lên & Mục~\ref{sec:thu-nghiem-nd} & SUS: trung bình 85,0; thấp nhất 72,5; cao nhất 100,0. Đánh giá heuristic nội bộ tìm ra 9 vấn đề, 0 vấn đề chặn thao tác \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Cấu trúc báo cáo}
+Chương 2 khảo sát các ứng dụng tương tự và nền tảng kỹ thuật. Chương 3 phân tích yêu cầu: persona, yêu cầu chức năng và phi chức năng, use case. Chương 4 trình bày kiến trúc hệ thống, thiết kế dữ liệu, cách xử lý tình huống lỗi và các quyết định kiến trúc. Chương 5 trình bày các thuật toán cốt lõi (tách âm thanh cho Whisper, tóm tắt hai tầng, tự tìm nguồn báo, tìm kiếm không dấu, gợi ý). Chương 6 trình bày nhận diện thương hiệu, nguyên tắc UI/UX và các màn hình. Chương 7 mô tả công nghệ và cách build. Chương 8 trình bày kiểm thử và thử nghiệm người dùng. Chương 9 tóm tắt quản lý dự án. Chương 10 kết luận, nêu giới hạn và lộ trình phát triển. Phụ lục gồm thuật ngữ, bảng truy vết yêu cầu, hướng dẫn cài đặt, kịch bản thử nghiệm người dùng, danh mục phim và nguồn RSS, và hồ sơ quyết định kiến trúc (ADR).

@@ -1,0 +1,90 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Configuration 'newPipeExtractorRaw' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+> Task :sharedUi:preBuild UP-TO-DATE
+> Task :sharedUi:preDebugBuild UP-TO-DATE
+> Task :sharedUi:checkDebugAarMetadata UP-TO-DATE
+> Task :sharedUi:mergeDebugJniLibFolders UP-TO-DATE
+> Task :sharedUi:mergeDebugNativeLibs NO-SOURCE
+> Task :sharedUi:stripDebugDebugSymbols NO-SOURCE
+> Task :sharedUi:copyDebugJniLibsProjectAndLocalJars UP-TO-DATE
+> Task :sharedUi:generateDebugResources UP-TO-DATE
+> Task :sharedUi:packageDebugResources UP-TO-DATE
+> Task :sharedUi:processDebugNavigationResources UP-TO-DATE
+> Task :sharedUi:parseDebugLocalResources UP-TO-DATE
+> Task :sharedUi:generateDebugRFile UP-TO-DATE
+> Task :sharedUi:extractDebugAnnotations UP-TO-DATE
+> Task :sharedUi:extractDeepLinksForAarDebug UP-TO-DATE
+> Task :sharedUi:generateDebugAssets UP-TO-DATE
+> Task :sharedUi:mergeDebugAssets UP-TO-DATE
+> Task :sharedUi:compileDebugKotlin UP-TO-DATE
+> Task :sharedUi:javaPreCompileDebug UP-TO-DATE
+> Task :sharedUi:compileDebugJavaWithJavac NO-SOURCE
+> Task :sharedUi:mergeDebugGeneratedProguardFiles UP-TO-DATE
+> Task :sharedUi:mergeDebugConsumerProguardFiles UP-TO-DATE
+> Task :sharedUi:prepareDebugArtProfile UP-TO-DATE
+> Task :sharedUi:prepareLintJarForPublish UP-TO-DATE
+> Task :sharedUi:processDebugManifest UP-TO-DATE
+> Task :sharedUi:processDebugJavaRes UP-TO-DATE
+> Task :sharedUi:mergeDebugJavaResource UP-TO-DATE
+> Task :sharedUi:syncDebugLibJars UP-TO-DATE
+> Task :sharedUi:writeDebugAarMetadata UP-TO-DATE
+> Task :sharedUi:bundleDebugLocalLintAar UP-TO-DATE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig UP-TO-DATE
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:stripNewPipeExtractorUtils UP-TO-DATE
+> Task :app:processDebugNavigationResources UP-TO-DATE
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :sharedUi:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:compileDebugKotlin UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :app:compileDebugJavaWithJavac UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests UP-TO-DATE
+> Task :app:extractDeepLinksDebug UP-TO-DATE
+> Task :sharedUi:extractDeepLinksDebug UP-TO-DATE
+> Task :app:processDebugMainManifest UP-TO-DATE
+> Task :app:processDebugManifest UP-TO-DATE
+> Task :app:processDebugManifestForPackage UP-TO-DATE
+> Task :sharedUi:mapDebugSourceSetPaths UP-TO-DATE
+> Task :sharedUi:compileDebugLibraryResources UP-TO-DATE
+> Task :app:processDebugResources UP-TO-DATE
+> Task :app:bundleDebugClassesToCompileJar UP-TO-DATE
+> Task :app:preDebugAndroidTestBuild SKIPPED
+> Task :sharedUi:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :sharedUi:createFullJarDebug UP-TO-DATE
+> Task :sharedUi:writeDebugLintModelMetadata UP-TO-DATE
+> Task :app:generateDebugAndroidTestLintModel
+> Task :app:extractProguardFiles UP-TO-DATE
+> Task :sharedUi:extractProguardFiles UP-TO-DATE
+> Task :sharedUi:generateDebugLintModel UP-TO-DATE
+> Task :app:generateDebugLintReportModel
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:generateDebugUnitTestLintModel
+> Task :sharedUi:lintAnalyzeDebug UP-TO-DATE
+> Task :sharedUi:preDebugAndroidTestBuild UP-TO-DATE
+> Task :sharedUi:generateDebugAndroidTestLintModel UP-TO-DATE
+> Task :sharedUi:preDebugUnitTestBuild UP-TO-DATE
+> Task :sharedUi:generateDebugUnitTestLintModel UP-TO-DATE
+> Task :sharedUi:lintAnalyzeDebugAndroidTest UP-TO-DATE
+> Task :sharedUi:lintAnalyzeDebugUnitTest UP-TO-DATE
+> Task :app:lintAnalyzeDebug
+> Task :app:lintAnalyzeDebugAndroidTest
+> Task :app:lintAnalyzeDebugUnitTest
+> Task :app:lintReportDebug UP-TO-DATE
+> Task :app:lintDebug
+
+BUILD SUCCESSFUL in 6m 26s
+67 actionable tasks: 7 executed, 60 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html
+GW_EXIT=0 SECONDS=387

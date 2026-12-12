@@ -1,0 +1,40 @@
+\section{Thuật ngữ}
+\label{sec:thuat-ngu}
+{\small
+\begin{longtable}{|P{3.4cm}|P{10.4cm}|}
+\hline
+\textbf{Thuật ngữ} & \textbf{Giải thích} \\ \hline
+\endhead
+Offline-first & Cách thiết kế coi dữ liệu lưu trên máy là nguồn chính, mạng chỉ để cập nhật. \\ \hline
+Bộ nhớ đệm (cache) & Bản sao dữ liệu lưu tạm trên máy để dùng lại nhanh hoặc khi mất mạng. \\ \hline
+Máy chủ trung gian (proxy) & Máy chủ đứng giữa app và dịch vụ bên ngoài, ở đây là \code{wave-api}. \\ \hline
+Serverless & Mô hình chạy mã trên hạ tầng của nhà cung cấp mà không cần tự quản lý máy chủ. \\ \hline
+Giới hạn tần suất (rate limit) & Giới hạn số yêu cầu một người dùng được gửi trong một khoảng thời gian. \\ \hline
+RSS & Định dạng XML mà báo công bố danh sách bài mới. \\ \hline
+Atom, JSON Feed & Hai định dạng feed khác ngoài RSS: Atom dùng XML, JSON Feed dùng JSON. \\ \hline
+Whisper & Mô hình nhận dạng giọng nói của OpenAI, biến âm thanh thành chữ kèm thời điểm. \\ \hline
+LRC & Định dạng tệp lời bài hát có ghi thời điểm cho từng dòng, ví dụ \texttt{[01:23.45]} lời hát. \\ \hline
+SSRF & Kiểu tấn công lừa máy chủ gửi yêu cầu tới địa chỉ nội bộ; \code{wave-api} chặn bằng cách từ chối \code{localhost} và các tên miền nội bộ. \\ \hline
+Durable Object & Thành phần của Cloudflare Workers giữ trạng thái lâu dài, có cơ sở dữ liệu SQLite riêng. \\ \hline
+LLM & Mô hình ngôn ngữ lớn, ví dụ Gemini, có thể đọc và viết văn bản. \\ \hline
+Tóm tắt trích câu & Tóm tắt bằng cách chọn câu có sẵn trong bài, không cần AI. \\ \hline
+MVVM & Mẫu kiến trúc tách giao diện (View), trạng thái (ViewModel) và dữ liệu (Model). \\ \hline
+Repository & Lớp chịu trách nhiệm lấy và lưu một loại dữ liệu, che nguồn dữ liệu. \\ \hline
+StateFlow & Luồng dữ liệu Kotlin luôn giữ giá trị mới nhất; giao diện theo dõi để tự cập nhật. \\ \hline
+WorkManager & Thư viện Android lên lịch tác vụ nền chắc chắn chạy, có điều kiện và thử lại. \\ \hline
+Media3 / ExoPlayer & Thư viện phát âm thanh và video chính thức của Android. \\ \hline
+Mini player & Thanh trình phát thu nhỏ luôn hiện ở cuối màn hình. \\ \hline
+Khởi động nguội & Mở app khi app chưa chạy trong bộ nhớ. \\ \hline
+CC BY & Giấy phép Creative Commons cho phép dùng lại nếu ghi nguồn tác giả. \\ \hline
+GPL-3.0 & Giấy phép mã nguồn mở yêu cầu sản phẩm phái sinh cũng phải công khai mã nguồn. \\ \hline
+SUS & Bảng hỏi 10 câu đo mức dễ dùng, cho điểm từ 0 đến 100. \\ \hline
+Atomic write (ghi nguyên tử) & Ghi dữ liệu mới vào tệp tạm rồi đổi tên thay thế tệp đích trong một thao tác hệ điều hành, tránh lỗi tệp hỏng nửa chừng. \\ \hline
+Bit-perfect USB DAC & Xuất trực tiếp luồng PCM nguyên mẫu (giữ đúng tần số lấy mẫu và độ sâu bit) tới bộ giải mã USB ngoài mà không qua bộ trộn của Android. \\ \hline
+Edge Cache & Bộ nhớ đệm đặt tại các nút mạng biên gần người dùng để trả ngay phản hồi trùng lặp mà không gọi lại dịch vụ gốc. \\ \hline
+Exponential Backoff & Chiến lược thử lại khi lỗi mạng bằng cách tăng gấp đôi thời gian chờ sau mỗi lần thất bại (ví dụ 400 ms $\rightarrow$ 800 ms). \\ \hline
+Feed Auto-Discovery & Cơ chế tự động tìm đường dẫn nguồn RSS, Atom hoặc JSON Feed từ tên miền hoặc trang HTML thông thường. \\ \hline
+Graceful Degradation & Suy giảm nhẹ nhàng: khi mất mạng hoặc dịch vụ AI lỗi, ứng dụng chuyển sang dữ liệu đệm hoặc thuật toán cục bộ thay vì báo lỗi trắng màn hình. \\ \hline
+Hardware Bitmap & Đối tượng ảnh trên Android lưu trực tiếp trong bộ nhớ đồ hoạ GPU (\texttt{Config.HARDWARE}), không thể đọc điểm ảnh trực tiếp bằng CPU. \\ \hline
+Remuxing & Tách và đóng gói lại luồng âm thanh/video sang định dạng chứa mới mà không giải mã và mã hoá lại dữ liệu nén, tốc độ rất nhanh và không suy hao chất lượng. \\ \hline
+\end{longtable}
+}

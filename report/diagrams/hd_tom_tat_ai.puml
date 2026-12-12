@@ -1,0 +1,45 @@
+@startuml hd_tom_tat_ai
+!include _wave_style.iuml
+title Sơ đồ hoạt động UC-14: Tóm tắt bài báo bằng AI
+
+|Người dùng|
+start
+:Mở một bài báo;
+|Ứng dụng Wave|
+if (Tính năng "Tóm tắt tin bằng AI" đang bật?) then (không)
+  :Không gọi mạng,\nkhông hiện khung tóm tắt;
+  stop
+else (có)
+endif
+if (Đã có bản tóm tắt AI\ntrên máy?) then (có)
+  :Hiện ngay bản đã lưu\n(nhãn "Tạo bởi AI");
+  stop
+else (chưa)
+endif
+if (Có mạng?) then (có)
+  :Hiện "Đang tóm tắt 3 ý chính...";
+  :Gửi tiêu đề + đoạn mở đầu;
+  |Máy chủ wave-api|
+  if (Đã có trong bộ đệm 24 giờ?) then (có)
+    :Trả bản đã lưu đệm;
+  else (chưa)
+    if (Vượt 20 yêu cầu/phút?) then (có)
+      :Trả lỗi 429;
+    else (không)
+      :Gọi Gemini tạo 2-3 ý chính;
+    endif
+  endif
+  |Ứng dụng Wave|
+  if (Nhận được tóm tắt hợp lệ?) then (có)
+    :Hiện tối đa 3 ý\nnhãn "Tạo bởi AI";
+    :Lưu bản tóm tắt để đọc offline;
+    stop
+  else (không)
+  endif
+else (không)
+endif
+:Tóm tắt trích câu ngay trên máy\n(ExtractiveSummarizer);
+:Hiện nhãn "Tóm tắt nhanh (offline)";
+:Lưu bản tóm tắt;
+stop
+@enduml

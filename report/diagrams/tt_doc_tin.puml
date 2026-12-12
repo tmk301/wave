@@ -1,0 +1,52 @@
+@startuml tt_doc_tin
+!include _wave_style.iuml
+title Sơ đồ tuần tự UC-12: Đọc tin theo chủ đề ("Lưu trước - hiện ngay - cập nhật sau")
+autonumber
+
+actor "Người dùng" as U
+participant "NewsScreen" as UI
+participant "WaveNewsRepository" as Repo
+database "WaveNewsStore\n(feed-cache.json)" as Store
+participant "WaveApiClient" as Client
+participant "wave-api" as Api
+participant "Báo RSS" as Rss
+participant "WorkManager" as WM
+
+U -> UI : Mở tab Tin tức
+UI -> Repo : ensureLoaded()
+Repo -> Store : đọc tin đã lưu
+Store --> Repo : danh sách tin + thời điểm cập nhật
+Repo --> UI : feed (StateFlow)
+UI --> U : hiện ngay tin đã lưu
+
+UI -> Repo : refresh(topic)
+alt Không có mạng
+  Repo -> WM : hẹn tải lại khi có mạng
+  Repo --> UI : false
+  UI --> U : banner "Đang offline"\n+ "Cập nhật lúc ..."
+else Có mạng và tin còn mới (chưa quá hạn)
+  Repo --> UI : false (giữ tin hiện tại)
+else Có mạng và cần cập nhật
+  Repo -> Client : GET /api/news?topic=...
+  Client -> Api : HTTPS
+  alt wave-api hoạt động
+    Api -> Rss : đọc RSS (lưu đệm 10 phút)
+    Rss --> Api : XML
+    Api --> Client : JSON đã chuẩn hoá
+    Client --> Repo : danh sách tin
+  else wave-api bị chặn hoặc lỗi
+    Client --> Repo : null
+    Repo -> Rss : đọc RSS trực tiếp từ các báo
+    Rss --> Repo : XML (RssXmlParser)
+  end
+  Repo -> Store : lưu tin mới + thời điểm
+  Store --> Repo : feed cập nhật
+  Repo --> UI : feed mới (StateFlow)
+  UI --> U : danh sách tin mới
+end
+
+== Khi có mạng trở lại ==
+WM -> Repo : WaveNewsSyncWorker.doWork()
+Repo -> Client : tải lại tin
+Repo -> Store : lưu tin mới
+@enduml

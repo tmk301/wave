@@ -1,0 +1,145 @@
+@startuml so_do_lop
+!include _wave_style.iuml
+title Sơ đồ lớp dữ liệu Tin tức và Phim
+skinparam classAttributeIconSize 0
+hide empty methods
+set separator none
+
+package "Tin tức (data.wave.news)" {
+  class WaveNewsRepository {
+    +feed : StateFlow<List<WaveArticle>>
+    +savedArticles : StateFlow<List<WaveArticle>>
+    +summaries : StateFlow<Map<String, ArticleAiSummary>>
+    +refresh(topic, force) : Boolean
+    +getOrCreateSummary(article, aiEnabled) : SummaryState
+    +toggleSave(article) : Boolean
+    +recordRead(article)
+    +clearReadHistory()
+  }
+  class WaveNewsSyncWorker <<WorkManager>>
+  class WaveNewsStore <<lưu tệp JSON>> {
+    feed-cache.json
+    saved-articles.json
+    summaries.json
+    read-history.json
+  }
+  class WaveArticle {
+    +id : String
+    +title : String
+    +description : String
+    +link : String
+    +imageUrl : String?
+    +sourceName : String
+    +topic : String
+    +publishedAtMs : Long
+  }
+  class ArticleAiSummary {
+    +articleId : String
+    +bullets : List<String>
+    +aiGenerated : Boolean
+    +isLocalFallback : Boolean
+    +model : String
+    +updatedAtMs : Long
+  }
+  class ReadArticleRecord {
+    +articleId : String
+    +topic : String
+    +sourceName : String
+    +readAtMs : Long
+  }
+  enum NewsTopic {
+    ALL
+    GENERAL
+    TECH
+    ENTERTAINMENT
+    SPORTS
+    BUSINESS
+    SCIENCE
+    SAVED
+  }
+  class ExtractiveSummarizer <<object>> {
+    +summarize(article) : ArticleAiSummary
+  }
+  interface SummaryState {
+  }
+  class "Disabled" as SDisabled
+  class "Loading" as SLoading
+  class "Ready" as SReady
+  SDisabled ..|> SummaryState
+  SLoading ..|> SummaryState
+  SReady ..|> SummaryState
+  SReady --> ArticleAiSummary
+}
+
+package "Phim (data.wave.movies)" {
+  class WaveMovieRepository {
+    +refresh(force) : Boolean
+    +findById(movieId) : WaveMovie?
+    +saveProgress(movieId, positionMs, durationMs)
+    +download(context, movie)
+    +cancelOrDeleteDownload(context, movieId)
+    +completedFileFor(movieId) : File?
+    +clearWatchHistory()
+  }
+  class WaveMovieStore <<lưu tệp JSON>> {
+    catalog.json
+    watch-progress.json
+    downloads.json
+    movie-files/
+  }
+  class WaveMovie {
+    +id : String
+    +title : String
+    +year : Int
+    +durationSec : Int
+    +genres : List<String>
+    +streamUrl : String
+    +downloadUrl : String
+    +license : String
+    +attribution : String
+    +sizeHintMb : Int
+  }
+  class MovieWatchProgress {
+    +movieId : String
+    +positionMs : Long
+    +durationMs : Long
+    +isResumable : Boolean
+  }
+  class MovieDownloadRecord {
+    +movieId : String
+    +status : MovieDownloadStatus
+    +percent : Int
+    +filePath : String?
+  }
+  enum MovieDownloadStatus {
+    IDLE
+    QUEUED
+    DOWNLOADING
+    COMPLETED
+    FAILED
+  }
+  class WaveMovieDownloadWorker <<WorkManager>>
+}
+
+class WaveApiClient <<HTTPS tới wave-api>>
+
+WaveNewsRepository --> WaveNewsStore
+WaveNewsRepository ..> WaveApiClient
+WaveNewsRepository ..> ExtractiveSummarizer
+WaveNewsRepository ..> SummaryState
+WaveNewsRepository ..> WaveNewsSyncWorker
+WaveNewsStore "1" o-- "*" WaveArticle
+WaveNewsStore "1" o-- "*" ArticleAiSummary
+WaveNewsStore "1" o-- "*" ReadArticleRecord
+WaveArticle ..> NewsTopic : topic
+
+WaveMovieRepository --> WaveMovieStore
+WaveMovieRepository ..> WaveApiClient
+WaveMovieRepository ..> WaveMovieDownloadWorker
+WaveMovieStore "1" o-- "*" WaveMovie
+WaveMovieStore "1" o-- "*" MovieWatchProgress
+WaveMovieStore "1" o-- "*" MovieDownloadRecord
+MovieDownloadRecord --> MovieDownloadStatus
+MovieWatchProgress ..> WaveMovie : movieId
+MovieDownloadRecord ..> WaveMovie : movieId
+@enduml

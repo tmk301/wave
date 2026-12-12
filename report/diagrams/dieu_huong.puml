@@ -1,0 +1,44 @@
+@startuml dieu_huong
+!include _wave_style.iuml
+title Sơ đồ điều hướng giữa các màn hình
+hide empty description
+skinparam state {
+  BackgroundColor #F6FAFB
+  BorderColor #0B3C5D
+}
+
+state "Thanh điều hướng 5 tab\n(mini player luôn hiện)" as Nav {
+  state "Trang chủ" as Home
+  state "Nhạc\n(Khám phá, Thư viện, Podcast)" as Music
+  state "Phim" as Movies
+  state "Tin tức\n(7 chủ đề, Đã lưu)" as News
+  state "Cá nhân" as Profile
+}
+
+state "Tìm kiếm hợp nhất" as Search
+state "Màn hình đang phát" as Player
+state "Chi tiết phim" as MovieDetail
+state "Trình phát phim" as MoviePlayer
+state "Bài báo + Tóm tắt AI" as Article
+state "Trang báo gốc\n(trình duyệt)" as Browser
+state "Dung lượng tải về" as Downloads
+state "Cài đặt đầy đủ" as Settings
+
+[*] --> Home
+Home --> Search : biểu tượng tìm kiếm
+Home --> MovieDetail : Tiếp tục xem /\nPhim nguồn mở
+Home --> Article : Tin nổi bật
+Home --> Player : Vừa nghe gần đây
+Music --> Player : chạm bài hát
+Movies --> MovieDetail : chạm phim
+MovieDetail --> MoviePlayer : Xem ngay /\nTiếp tục từ...
+MovieDetail --> MovieDetail : Phim tương tự
+News --> Article : chạm bài
+Article --> Browser : Đọc bài gốc
+Search --> Player
+Search --> MovieDetail
+Search --> Article
+Profile --> Downloads
+Profile --> Settings
+Downloads --> MoviePlayer : phim đã tải
+@enduml

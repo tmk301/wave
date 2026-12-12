@@ -1,0 +1,42 @@
+@startuml usecase_phim
+!include _wave_style.iuml
+left to right direction
+title Biểu đồ use case gói Phim
+
+actor "Người dùng" as User
+actor "Máy chủ\nwave-api" as Api
+actor "Kho phim mở\n(Blender, Internet Archive)" as Kho
+actor "Bộ lập lịch nền\n(WorkManager)" as Worker
+actor "Cloudflare Workers AI\n(Whisper)" as Wh
+
+rectangle "Gói Phim" {
+  usecase "UC-09 Duyệt kho phim" as UC09
+  usecase "Lọc theo thể loại\nhoặc “Đã tải về”" as Filter
+  usecase "Xem chi tiết phim\n(giấy phép, nguồn)" as Detail
+  usecase "UC-10 Xem phim và xem tiếp" as UC10
+  usecase "Lưu vị trí xem dở" as Save
+  usecase "Phát bản đã tải\n(offline)" as PlayLocal
+  usecase "UC-11 Tải phim xem offline" as UC11
+  usecase "Huỷ tải /\nxoá bản tải" as Cancel
+  usecase "UC-18 Xem phụ đề Whisper AI\n(gốc, tiếng Việt, song ngữ)" as UC18
+}
+
+User --> UC09
+User --> UC10
+User --> UC11
+UC18 .> UC10 : <<extend>>
+UC18 --> Api
+Api --> Wh
+
+Filter .> UC09 : <<extend>>
+UC09 ..> Detail : <<include>>
+UC10 ..> Save : <<include>>
+PlayLocal .> UC10 : <<extend>>
+UC11 .> UC09 : <<extend>>
+Cancel .> UC11 : <<extend>>
+
+UC09 --> Api
+UC10 --> Kho
+Worker --> UC11
+UC11 --> Kho
+@enduml

@@ -1,0 +1,5 @@
+13:57:50 lan 1: banner Dang offline=0; tim 'son tung mtp':  [Danh sách phát|The search was interrupted.|||]
+13:58:39 lan 2: banner Dang offline=0; tim 'son tung mtp':  [Danh sách phát|The search was interrupted.|||]
+13:59:26 lan 3: banner Dang offline=1; tim 'son tung mtp': 'Cần kết nối mạng để phát nhạc trực tuyến.'  [Danh sách phát|Cần kết nối mạng để phát nhạc trực tuyến.|||]
+14:00:14 lan 4: banner Dang offline=1; tim 'son tung mtp': 'Cần kết nối mạng để phát nhạc trực tuyến.'  [Danh sách phát|Cần kết nối mạng để phát nhạc trực tuyến.|||]
+14:01:01 lan 5: banner Dang offline=0; tim 'son tung mtp':  [Danh sách phát|The search was interrupted.|||]

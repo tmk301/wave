@@ -1,0 +1,35 @@
+
+ Γ¢à∩╕Å wrangler 4.173.0
+ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+Your Worker has access to the following bindings:
+Binding                                                             Resource                  Mode
+env.GEMINI_RELAY (GeminiRelay)                                      Durable Object            local
+env.AI                                                              AI                        remote
+env.AI_RATE_LIMIT_PER_MINUTE ("20")                                 Environment Variable      local
+env.WHISPER_RATE_LIMIT_PER_MINUTE ("24")                            Environment Variable      local
+env.NEWS_CACHE_TTL_SEC ("600")                                      Environment Variable      local
+env.MOVIES_CACHE_TTL_SEC ("86400")                                  Environment Variable      local
+env.AI_CACHE_TTL_SEC ("86400")                                      Environment Variable      local
+env.WHISPER_CACHE_TTL_SEC ("86400")                                 Environment Variable      local
+env.GEMINI_MODEL ("gemini-flash-lite-latest")                       Environment Variable      local
+
+ΓÄö Establishing remote connection...
+
+Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+
+node.exe : [31mX [41;31m[[41;97mERROR[41;31m][0m [1mFailed to start the remote proxy session. Error reloading 
+remote server: In a non-interactive environment, it's necessary to set a CLOUDFLARE_API_TOKEN environment variable for 
+wrangler to work. Please go to https://developers.cloudflare.com/fundamentals/api/get-started/create-token/ for 
+instructions on how to create an api token, and assign its value to CLOUDFLARE_API_TOKEN.[0m
+At line:1 char:1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([31mX [41;31m..._API_TOKEN.[0m:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+
+
+[32mIf you think this is a bug then please create an issue at https://github.com/cloudflare/workers-sdk/issues/new/choose[0m
+Note that there is a newer version of Wrangler available (4.173.1). Consider checking whether upgrading resolves this error.
+≡ƒ¬╡  Logs were written to 
+"C:\Users\minhnguyen\AppData\Roaming\xdg.config\.wrangler\logs\wrangler-2026-12-11_14-35-22_594.log"

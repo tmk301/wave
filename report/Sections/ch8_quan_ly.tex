@@ -1,0 +1,140 @@
+\section{Quản lý dự án}
+\label{sec:quan-ly}
+
+\subsection{Phân công}
+Công việc được chia đều cho ba thành viên theo ba mảng nội dung của app: Nhạc, Phim và Tin tức. Mỗi người phụ trách trọn một mảng, từ thiết kế, lập trình, kiểm thử tới phần báo cáo tương ứng. Phần việc chung (kiến trúc offline-first, Trang chủ, tìm kiếm hợp nhất, slide và thuyết trình) được chia nhỏ để mỗi người nhận một phần tương đương, rồi duyệt chéo.
+
+\begin{table}[H]
+\centering
+\caption{Phân công công việc}
+\label{tab:phan-cong}
+\small
+\begin{tabular}{|P{2.2cm}|P{3.4cm}|P{3.4cm}|P{3.4cm}|}
+\hline
+\textbf{Hạng mục} & \textbf{Nguyễn Lê Duy} & \textbf{Trương Minh Khuê} & \textbf{Nguyễn Đỗ Quang Minh} \\ \hline
+Mảng phụ trách & Nhạc: phát nhạc trên máy, YouTube Music, Spotify, hàng đợi, mini player & Phim: danh mục, trang chi tiết, trình phát, tải về, vị trí xem dở & Tin tức và AI: RSS, lưu đệm, lưu đọc offline, tóm tắt Gemini, tóm tắt trích câu \\ \hline
+Phần chung & Nhận diện thương hiệu (logo, bảng màu, font Be Vietnam Pro), giao diện các màn hình, chế độ sáng/tối & Dựng app trên nền Melo, cấu hình build, phát hành v1.0.0--v1.2.1, máy chủ \code{wave-api} trên Cloudflare Workers & Trang chủ, tìm kiếm hợp nhất, gợi ý ``Dành cho bạn'', trang Cá nhân (cài đặt AI, xoá lịch sử, dung lượng tải về) \\ \hline
+Kiểm thử & 9 ca thủ công mảng Nhạc (Bảng~\ref{tab:chia-tc}); tổ chức thử nghiệm với người dùng & 10 ca thủ công mảng Phim và máy chủ; kiểm thử tự động, CI, đo NFR-01, NFR-05 & 9 ca thủ công mảng Tin tức, AI; đo NFR-02, NFR-03; tổng hợp kết quả kiểm thử \\ \hline
+Báo cáo & Ch2, Ch6, Phụ lục D & Ch4, Ch5, Ch7, Phụ lục C, E, F & Ch1, Ch3, Ch8, Ch9, Ch10, Phụ lục A, B \\ \hline
+Thuyết trình & Phần Nhạc, giao diện và thương hiệu & Phần kiến trúc, Phim, \code{wave-api} & Phần Tin tức, AI và kết quả kiểm thử \\ \hline
+\textbf{Đóng góp} & \textbf{100\%} & \textbf{100\%} & \textbf{100\%} \\ \hline
+\end{tabular}
+\end{table}
+
+Phần báo cáo của Nguyễn Đỗ Quang Minh có nhiều chương hơn vì nhiều chương trong đó chủ yếu tổng hợp từ phần việc của cả nhóm (Ch1, Ch3, Ch8, Ch9, Ch10, Phụ lục A, B); hai thành viên còn lại phụ trách các chương có nhiều sơ đồ và hình (Ch4 đến Ch7). Mỗi chương được một thành viên khác đọc duyệt trước khi nộp.
+
+\subsection{Kế hoạch và tiến độ}
+
+\begin{table}[H]
+\centering
+\caption{Các mốc chính}
+\label{tab:moc}
+\small
+\begin{tabular}{|P{2.6cm}|P{11.2cm}|}
+\hline
+\textbf{Thời gian} & \textbf{Công việc} \\ \hline
+Đầu tháng 11/2026 & Chọn đề tài ứng dụng nghe nhạc; thử nghiệm trên mã nguồn Auxio. \\ \hline
+05/11/2026 & Chốt tên \appname{}, nhận diện thương hiệu (logo sóng đồng tâm, xanh biển -- xanh ngọc, Be Vietnam Pro). \\ \hline
+12/11/2026 & Mở rộng định hướng thành ứng dụng giải trí 3 trong 1 (Nhạc, Phim, Tin tức, AI); làm slide Canva. \\ \hline
+17/11/2026 & Thuyết trình đề xuất: kiến trúc, FR/NFR, thương hiệu, UI/UX, kiểm thử, chọn offline-first. \\ \hline
+21/11/2026 & Dựng lại app trên nền Melo 1.4.1: đổi định danh thành \code{com.tmk301.wave}, đổi thương hiệu (logo, bảng màu, font), sửa lỗi Android Lint; bản v1.0.0 và tài liệu đặc tả thương hiệu. \\ \hline
+01/12/2026 & Phát hành v1.1.0 (Phim, Tin tức, AI tóm tắt, máy chủ \code{wave-api}, tiếng Việt đầy đủ) và v1.1.1 (thay các luồng phim hỏng). Kiểm thử lần 1 trên v1.1.1: 489 ca đơn vị, 25 ca thủ công (22 đạt, 1 không đạt, 1 chưa chạy, 1 hoãn). \\ \hline
+08/12/2026 & Phát hành v1.2.0 (nguồn báo tuỳ chỉnh, phụ đề và lời bài hát bằng Whisper AI, lời bài hát dùng chung). Kiểm thử lần 2 trên v1.2.0 (501 ca đơn vị, 9 ca thủ công có kết quả, đo NFR); sửa các lỗi tìm thấy và kiểm thử lần 3 (508 ca đơn vị đạt, TC-03 chuyển sang đạt). \\ \hline
+11/12/2026 & Thử nghiệm với người dùng thật (SUS, bộ tài liệu đã soạn ở Phụ lục~\ref{sec:pl-thu-nghiem}). \\ \hline
+12/12/2026 & Gộp nhánh sửa lỗi, phát hành v1.2.1 và deploy \code{wave-api} lên Cloudflare; chạy lại kiểm thử tự động (509/509 ca đơn vị, 17/17 ca máy chủ, lint 0 lỗi); xác nhận trên máy chủ thật giờ Tuổi Trẻ đã đúng; kiểm thử lần 4 trên v1.2.1 (TC-03, TC-26, TC-27 đạt một phần; giờ Tuổi Trẻ, ký tự HTML, thời lượng phim đạt). \\ \hline
+\end{tabular}
+\end{table}
+
+% Hình lộ trình lấy từ báo cáo bao-cao
+Hình~\ref{fig:lo-trinh-du-an} tóm tắt các mốc phát hành theo thứ tự.
+\begin{figure}[H]
+  \centering
+  \resizebox{\textwidth}{!}{%
+  \begin{tikzpicture}[
+    node distance=0.45cm and 0.55cm,
+    phase/.style={rectangle, rounded corners=4pt, draw=WaveNavy, thick, fill=white, align=center, font=\footnotesize, minimum width=2.55cm, minimum height=1.35cm, inner sep=4pt},
+    mile/.style={rectangle, rounded corners=4pt, draw=WaveOcean, thick, fill=BoxCream, align=center, font=\footnotesize\bfseries, minimum width=2.55cm, minimum height=1.35cm, inner sep=4pt},
+    arr/.style={-{Stealth[length=6pt]}, thick, draw=WaveNavy}
+  ]
+    \node[phase] (p0) {\textbf{Giai đoạn 0}\\Đặc tả 22 slide\\Thương hiệu \&\\FR-01..FR-19};
+    \node[mile, right=of p0] (p1) {Mốc v1.0.0\\Tái định vị Wave\\Be Vietnam Pro\\Lint 0 lỗi};
+    \node[mile, right=of p1] (p2) {Mốc v1.1.0\\Trung tâm 3-in-1\\Proxy \texttt{wave-api}\\Việt hoá đầy đủ};
+    \node[phase, right=of p2] (p3) {\textbf{Mốc v1.1.1}\\Chuẩn hoá 16 phim\\Archive.org MP4\\Nâng cấp cache};
+    \node[mile, right=of p3, fill=WaveMint] (p4) {Mốc v1.2.0\\Nguồn RSS tuỳ chỉnh\\Whisper AI + SQLite\\Vá RenderThread};
+    \node[mile, right=of p4, fill=WaveMint] (p5) {Mốc v1.2.1\\Gộp nhánh sửa lỗi\\Deploy \texttt{wave-api}\\Kiểm thử lần 4};
+
+    \draw[arr] (p0) -- (p1);
+    \draw[arr] (p1) -- (p2);
+    \draw[arr] (p2) -- (p3);
+    \draw[arr] (p3) -- (p4);
+    \draw[arr] (p4) -- (p5);
+  \end{tikzpicture}%
+  }
+  \caption{Lộ trình phát triển và năm mốc phát hành chính thức của Wave}
+  \label{fig:lo-trinh-du-an}
+\end{figure}
+
+
+\subsection{Thay đổi trong quá trình làm}
+\label{sec:thay-doi}
+Thay đổi lớn nhất là \textbf{chuyển mã nguồn nền từ Auxio~\cite{auxio} sang Melo~\cite{melo}}. Auxio là trình phát nhạc chỉ đọc tệp trên máy, phù hợp với ý tưởng ban đầu là app nghe nhạc offline. Khi định hướng mở rộng sang nhạc trực tuyến, phim và tin tức, nhóm chọn Melo vì đã có sẵn phát nhạc từ YouTube Music, thư viện Spotify và giao diện Jetpack Compose. Nhờ đó nhóm dành thời gian cho phần mới: Phim, Tin tức, AI tóm tắt, tìm kiếm hợp nhất và trang Cá nhân.
+
+Các thay đổi khác:
+\begin{itemize}
+  \item Tên app đổi từ ``SÓNG'' sang ``\appname{}'' và thiết kế lại toàn bộ giao diện.
+  \item Lời bài hát AI (FR-08) và phụ đề AI (FR-22) từng bị chuyển sang giai đoạn sau, rồi được làm ở v1.2.0. Thiết kế ban đầu chạy Whisper trên máy; bản thật chạy trên máy chủ (Workers AI) vì mô hình quá nặng cho điện thoại tầm trung.
+  \item Người dùng tự thêm nguồn báo (FR-23) được làm ở v1.2.0; nguồn video riêng vẫn chưa làm.
+  \item Bổ sung máy chủ trung gian \code{wave-api} để giữ khoá API ngoài ứng dụng.
+\end{itemize}
+% Bảng dưới lấy từ báo cáo bao-cao
+Bảng~\ref{tab:thay-doi-ke-hoach} nêu lý do và tác động của bốn thay đổi kỹ thuật lớn.
+\begin{table}[H]
+  \centering
+  \caption{Các thay đổi lớn so với kế hoạch ban đầu}
+  \label{tab:thay-doi-ke-hoach}
+  \small\begin{tabularx}{\textwidth}{|L{3.2cm}|L{4.2cm}|Y|}
+    \hline
+    \textbf{Thay đổi} & \textbf{Lý do} & \textbf{Tác động} \\
+    \hline
+    Đưa \texttt{FR-08}, \texttt{FR-17}, \texttt{FR-18} vào luôn \texttt{v1.1.0}--\texttt{v1.2.0} & Hoàn thành sớm khung MVP nhờ kế thừa tốt nhân phát nhạc Melo; tận dụng luôn hạ tầng \texttt{wave-api}. & Wave v1.2.1 vượt xa mục tiêu MVP ban đầu, có đủ tìm kiếm không dấu, gợi ý cục bộ và Whisper AI. \\ \hline
+    Chuyển sang kiến trúc Whisper lai + SQLite chia sẻ & Chạy Whisper lớn trực tiếp trên điện thoại làm phình APK và nặng máy; dùng Workers AI cần tiết kiệm Neuron. & Giữ APK gọn hơn, xử lý nhanh và giảm chi phí về 0 Neuron cho lượt nghe thứ hai của bài trực tuyến. \\ \hline
+    Ghim \texttt{GeminiRelay} ở vùng Bắc Mỹ (\texttt{wnam}) & Một số nút biên Cloudflare bị hạn chế vùng địa lý khi gọi Gemini API. & Tỉ lệ thành công ổn định và dùng chung một thực thể Durable Object cho bảng SQLite \texttt{shared\_lyrics}. \\ \hline
+    Bổ sung nguồn báo tuỳ chỉnh kèm SSRF guard & Người dùng thực tế muốn theo dõi thêm các trang công nghệ/blog ngoài 4 toà soạn mặc định. & Tăng tính mở cho phân hệ Tin tức mà vẫn đảm bảo an toàn mạng máy chủ. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Rủi ro}
+\label{sec:rui-ro}
+\begin{table}[H]
+\centering
+\caption{Rủi ro và cách giảm thiểu}
+\label{tab:rui-ro}
+\small
+\begin{tabular}{|P{3.8cm}|P{1.6cm}|P{8.0cm}|}
+\hline
+\textbf{Rủi ro} & \textbf{Mức} & \textbf{Cách giảm thiểu} \\ \hline
+YouTube hoặc Spotify thay đổi giao thức, chặn ứng dụng khách không chính thức & Cao & Thử nhiều nguồn luồng; nhạc trên máy vẫn dùng được; phần Phim và Tin không phụ thuộc. Không phát hành lên Google Play khi chưa giải quyết vấn đề pháp lý. \\ \hline
+Hết hạn mức miễn phí Gemini hoặc Cloudflare & Trung bình & Lưu đệm tóm tắt 24 giờ, giới hạn tần suất, danh sách mô hình dự phòng, tóm tắt trích câu. \\ \hline
+Báo đổi địa chỉ RSS & Trung bình & Danh sách RSS nằm trên máy chủ, sửa không cần phát hành app; nhiều báo dự phòng cho nhau. \\ \hline
+Nguồn phim ngừng hoạt động & Trung bình & Đã thay luồng hỏng bằng tệp Internet Archive đã kiểm tra (v1.1.1); tải phim về máy. \\ \hline
+Mã nguồn Melo lớn, khó nắm & Cao & Giữ tên gói \code{in.melo}, đặt phần mới trong \code{data/wave} và \code{screens/wave}; tài liệu \code{WAVE_DESIGN.md}. \\ \hline
+Tấn công SSRF qua địa chỉ nguồn báo người dùng nhập & Cao & \code{ssrf.ts} chặn \code{localhost}, địa chỉ nội bộ, cổng lạ và kiểm tra lại mỗi lần chuyển hướng; có kiểm thử tự động. \\ \hline
+Gemini bị chặn theo vùng khi gọi từ một số máy chủ biên & Trung bình & Gọi Gemini qua \code{GeminiRelay} (Durable Object ghim vùng Bắc Mỹ \code{wnam}). \\ \hline
+Ứng dụng văng do ảnh bitmap phần cứng (RenderThread) & Trung bình & \code{HardwareBitmaps.kt} chuyển sang bitmap phần mềm khi cần (v1.2.0), có kiểm thử. \\ \hline
+Số đo trên máy ảo khác máy thật & Trung bình & Ghi rõ môi trường đo; đo lại NFR-01, 02, 03 trên Samsung Galaxy S25+. \\ \hline
+App chưa hoàn thiện khi nộp báo cáo & Trung bình & Báo cáo đánh dấu rõ chức năng chưa làm và số liệu chưa đo; v1.2.0 và v1.2.1 ra sau lần kiểm thử đầu nên báo cáo ghi rõ kết quả nào thuộc bản nào. \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Bài học}
+% Mỗi thành viên nên thêm 1-2 ý của riêng mình.
+\begin{itemize}
+  \item \textbf{Chọn mã nguồn nền theo định hướng sản phẩm, không theo ý tưởng ban đầu.} Auxio hợp với ``app nghe nhạc offline'' nhưng không có nhạc trực tuyến; khi đề tài mở rộng sang 3 mảng, nhóm phải dựng lại trên Melo. Nếu chốt định hướng 3 trong 1 sớm hơn (ngày 12/11), nhóm đã tránh được việc làm lại.
+  \item \textbf{Offline-first phải thiết kế từ tầng dữ liệu.} Vì mọi Repository đều ``lưu trước -- hiện ngay'', các tình huống mất mạng ở Bảng~\ref{tab:loi} gần như không cần mã riêng. Ngược lại, banner offline là phần thêm vào giao diện sau; lỗi banner hiện chậm chỉ thấy một lần ở lần chạy đầu và không tái hiện khi chạy lại, nhưng lặp lại rõ khi chạy lại trên v1.2.1 (8/11 lần mất mạng lúc app đang mở). Bài học là phần nhận biết mạng cũng cần kiểm thử lặp lại nhiều lần, không chỉ một lần.
+  \item \textbf{Môi trường build cũng là rủi ro.} Nhóm mất thời gian vì Gradle chọn nhầm một bản Java không có \code{jlink} và vì đổi phiên bản JVM của Gradle làm đồng bộ lỗi. Bài học: ghi rõ JDK cần dùng trong Phụ lục~\ref{sec:cai-dat} và README, và dùng JDK đi kèm Android Studio.
+  \item \textbf{Nguồn dữ liệu bên ngoài có thể chết bất cứ lúc nào.} Một số luồng phim mẫu ngừng hoạt động ngay sau bản 1.1.0, phải phát hành 1.1.1 để thay. Vì thế danh mục phim và RSS được đặt trên máy chủ để sửa không cần phát hành lại app.
+  \item \textbf{Một tài liệu đặc tả chung} (\code{WAVE_DESIGN.md}) giúp slide, app và báo cáo dùng cùng mã màu, cùng tên chức năng.
+  \item \textbf{Mở cho người dùng nhập URL là mở ra lỗ hổng SSRF ngay lập tức}. Phải viết lớp kiểm tra địa chỉ riêng và kiểm thử các dải IP nguy hiểm trước khi triển khai.
+  \item \textbf{Bản release nhạy hơn bản debug}. Bản release bật tối ưu DEX (D8) báo lỗi lớp trùng trong thư viện \code{NewPipeExtractor}; nên build bản release sớm và tự động hoá cách xử lý bằng tác vụ Gradle.
+\end{itemize}

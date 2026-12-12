@@ -1,0 +1,60 @@
+\section{Hồ sơ các quyết định kiến trúc (ADR)}
+\label{app:adr}
+% Phụ lục này lấy từ báo cáo bao-cao (Trương Minh Khuê). Bảng~\ref{tab:quyet-dinh} ở Chương 4 là bản tóm tắt; phụ lục này ghi đủ bối cảnh, quyết định, phương án không chọn và hệ quả.
+Mỗi quyết định kiến trúc (Architecture Decision Record, ADR) dưới đây ghi bối cảnh, quyết định, phương án không chọn và hệ quả. Bảng~\ref{tab:quyet-dinh} ở Chương~\ref{sec:thiet-ke} là bản tóm tắt.
+
+\paragraph*{ADR-001. Kế thừa nhân phát nhạc Melo và tách \texttt{applicationId} khỏi \texttt{namespace}.}
+\textbf{Bối cảnh:} Xây dựng trình phát âm thanh đa nguồn ổn định (Media3, đối sánh YouTube Music/Spotify, AutoMix, USB DAC) từ đầu vượt quá quỹ thời gian môn học.
+\textbf{Quyết định:} Kế thừa mã nguồn Melo dưới giấy phép GPL-3.0, đổi \texttt{applicationId} thành \texttt{com.tmk301.wave} (\texttt{com.tmk301.wave.tv} cho TV) để cài độc lập, nhưng giữ \texttt{namespace = "in.melo"}.
+\textbf{Không chọn:} Đổi toàn bộ tên gói mã nguồn Kotlin sang \texttt{com.tmk301.wave} (làm phình diff khi đối chiếu vá lỗi từ bản gốc).
+\textbf{Hệ quả:} Dễ bảo trì đường ống âm thanh và dành toàn lực xây dựng phân hệ 3 trong 1, \texttt{wave-api} và AI.
+
+\paragraph*{ADR-002. Đặt toàn bộ khoá API trên máy chủ biên Cloudflare Workers (\texttt{wave-api}).}
+\textbf{Bối cảnh:} Tóm tắt tin bằng Gemini và làm giàu thông tin phim bằng TMDB đều yêu cầu khoá bí mật.
+\textbf{Quyết định:} Triển khai proxy HTTPS nhẹ trên Cloudflare Workers giữ khoá dưới dạng Wrangler Secrets; APK chỉ lưu \texttt{WAVE\_API\_BASE\_URL}.
+\textbf{Không chọn:} Nhúng khoá vào \texttt{BuildConfig} hoặc mã hoá tĩnh trong APK (dễ dàng bị dịch ngược).
+\textbf{Hệ quả:} Không lộ khoá bí mật, có thêm tầng Edge Cache giảm lượt gọi API và áp đặt được giới hạn tần suất theo IP.
+
+\paragraph*{ADR-003. Ghim \texttt{GeminiRelay} Durable Object tại vùng Bắc Mỹ (\texttt{wnam}) tích hợp SQLite.}
+\textbf{Bối cảnh:} Gọi trực tiếp Gemini API từ một số nút biên châu Á gặp lỗi hạn chế địa lý; đồng thời hệ thống cần kho lưu trữ bền vững cho lời bài hát Whisper chia sẻ.
+\textbf{Quyết định:} Định tuyến mọi lệnh gọi Gemini và thao tác bảng \texttt{shared\_lyrics} qua một thực thể \texttt{GeminiRelay} ghim \texttt{locationHint: "wnam"}.
+\textbf{Không chọn:} Thuê thêm cơ sở dữ liệu đám mây rời (tăng độ trễ và cấu hình kết nối).
+\textbf{Hệ quả:} Kết nối Gemini ổn định, kho SQLite tích hợp sẵn ngay trong một gói triển khai \texttt{wrangler deploy}.
+
+\paragraph*{ADR-004. Kiến trúc Whisper AI lai và kho đệm \texttt{.lrc} chia sẻ có chặn bài cục bộ.}
+\textbf{Bối cảnh:} Mô hình Whisper lớn quá nặng để đóng gói trong APK; chạy lại Whisper cho cùng một bài hát nổi tiếng gây lãng phí hạn ngạch Workers AI.
+\textbf{Quyết định:} Trích xuất đoạn âm thanh nhẹ ($\le 3{,}2$ MB) trên máy qua \texttt{MediaExtractor}/\texttt{MediaMuxer}, nhận dạng trên Cloudflare Workers AI, lưu đệm từng đoạn trên máy 24 giờ và chia sẻ tệp \texttt{.lrc} lên SQLite chỉ cho mã bài trực tuyến hợp lệ.
+\textbf{Không chọn:} Đóng gói mô hình Whisper hàng trăm MB vào APK hoặc đẩy cả tệp nhạc riêng tư trên máy lên kho chia sẻ.
+\textbf{Hệ quả:} Tạo phụ đề/lời nhanh, tiết kiệm Neuron tối đa và bảo vệ tuyệt đối tệp nhạc cá nhân trên thiết bị.
+
+\paragraph*{ADR-005. Lưu trữ ngoại tuyến cho Phim và Tin tức bằng JSON ghi nguyên tử.}
+\textbf{Bối cảnh:} Dữ liệu danh mục phim, bảng tin RSS, bài đã lưu và bản tóm tắt có cấu trúc lồng nhau và thường được cập nhật theo khối.
+\textbf{Quyết định:} Lưu trong \texttt{noBackupFilesDir/wave/} bằng \texttt{kotlinx.serialization} với cơ chế ghi tệp tạm rồi đổi tên nguyên tử, kết hợp tệp mẫu \texttt{wave\_movies\_seed.json}.
+\textbf{Không chọn:} Tạo thêm nhiều bảng Room kèm kịch bản di trú cho dữ liệu đệm.
+\textbf{Hệ quả:} Không cần thiết bị Android để viết unit test (\texttt{WaveMovieStoreTest}, \texttt{WaveNewsTest} chạy thuần JVM).
+
+\paragraph*{ADR-006. Chuyển toàn bộ danh mục phim mở sang luồng MP4 H.264 trên Internet Archive.}
+\textbf{Bối cảnh:} Một số liên kết video mẫu ở \texttt{v1.1.0} (\texttt{gtv-videos-bucket}) ngừng hoạt động.
+\textbf{Quyết định:} Chuyển toàn bộ 16 mục phim (10 phim Blender CC BY + 6 phim kinh điển Public Domain) sang tệp MP4 H.264 xác thực trên \texttt{archive.org} và nâng khoá đệm \texttt{movies-v3}.
+\textbf{Hệ quả:} Hỗ trợ ổn định cả phát trực tuyến byte-range, tách âm thanh Whisper lẫn tải xem ngoại tuyến.
+
+\paragraph*{ADR-007. Phòng vệ SSRF đa lớp cho tính năng tự thêm nguồn báo tuỳ chỉnh.}
+\textbf{Bối cảnh:} \texttt{/api/news/discover} và \texttt{/api/news/feed} nhận URL do người dùng nhập.
+\textbf{Quyết định:} Cài đặt \texttt{wave-api/src/ssrf.ts} chặn mọi địa chỉ nội bộ, loopback, IPv6 riêng, cổng phi chuẩn và kiểm tra lại từng bước chuyển hướng HTTP.
+\textbf{Hệ quả:} Mở rộng không giới hạn nguồn tin cho người dùng mà không tạo lỗ hổng quét mạng nội bộ.
+
+\paragraph*{ADR-008. Chạy hệ gợi ý \emph{``Dành cho bạn''} và tìm kiếm không dấu hoàn toàn trên thiết bị.}
+\textbf{Bối cảnh:} Cần cá nhân hoá kệ nội dung 3 trong 1 nhưng không muốn thu thập hồ sơ hành vi người dùng lên máy chủ.
+\textbf{Quyết định:} Cài đặt \texttt{WaveRecommendationEngine} và \texttt{WaveUnifiedSearchEngine} thuần Kotlin chạy trên bộ nhớ máy.
+\textbf{Hệ quả:} Phản hồi tức thì kể cả khi ngoại tuyến và bảo vệ quyền riêng tư tuyệt đối.
+
+\paragraph*{ADR-009. Đóng gói tĩnh phông chữ \emph{Be Vietnam Pro} trong APK.}
+\textbf{Bối cảnh:} Phông hệ thống không đồng nhất giữa các hãng điện thoại Android; tải Google Fonts lúc chạy sẽ lỗi khi thiết bị ngoại tuyến.
+\textbf{Quyết định:} Đóng gói các tệp tĩnh \texttt{be\_vietnam\_pro\_*.ttf} vào \texttt{res/font/} kèm giấy phép SIL OFL 1.1.
+\textbf{Hệ quả:} Chữ tiếng Việt có dấu hiển thị nhất quán, sắc nét ở mọi chế độ mạng.
+
+\paragraph*{ADR-010. Chuyển đổi an toàn \texttt{Bitmap.Config.HARDWARE} sang phần mềm.}
+\textbf{Bối cảnh:} Một số thiết bị gặp lỗi sập RenderThread khi vẽ hoặc trích bảng màu từ bitmap phần cứng.
+\textbf{Quyết định:} Tạo tiện ích \texttt{HardwareBitmaps.kt} sao chép có điều kiện sang \texttt{ARGB\_8888} khi cần xử lý phần mềm.
+\textbf{Hệ quả:} Loại bỏ lỗi văng ứng dụng khi cuộn nhanh ảnh bìa.
+

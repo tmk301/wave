@@ -1,0 +1,98 @@
+\section{Khảo sát và cơ sở lý thuyết}
+\label{sec:khao-sat}
+
+\subsection{Ứng dụng tương tự}
+Nhóm so sánh \appname{} với các ứng dụng người dùng mục tiêu đang dùng, và với Melo~\cite{melo} là mã nguồn nền.
+
+% Bảng so sánh lấy từ báo cáo bao-cao (rộng hơn bảng cũ: thêm VLC/Kodi, Feedly)
+\begin{table}[H]
+  \centering
+  \caption{So sánh các ứng dụng giải trí hiện có với \appname{}}
+  \label{tab:khao-sat-ung-dung}
+  \small\setlength{\tabcolsep}{3pt}\begin{tabularx}{\textwidth}{|L{2.6cm}|C{1.0cm}|C{1.0cm}|C{1.1cm}|C{1.7cm}|C{1.5cm}|Y|}
+    \hline
+    \textbf{Ứng dụng} & \textbf{Nhạc} & \textbf{Phim} & \textbf{Tin tức} & \textbf{Không cần đăng nhập} & \textbf{Ưu tiên offline} & \textbf{Tích hợp AI \& kiểm soát} \\
+    \hline
+    Spotify & Có & Không & Không & Không & Trả phí & Gợi ý đóng, không tắt riêng lẻ \\ \hline
+    YouTube Music & Có & MV & Không & Một phần & Trả phí & Gợi ý đóng, không đọc báo \\ \hline
+    VLC / Kodi & Cục bộ & Cục bộ & Không & Có & Có & Không có tóm tắt tin hay Whisper AI \\ \hline
+    VnExpress / Báo Mới & Không & Không & Có & Có & Một phần & Không có trình phát nhạc/phim \\ \hline
+    Feedly & Không & Không & Có & Không & Trả phí & AI tóm tắt thuộc gói trả phí \\ \hline
+    Melo (mã nguồn gốc) & Có & Không & Không & Có & Có & Chỉ tập trung nghe nhạc \\ \hline
+    \textbf{Wave v1.2.1} & \textbf{Có} & \textbf{Có} & \textbf{Có} & \textbf{Có} & \textbf{Có} & \textbf{4 công tắc AI độc lập, nhãn rõ ràng} \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+Ba nhận xét chính rút ra từ khảo sát:
+\begin{enumerate}
+  \item Các nền tảng lớn tối ưu sâu cho từng phân khúc (nhạc hoặc tin tức) nhưng không giải quyết bài toán hợp nhất gọn nhẹ có mini player duy trì âm thanh xuyên suốt khi chuyển giữa đọc báo và xem danh mục phim.
+  \item Các trình phát nguồn mở như Melo đã giải quyết rất tốt bài toán khó nhất trên Android là đường ống phát âm thanh bền bỉ, đa nguồn và không cần đăng nhập; kế thừa nền tảng này dưới giấy phép GPL-3.0 cho phép nhóm dồn nguồn lực vào trải nghiệm 3 trong 1, kho phim mở, hệ thống tin tức RSS và tích hợp AI thay vì viết lại bộ giải mã âm thanh từ con số không.
+  \item Chưa có ứng dụng Android tiếng Việt mã nguồn mở nào kết hợp đồng thời cả ba phân hệ với cơ chế bảo vệ khoá API qua máy chủ biên, phòng vệ SSRF cho nguồn tin tuỳ chỉnh và kho lời bài hát đồng bộ Whisper AI chia sẻ.
+\end{enumerate}
+Tóm lại, trong các ứng dụng được khảo sát chưa có ứng dụng nào gom cả ba mảng và dùng offline miễn phí. Đây là khoảng trống \appname{} hướng tới.
+
+\subsection{Nền tảng Android, Kotlin và Jetpack Compose}
+\appname{} chạy trên Android 8.0 (API 26) trở lên. Kotlin~\cite{kotlin} là ngôn ngữ chính thức được Google khuyến nghị cho Android, có coroutine để xử lý bất đồng bộ (tải mạng, đọc tệp) mà không chặn giao diện. Jetpack Compose~\cite{compose} là bộ công cụ giao diện dạng khai báo: giao diện được mô tả bằng hàm Kotlin và tự vẽ lại khi trạng thái thay đổi, phù hợp với mẫu MVVM ở Chương~\ref{sec:thiet-ke}. Material 3 cung cấp bộ thành phần và hệ thống màu mà \appname{} tuỳ biến theo nhận diện thương hiệu.
+So với cách làm giao diện truyền thống bằng tệp XML (View), Compose khác ở ba điểm. Thứ nhất, giao diện và logic hiển thị nằm cùng một chỗ bằng Kotlin, không phải tìm \code{findViewById} hay đồng bộ tay giữa XML và mã. Thứ hai, khi dữ liệu (ví dụ \code{StateFlow} danh sách tin) đổi, Compose tự vẽ lại đúng phần bị ảnh hưởng; với View, lập trình viên phải tự cập nhật từng thành phần, dễ sót và dễ lỗi. Thứ ba, các thành phần giao diện nhỏ (thẻ phim, thẻ bài báo, mini player) được viết thành hàm và dùng lại ở nhiều tab, giúp giữ nhất quán giữa Nhạc, Phim và Tin tức. Đổi lại, Compose cần máy build mạnh hơn và đội phải học cách nghĩ theo trạng thái. Melo đã viết sẵn bằng Compose nên nhóm không phải chuyển đổi.
+
+\subsection{Phát media trên Android}
+Media3 (ExoPlayer)~\cite{media3} là thư viện chính thức của Android để phát âm thanh và video. \appname{} dùng Media3 cho cả nhạc và phim. Các khái niệm chính:
+\begin{itemize}
+  \item \textbf{MediaSession:} cho phép hệ thống, tai nghe Bluetooth và màn hình khoá điều khiển trình phát.
+  \item \textbf{Dịch vụ phát nền:} nhạc tiếp tục phát khi tắt màn hình hoặc chuyển ứng dụng, kèm thông báo điều khiển.
+  \item \textbf{Audio focus:} tự tạm dừng khi có cuộc gọi đến hoặc ứng dụng khác phát âm thanh.
+  \item \textbf{Phát luồng thích ứng} (DASH/HLS) và phát tệp đã tải về.
+\end{itemize}
+Wave tổ chức đường dẫn đa phương tiện theo bốn nguyên tắc kiến trúc nghiêm ngặt:
+\begin{itemize}
+  \item \textbf{Phát nhạc luỹ tiến theo dải byte (Progressive Byte-Range Streaming):} Các bài hát từ YouTube Music mang định danh \texttt{ytm://track/}, trong khi bài hát thuộc thư viện/danh sách phát Spotify mang định danh \texttt{ytm://match/} và được đối sánh tự động sang luồng YouTube Music tương ứng thông qua \texttt{TrackMatcher}. Cả hai đều được đọc qua \texttt{YouTubeDataSource} kết hợp bộ nhớ đệm cục bộ Media3 \texttt{SimpleCache}, không cần thư viện nhị phân độc quyền của Spotify và hoạt động trên mọi kiến trúc CPU Android.
+  \item \textbf{Hỗ trợ luồng mở rộng không DRM:} Lớp \texttt{MeloMediaSourceFactory} chỉ quản lý ba nhánh nguồn: luồng \texttt{ytm://}, tệp cục bộ trên thiết bị và luồng tiện ích mở rộng (\texttt{AddonMediaSource} hỗ trợ tệp thường, DASH hoặc HLS). Luồng mở rộng không bao giờ gắn phiên DRM: mọi luồng mã hoá đều bị từ chối và nếu luồng mở rộng gặp lỗi, trình phát tự động chuyển về nguồn YouTube Music tại đúng vị trí thời gian đang phát.
+  \item \textbf{Phát video cho phân hệ Phim:} Trình phát phim trong \texttt{MoviePlayerScreen.kt} sử dụng một phiên bản \texttt{ExoPlayer} độc lập kết hợp \texttt{OkHttpDataSource} (hỗ trợ theo dõi chuyển hướng HTTPS cho Internet Archive), phát mượt cả luồng trực tuyến lẫn tệp MP4 đã tải về máy bằng \texttt{WorkManager}, đồng thời tạm dừng luồng nhạc nền một cách lịch sự khi người dùng bắt đầu xem phim.
+  \item \textbf{Xử lý âm thanh chuyên sâu ở tầng gốc (NDK C++):} Nhân âm thanh kế thừa cung cấp hai năng lực cao cấp: (a) \textbf{AutoMix} dùng mô hình học máy chạy trên \texttt{ONNX Runtime} để phân tích nhịp phách và giọng hát, kết hợp thư viện \texttt{Signalsmith Stretch} để nối chuyển bài mượt mà; (b) \textbf{Bit-perfect USB DAC / AAudio} xây dựng trên \texttt{libusb} và \texttt{Oboe} giúp xuất âm thanh nguyên vẹn tần số lấy mẫu tới bộ giải mã USB gắn ngoài.
+\end{itemize}
+
+
+\subsection{Kiến trúc offline-first}
+Offline-first~\cite{offline} là cách thiết kế coi bộ nhớ trên máy là nguồn dữ liệu chính; mạng chỉ dùng để cập nhật. Nguyên tắc \appname{} áp dụng là \textbf{``Lưu trước -- hiện ngay -- cập nhật sau''}:
+\begin{enumerate}
+  \item Mở màn hình là hiện ngay dữ liệu đã lưu trên máy.
+  \item Nếu có mạng, tải dữ liệu mới ở nền rồi cập nhật giao diện.
+  \item Nếu mất mạng, hiện banner ``Đang offline'' kèm thời điểm cập nhật gần nhất, và hẹn tự tải lại khi có mạng.
+\end{enumerate}
+Ngược lại, kiến trúc online-first gọi mạng mỗi lần mở màn hình và hiện lỗi khi mất mạng. Lý do nhóm chọn offline-first được trình bày ở Bảng~\ref{tab:quyet-dinh}.
+
+\subsection{Tác vụ nền với WorkManager}
+WorkManager~\cite{workmanager} là thư viện Android để lên lịch tác vụ nền chắc chắn chạy, kể cả khi app bị đóng, kèm điều kiện (ví dụ ``chỉ khi có mạng'') và thử lại với thời gian chờ tăng dần. \appname{} dùng WorkManager để tải lại tin khi có mạng trở lại và để tải phim về máy.
+
+\subsection{Máy chủ trung gian không máy chủ (serverless)}
+Cloudflare Workers~\cite{workers} chạy mã JavaScript/TypeScript tại các máy chủ biên của Cloudflare mà không cần quản lý máy chủ. \appname{} dùng một Worker tên \code{wave-api} làm lớp trung gian: giữ khoá API bí mật, gom và chuẩn hoá dữ liệu RSS, lưu đệm kết quả và giới hạn số lần gọi.
+
+\subsection{RSS và tóm tắt văn bản}
+RSS là định dạng XML mà các báo công bố để phần mềm khác đọc danh sách bài mới, gồm tiêu đề, mô tả ngắn, ảnh, thời gian và liên kết bài gốc. Dùng RSS là cách lấy tin hợp pháp, không cần ``cào'' (scrape) trang web. \appname{} đọc ba chuẩn feed mở:
+\begin{itemize}
+  \item \textbf{RSS 2.0}~\cite{rss2}: Định dạng XML phổ biến nhất tại các toà soạn Việt Nam (VnExpress, Tuổi Trẻ, Thanh Niên, Dân Trí), chứa danh sách thẻ \texttt{<item>} với tiêu đề, liên kết bài gốc, mô tả ngắn (thường bọc trong \texttt{CDATA} kèm thẻ ảnh đại diện \texttt{<img>}) và ngày xuất bản theo chuẩn RFC~822.
+  \item \textbf{Atom 1.0 (RFC 4287)}~\cite{rfc4287}: Định dạng XML chuẩn hoá cao thường gặp trên các blog kỹ thuật và cổng thông tin quốc tế, dùng phần tử \texttt{<entry>}, liên kết \texttt{<link href="...">} và dấu thời gian ISO~8601.
+  \item \textbf{JSON Feed 1.1}~\cite{jsonfeed}: Định dạng JSON hiện đại, gọn nhẹ, dễ phân tích cấu trúc mà không cần bộ phân giải XML.
+\end{itemize}
+Khi người dùng nhập một tên miền bất kỳ (chẳng hạn \texttt{tinhte.vn}) thay vì đường dẫn XML cụ thể, kỹ thuật \textbf{Feed Auto-Discovery} cho phép ứng dụng và máy chủ đọc phần đầu trang HTML tìm các thẻ khai báo \texttt{<link rel="alternate">} có thuộc tính \texttt{type} thuộc nhóm \texttt{application/rss+xml}, \texttt{application/atom+xml} hoặc \texttt{application/feed+json}, hoặc thăm dò danh sách đường dẫn chuẩn (\texttt{/rss}, \texttt{/feed}, \texttt{/atom.xml}, \texttt{/feed.json}). Tuy nhiên, việc máy chủ thực hiện yêu cầu HTTP tới URL do người dùng nhập mở ra nguy cơ \textbf{SSRF (Server-Side Request Forgery)}~\cite{owasp-ssrf}; do đó bắt buộc phải có lớp kiểm tra địa chỉ mạng, chặn toàn bộ dải IP nội bộ, loopback, metadata đám mây và kiểm tra lại ở từng bước chuyển hướng HTTP.
+
+
+
+Có hai cách tóm tắt văn bản:
+\begin{itemize}
+  \item \textbf{Tóm tắt trích câu (extractive):} chọn các câu quan trọng có sẵn trong bài. Chạy nhanh, không cần mạng, nhưng kém tự nhiên.
+  \item \textbf{Tóm tắt sinh (abstractive) bằng LLM:} mô hình ngôn ngữ lớn (\appname{} dùng Google Gemini~\cite{gemini}) viết lại ý chính bằng câu mới. Tự nhiên hơn nhưng cần mạng và có thể sai lệch, nên phải gắn nhãn AI.
+\end{itemize}
+\appname{} dùng LLM khi có mạng và dùng tóm tắt trích câu làm phương án dự phòng.
+
+\subsection{Nhận dạng giọng nói với Whisper}
+Whisper~\cite{whisper} là mô hình nhận dạng giọng nói của OpenAI, huấn luyện trên khoảng 680.000 giờ âm thanh nhiều ngôn ngữ, có cả tiếng Việt. Đầu vào là âm thanh, đầu ra là văn bản chia thành các đoạn kèm thời điểm bắt đầu và kết thúc. Nhờ có thời điểm, kết quả dùng được trực tiếp làm phụ đề phim hoặc lời bài hát đồng bộ theo định dạng LRC. \appname{} dùng bản \code{whisper-large-v3-turbo} chạy trên Cloudflare Workers AI~\cite{workersai}. Hai giới hạn chính: mô hình chỉ nhận đoạn âm thanh ngắn (app cắt phim thành đoạn 45 giây, nhạc thành đoạn khoảng 90 giây), và với bài hát có nhạc nền lớn, chữ nhận dạng có thể sai, nên lời bài hát được gắn nhãn ``Tạo bởi Wave Whisper AI''.
+
+\subsection{Kiến trúc AI lai: trên máy và trên máy chủ}
+Triển khai AI trên điện thoại Android đứng trước sự đánh đổi trực tiếp giữa kích thước gói cài đặt, năng lực tính toán của máy tầm trung và quyền riêng tư:
+\begin{itemize}
+  \item \textbf{Nhận dạng tiếng nói (Whisper):} Mô hình Whisper~\cite{whisper} cho độ chính xác đa ngôn ngữ vượt trội (bao gồm tiếng Việt và tiếng Anh), nhưng bản \texttt{large-v3-turbo} tiêu tốn hàng gigabyte dung lượng và vượt quá khả năng suy luận thời gian thực của đa số điện thoại phổ thông. Giải pháp kiến trúc lai của Wave tách riêng công đoạn nhẹ nhất về thiết bị (dùng phần cứng Android \texttt{MediaExtractor}/\texttt{MediaMuxer} cắt đoạn âm thanh thuần $\le 3{,}2$ MB) và đẩy suy luận sang Cloudflare Workers AI (\texttt{@cf/openai/whisper-large-v3-turbo}), kết hợp ba tầng bộ nhớ đệm (trên thiết bị, Edge Cache và bảng SQLite chia sẻ cho bài hát trực tuyến) để giảm thiểu chi phí tính toán và độ trễ.
+  \item \textbf{Tóm tắt và dịch ngữ cảnh bằng mô hình ngôn ngữ lớn (Gemini):} Thay vì nhúng khoá API vào mã nguồn ứng dụng (dễ bị dịch ngược APK), mọi yêu cầu tóm tắt bài báo thành 2--3 ý chính hoặc dịch các câu phụ đề Whisper sang tiếng Việt đều đi qua máy chủ trung gian \texttt{wave-api} đặt trên Cloudflare Workers~\cite{workers}. Khi mất mạng hoặc hết hạn ngạch, ứng dụng tự động suy giảm sang thuật toán rút trích câu xác định trên máy để đảm bảo người dùng luôn có bản tóm tắt nhanh.
+  \item \textbf{Tìm kiếm hợp nhất và gợi ý cục bộ:} Lịch sử nghe nhạc, xem phim và đọc tin là dữ liệu nhạy cảm phản ánh thói quen cá nhân. Wave chọn xử lý toàn bộ tìm kiếm không dấu mở rộng từ đồng nghĩa và chấm điểm gợi ý \emph{``Dành cho bạn''} ngay trên bộ nhớ thiết bị, bảo đảm dữ liệu hành vi cá nhân không bao giờ rời khỏi điện thoại.
+\end{itemize}

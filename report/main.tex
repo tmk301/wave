@@ -1,0 +1,212 @@
+\documentclass[a4paper]{article}
+\usepackage{hcmut}
+
+% ---- Course info (used on the title page and in the footer) ----
+\newcommand{\coursename}{Phát triển Ứng dụng trên Thiết bị Di động}
+\newcommand{\coursecode}{CO3043}
+\newcommand{\termname}{HK 261}
+\newcommand{\groupname}{Nhóm 18}
+\newcommand{\appname}{Wave}
+% Phiên bản app được mô tả trong báo cáo. ĐỔI Ở ĐÂY khi app có bản mới.
+\newcommand{\appversion}{v1.2.1}
+
+\usepackage{float}
+\usepackage{longtable}
+\usepackage{colortbl}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{booktabs}
+\usepackage{ragged2e}
+% Cột bảng căn trái (không giãn chữ): dùng P{4cm} thay cho p{4cm}
+\newcolumntype{P}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+
+% TikZ libraries for diagrams (hcmut.sty already loads tikz)
+\usetikzlibrary{positioning, calc, fit, arrows.meta, shapes.geometric}
+% ---- Bổ sung khi gộp báo cáo bao-cao (bảng tabularx, hình con, màu, logo vector) ----
+\usepackage{tabularx}
+\usepackage{subcaption}
+\usepackage{multirow}
+\usetikzlibrary{backgrounds, shapes.multipart}
+\newcolumntype{L}[1]{>{\RaggedRight\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\RaggedRight\arraybackslash}X}
+\definecolor{WaveNavy}{HTML}{0B3C5D}
+\definecolor{WaveOcean}{HTML}{1565C0}
+\definecolor{WaveTeal}{HTML}{14B8A6}
+\definecolor{WaveMint}{HTML}{CDEFEA}
+\definecolor{WaveLight}{HTML}{F6FAFB}
+\definecolor{WaveDark}{HTML}{0E1416}
+\definecolor{BoxCream}{HTML}{FDF6E3}
+\definecolor{BoxSlate}{HTML}{F1F5F9}
+\definecolor{BorderGray}{HTML}{94A3B8}
+% Logo gợn sóng vẽ bằng TikZ: #1 tỉ lệ, #2 màu nền, #3 màu gợn sóng
+\newcommand{\WaveMark}[3][1.0]{%
+  \begin{tikzpicture}[scale=#1, baseline=(current bounding box.center)]
+    \fill[#2, rounded corners=6pt] (-1.25,-1.25) rectangle (1.25,1.25);
+    \fill[#3] (0,0) circle (0.165);
+    \fill[#3, even odd rule] (0,0) circle (0.460) (0,0) circle (0.335);
+    \fill[#3, even odd rule] (0,0) circle (0.730) (0,0) circle (0.605);
+    \fill[#3, even odd rule] (0,0) circle (1.000) (0,0) circle (0.875);
+  \end{tikzpicture}%
+}
+
+
+% -----------------------------------------------------------------------------
+%  ĐÁNH DẤU CHỖ CHƯA HOÀN THIỆN
+%  App còn đang phát triển, nên mọi chỗ phụ thuộc chức năng chưa xong hoặc số
+%  liệu chưa đo đều được đánh dấu bằng các lệnh dưới đây.
+%   \cxn{...}      : ghi chú màu cam "Cần xác nhận" (nội dung cần kiểm tra lại)
+%   \chuado{...}   : số liệu chưa đo, in màu đỏ
+%   \daco / \danglam / \dukien : trạng thái của một FR
+%  Khi nộp bản cuối: đổi \banthaotrue thành \banthaofalse ở dòng dưới.
+%  Lúc đó mọi ghi chú \cxn bị ẩn; tìm "\cxn" và "\chuado" trong thư mục
+%  Sections để chắc chắn không còn chỗ nào bỏ sót.
+% -----------------------------------------------------------------------------
+\newif\ifbanthao
+\banthaofalse
+\definecolor{cxncolor}{RGB}{217,119,6}
+\definecolor{chuadocolor}{RGB}{200,30,30}
+\definecolor{dacocolor}{RGB}{15,118,110}
+\newcommand{\cxn}[1]{\ifbanthao\textcolor{cxncolor}{\textit{[Cần xác nhận: #1]}}\fi}
+\newcommand{\chuado}[1]{\textcolor{chuadocolor}{#1}}
+\newcommand{\daco}{Đã có}
+\newcommand{\danglam}{\textcolor{cxncolor}{Đang làm}}
+\newcommand{\dukien}{\textcolor{gray}{Giai đoạn sau}}
+
+% Màu thương hiệu Wave (xem Chương 5)
+\definecolor{waveNavy}{HTML}{0B3C5D}
+\definecolor{waveOcean}{HTML}{1565C0}
+\definecolor{waveTeal}{HTML}{14B8A6}
+\definecolor{waveMint}{HTML}{CDEFEA}
+\definecolor{waveLight}{HTML}{F6FAFB}
+\definecolor{waveDark}{HTML}{0E1416}
+
+% -----------------------------------------------------------------------------
+%  Code listings (Kotlin / XML for the Android app)
+% -----------------------------------------------------------------------------
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinelanguage{Kotlin}{
+  keywords={package, import, class, object, interface, fun, val, var, if, else,
+    when, for, while, do, return, null, true, false, this, super, override,
+    private, public, protected, internal, open, abstract, data, sealed, enum,
+    companion, suspend, inline, lateinit, by, in, is, as, try, catch, finally,
+    throw, typealias, constructor, init},
+  sensitive=true,
+  comment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]",
+  morestring=[b]',
+}
+
+\lstdefinestyle{codestyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{blue}\bfseries,
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=5pt,
+    showstringspaces=false,
+    tabsize=4,
+    frame=single,
+    rulecolor=\color{codegray},
+}
+\lstset{style=codestyle, language=Kotlin}
+% Usage:  \begin{lstlisting}[caption={...}] ... \end{lstlisting}
+%         \begin{lstlisting}[language=XML] ... \end{lstlisting}
+
+% Inline code: \code{some_identifier}
+\DeclareRobustCommand{\code}[1]{\texttt{\detokenize{#1}}}
+
+% -----------------------------------------------------------------------------
+%  App screenshot. If Images/<name>.png exists it is included; otherwise a
+%  placeholder box is drawn so the document still compiles.
+%  #1 = file name (no extension), #2 = width fraction, #3 = caption, #4 = label
+%  Example: \screenshotfig{home_screen}{0.3}{Home screen}{fig:home}
+% -----------------------------------------------------------------------------
+\newcommand{\screenshotfig}[4]{%
+  \begin{figure}[H]
+    \centering
+    \IfFileExists{Images/#1.png}%
+      {\includegraphics[width=#2\linewidth]{Images/#1.png}}%
+      {\fbox{\begin{minipage}[c][0.20\textheight][c]{#2\linewidth}
+         \centering
+         \textbf{[ CHƯA CÓ ẢNH ]}\\[6pt]
+         \texttt{\detokenize{Images/#1.png}}
+       \end{minipage}}}%
+    \caption{#3}
+    \label{#4}
+  \end{figure}}
+
+% Vietnamese names for document parts
+\AtBeginDocument{%
+  \renewcommand*\contentsname{Mục lục}%
+  \renewcommand*\listfigurename{Danh mục hình}%
+  \renewcommand*\listtablename{Danh mục bảng}%
+  \renewcommand*\refname{Tài liệu tham khảo}%
+  \renewcommand*\figurename{Hình}%
+  \renewcommand*\tablename{Bảng}%
+  \renewcommand*\appendixname{Phụ lục}%
+  \renewcommand*\lstlistingname{Mã nguồn}}
+
+% Number figures/tables by section: Bảng 3.1, Hình 4.2 ...
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+\begin{document}
+\sloppy
+
+% ---------------- Front matter ----------------
+\include{Sections/Title}
+\input{Sections/00_thanh_vien}
+\input{Sections/00_tom_tat}
+\tableofcontents
+\newpage
+\listoffigures
+\listoftables
+\newpage
+\input{Sections/00_viet_tat}
+
+% ---------------- Chapters --------------------
+% Each chapter is a separate file so members can edit in parallel.
+\input{Sections/ch1_gioi_thieu}
+\clearpage
+\input{Sections/ch2_khao_sat}
+\clearpage
+\input{Sections/ch3_yeu_cau}
+\clearpage
+\input{Sections/ch4_thiet_ke_he_thong}
+\clearpage
+\input{Sections/ch4b_thuat_toan}
+\clearpage
+\input{Sections/ch5_giao_dien}
+\clearpage
+\input{Sections/ch6_cong_nghe}
+\clearpage
+\input{Sections/ch7_kiem_thu}
+\clearpage
+\input{Sections/ch8_quan_ly}
+\clearpage
+\input{Sections/ch9_ket_luan}
+\clearpage
+\input{Sections/tai_lieu_tham_khao}
+
+% ---------------- Appendices ------------------
+\clearpage
+\appendix
+\input{Sections/pl_a_thuat_ngu}
+\input{Sections/pl_b_truy_vet}
+\input{Sections/pl_c_cai_dat}
+\input{Sections/pl_d_thu_nghiem}
+\input{Sections/pl_e_danh_muc}
+\input{Sections/pl_f_adr}
+
+\end{document}

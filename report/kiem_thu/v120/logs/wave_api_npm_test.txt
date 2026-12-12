@@ -1,0 +1,41 @@
+﻿
+> test
+> node --test src/waveApi.test.ts
+
+▶ IpRateLimiter
+  ✔ allows up to max requests and blocks subsequent ones until window expires (0.4368ms)
+✔ IpRateLimiter (0.9061ms)
+▶ parseRssItems
+  ✔ extracts Vietnamese RSS title, CDATA description, and embedded thumbnail image (1.1603ms)
+✔ parseRssItems (1.2439ms)
+▶ fetchEnrichedMovies
+  ✔ returns curated open catalog without TMDB credentials (0.7811ms)
+  ✔ enriches movies with TMDB metadata and appends attribution (14.5671ms)
+✔ fetchEnrichedMovies (15.464ms)
+▶ summarize helpers & router
+  ✔ extracts 2-3 bullets from JSON or bullet text (0.6772ms)
+  ✔ validates summarize request payloads (0.1375ms)
+  ✔ handles POST /api/ai/summarize with mocked Gemini response and enforces rate limits (1.9495ms)
+  ✔ serves /healthz without leaking secret values (0.6564ms)
+✔ summarize helpers & router (3.6342ms)
+▶ SSRF guard & custom feed discovery
+  ✔ blocks localhost, IP literals, private suffixes, and non-standard ports (0.3377ms)
+  ✔ parses Atom 1.0 and JSON Feed 1.1 feeds cleanly (0.766ms)
+  ✔ discovers RSS feed via HTML <link rel='alternate'> and serves /api/news/discover (1.9635ms)
+✔ SSRF guard & custom feed discovery (3.1542ms)
+▶ Whisper AI endpoint & segment normalization
+  ✔ filters high no_speech_prob and hallucination phrases and applies chunk offset (0.2671ms)
+  ✔ handles POST /api/ai/whisper with mocked Workers AI + Gemini translation and enforces rate/size limits (19.567ms)
+✔ Whisper AI endpoint & segment normalization (19.9344ms)
+▶ Shared SQLite Whisper lyrics store (/api/ai/lyrics)
+  ✔ validates canonical online track IDs and rejects local or non-Whisper payloads (0.2483ms)
+  ✔ stores, serves, and protects shared Whisper lyrics from overwrites (1.7762ms)
+✔ Shared SQLite Whisper lyrics store (/api/ai/lyrics) (2.0919ms)
+ℹ tests 15
+ℹ suites 7
+ℹ pass 15
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 143.7702

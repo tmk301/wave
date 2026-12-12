@@ -1,0 +1,7 @@
+13:50:30 0: mo lai phim, van may bay (khong bat tat) -> GENERIC
+13:50:57 1: bat lai may bay -> GENERIC
+13:51:24 2: bat lai may bay -> GENERIC
+13:51:52 3: bat lai may bay -> OFFLINE_MSG
+13:52:19 4: bat lai may bay -> GENERIC
+13:52:46 5: bat lai may bay -> GENERIC
+13:53:37 6: tat app, mo lai khi dang may bay -> OFFLINE_MSG

@@ -1,0 +1,46 @@
+
+> test
+> node --test src/waveApi.test.ts
+
+▶ IpRateLimiter
+  ✔ allows up to max requests and blocks subsequent ones until window expires (0.7857ms)
+✔ IpRateLimiter (1.7059ms)
+▶ parseRssItems
+  ✔ extracts Vietnamese RSS title, CDATA description, and embedded thumbnail image (2.6899ms)
+✔ parseRssItems (2.8302ms)
+▶ feed dates and HTML entities
+  ✔ reads Tuổi Trẻ dates without a zone as Vietnam time and keeps zoned dates (1.8124ms)
+  ✔ decodes named, numeric and double-encoded entities in Thanh Niên titles and descriptions (0.5319ms)
+✔ feed dates and HTML entities (2.5624ms)
+▶ fetchEnrichedMovies
+  ✔ returns curated open catalog without TMDB credentials (1.5952ms)
+  ✔ enriches movies with TMDB metadata and appends attribution (45.5719ms)
+✔ fetchEnrichedMovies (47.422ms)
+▶ summarize helpers & router
+  ✔ extracts 2-3 bullets from JSON or bullet text (1.1483ms)
+  ✔ validates summarize request payloads (1.0305ms)
+  ✔ handles POST /api/ai/summarize with mocked Gemini response and enforces rate limits (3.6694ms)
+  ✔ serves /healthz without leaking secret values (0.5242ms)
+✔ summarize helpers & router (6.869ms)
+▶ SSRF guard & custom feed discovery
+  ✔ blocks localhost, IP literals, private suffixes, and non-standard ports (0.619ms)
+  ✔ parses Atom 1.0 and JSON Feed 1.1 feeds cleanly (1.2111ms)
+  ✔ discovers RSS feed via HTML <link rel='alternate'> and serves /api/news/discover (5.0845ms)
+✔ SSRF guard & custom feed discovery (7.0654ms)
+▶ Whisper AI endpoint & segment normalization
+  ✔ filters high no_speech_prob and hallucination phrases and applies chunk offset (0.5947ms)
+  ✔ handles POST /api/ai/whisper with mocked Workers AI + Gemini translation and enforces rate/size limits (72.5161ms)
+✔ Whisper AI endpoint & segment normalization (73.3071ms)
+▶ Shared SQLite Whisper lyrics store (/api/ai/lyrics)
+  ✔ validates canonical online track IDs and rejects local or non-Whisper payloads (0.4011ms)
+  ✔ stores, serves, and protects shared Whisper lyrics from overwrites (2.1127ms)
+✔ Shared SQLite Whisper lyrics store (/api/ai/lyrics) (2.6453ms)
+ℹ tests 17
+ℹ suites 8
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 393.352
+tsc --noEmit: OK

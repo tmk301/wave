@@ -1,0 +1,349 @@
+\section{Thiết kế hệ thống}
+\label{sec:thiet-ke}
+
+\subsection{Kiến trúc tổng thể}
+Hệ thống gồm hai phần: ứng dụng Android \appname{} và máy chủ trung gian \code{wave-api} chạy trên Cloudflare Workers. Ứng dụng chia thành bốn tầng; máy chủ trung gian đứng giữa ứng dụng và các dịch vụ bên ngoài cần khoá bí mật (Hình~\ref{fig:kien-truc}).
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  lay/.style={draw, rounded corners, align=center, font=\footnotesize, fill=waveLight, minimum height=1cm, text width=#1},
+  lay/.default=5.8cm,
+  svc/.style={draw, rounded corners, align=center, font=\footnotesize, fill=waveMint, text width=2.5cm, minimum height=0.8cm},
+  arr/.style={-{Stealth}, thick, waveNavy},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1pt}]
+  % ---- App ----
+  \node[lay] (ui) at (0,0) {\textbf{Tầng giao diện} (Jetpack Compose)\\Trang chủ, Nhạc, Phim, Tin tức, Cá nhân, Tìm kiếm};
+  \node[lay] (vm) at (0,-1.6) {\textbf{Tầng trạng thái} (ViewModel, StateFlow)};
+  \node[lay=2.7cm] (repo) at (-1.55,-3.2) {\textbf{Repository}\\Tin, Phim, Nhạc};
+  \node[lay=2.7cm] (play) at (1.55,-3.2) {\textbf{Dịch vụ phát}\\Media3};
+  \node[lay=2.7cm] (store) at (-1.55,-4.8) {\textbf{Lưu trữ cục bộ}\\JSON, tệp phim};
+  \node[lay=2.7cm] (bg) at (1.55,-4.8) {\textbf{Tác vụ nền}\\WorkManager};
+  \node[draw, dashed, rounded corners, fit=(ui)(vm)(repo)(play)(store)(bg), inner sep=7pt,
+        label={[font=\small\bfseries]above:Ứng dụng \appname{} (Android)}] (app) {};
+  \draw[arr, <->] (ui) -- (vm);
+  \draw[arr] (vm) -- (repo);
+  \draw[arr] (vm) -- (play);
+  \draw[arr, <->] (repo) -- (store);
+  \draw[arr] (bg) -- (repo);
+  % ---- Server ----
+  \node[draw, rounded corners, align=center, font=\footnotesize, fill=waveTeal!25, text width=2.8cm, minimum height=1.2cm] (api) at (5.6,-1.5)
+        {\textbf{wave-api}\\Cloudflare Workers\\lưu đệm, giới hạn,\\lời bài hát dùng chung};
+  % ---- External ----
+  \node[svc] (gem)  at (9.2,-0.3) {Gemini;\\Workers AI (Whisper)};
+  \node[svc] (tmdb) at (9.2,-1.5) {TMDB};
+  \node[svc] (rss)  at (9.2,-2.8) {RSS các báo,\\nguồn tuỳ chỉnh};
+  \node[svc] (kho)  at (9.2,-4.0) {Kho phim mở};
+  \node[svc, text width=2.8cm] (ytm) at (5.6,-5.4) {YouTube Music,\\Spotify};
+  \draw[arr] (app.east |- api) -- node[lbl, above] {HTTPS} (api);
+  \draw[arr] (api) -- (gem);
+  \draw[arr] (api) -- (tmdb);
+  \draw[arr] (api.east) -- (rss.west);
+  \draw[arr, dashed] (app.east |- rss) -- node[lbl, below, pos=0.3] {dự phòng} (rss);
+  \draw[arr] (app.east |- kho) -- node[lbl, below, pos=0.3] {luồng/tải phim} (kho);
+  \draw[arr] (app.east |- ytm) -- node[lbl, above] {luồng nhạc} (ytm);
+\end{tikzpicture}
+\caption{Kiến trúc tổng thể của \appname{}}
+\label{fig:kien-truc}
+\end{figure}
+
+\begin{itemize}
+  \item \textbf{Tầng giao diện:} các màn hình viết bằng Jetpack Compose~\cite{compose}, chỉ hiển thị trạng thái và chuyển thao tác của người dùng xuống tầng dưới.
+  \item \textbf{Tầng trạng thái:} ViewModel giữ trạng thái màn hình dưới dạng \code{StateFlow}; giao diện tự vẽ lại khi trạng thái đổi.
+  \item \textbf{Tầng dữ liệu:} các Repository quyết định lấy dữ liệu từ bộ nhớ trên máy hay từ mạng. Đây là nơi hiện thực offline-first.
+  \item \textbf{Dịch vụ phát:} Media3 phát nhạc và phim, chạy như dịch vụ nền để nhạc không dừng khi tắt màn hình.
+  \item \textbf{Tác vụ nền:} WorkManager tải lại tin khi có mạng trở lại và tải phim về máy.
+  \item \textbf{Máy chủ trung gian \code{wave-api}:} từ bản v1.2.0 có 8 điểm cuối, chia ba nhóm:
+  \begin{itemize}
+    \item \textit{Nội dung:} \code{GET /api/movies}, \code{GET /api/news}; \code{GET /api/news/discover} (tìm RSS/Atom/JSON Feed từ một tên miền) và \code{GET /api/news/feed} (đọc hộ nguồn báo tuỳ chỉnh, qua bộ chặn SSRF).
+    \item \textit{AI:} \code{POST /api/ai/summarize} (Gemini tóm tắt bài báo); \code{POST /api/ai/whisper} (nhận một đoạn âm thanh, gọi mô hình \code{whisper-large-v3-turbo} của Cloudflare Workers AI, trả về các câu có mốc thời gian, có thể dịch sang tiếng Việt bằng Gemini).
+    \item \textit{Lời bài hát dùng chung:} \code{GET} và \code{POST /api/ai/lyrics} đọc, ghi lời đồng bộ (định dạng LRC) theo mã bài YouTube Music hoặc Spotify, lưu lâu dài trong SQLite của một Durable Object. Người thứ hai nghe cùng bài không phải gọi Whisper lại.
+  \end{itemize}
+  Máy chủ giữ khoá Gemini và TMDB, lưu đệm kết quả và giới hạn tần suất gọi (20 yêu cầu tóm tắt, 24 yêu cầu Whisper mỗi phút cho mỗi IP).
+\end{itemize}
+Nhạc từ YouTube Music và Spotify được ứng dụng lấy trực tiếp (kế thừa từ Melo), không qua \code{wave-api}.
+
+\subsection{Mẫu MVVM}
+\appname{} theo mẫu Model -- View -- ViewModel:
+\begin{itemize}
+  \item \textbf{Model:} các lớp dữ liệu (\code{WaveArticle}, \code{WaveMovie}, \code{ArticleAiSummary}\ldots) và các Repository.
+  \item \textbf{View:} các hàm Compose như \code{NewsScreen}, \code{MoviesScreen}, \code{WaveHomeScreen}.
+  \item \textbf{ViewModel / trạng thái:} phần nhạc dùng \code{MeloModel} và \code{PlayerViewModel} kế thừa từ Melo. Các màn hình mới của Wave (Phim, Tin tức) lấy Repository dạng singleton qua \code{remember(context)\{ WaveNewsRepository.get(context) \}} và thu thập \code{StateFlow} mà Repository phát ra; Repository đóng vai trò giữ trạng thái thay cho ViewModel riêng. Cách này gọn cho nhóm nhỏ nhưng khó kiểm thử giao diện độc lập hơn; tách ViewModel cho các màn hình Wave là việc nên làm tiếp (Chương~\ref{sec:ket-luan}).
+\end{itemize}
+Lợi ích: giao diện không gọi mạng trực tiếp, nên có thể đổi nguồn dữ liệu (máy chủ, RSS trực tiếp, bộ nhớ đệm) mà không sửa màn hình; phần dữ liệu kiểm thử được bằng kiểm thử đơn vị không cần thiết bị.
+
+% Bảng dưới lấy từ báo cáo bao-cao
+Bảng~\ref{tab:luong-xu-ly} cho biết mỗi loại công việc chạy trên luồng nào để giao diện không bị đứng.
+\begin{table}[H]
+  \centering
+  \caption{Phân bổ các luồng thực thi trong ứng dụng Android}
+  \label{tab:luong-xu-ly}
+  \small\begin{tabularx}{\textwidth}{|L{3.5cm}|L{4.4cm}|Y|}
+    \hline
+    \textbf{Luồng / Bộ điều phối} & \textbf{Thành phần sử dụng} & \textbf{Công việc đảm nhiệm} \\
+    \hline
+    Main Thread (UI) & Jetpack Compose, RenderThread & Dựng bố cục 5 tab, mini player, lớp phủ phụ đề phim, chuyển đổi trạng thái hoạt ảnh. \\ \hline
+    \texttt{Dispatchers.IO} & \texttt{WaveApiClient}, \texttt{WaveNewsRepository}, \texttt{WaveMovieRepository}, \texttt{WaveAudioChunkExtractor} & Gọi HTTPS với Exponential Backoff, phân tích RSS/Atom/JSON, đọc ghi tệp JSON nguyên tử, tách đoạn âm thanh bằng \texttt{MediaExtractor}/\texttt{MediaMuxer}. \\ \hline
+    \texttt{Dispatchers.Default} & \texttt{WaveUnifiedSearchEngine}, \texttt{WaveRecommendationEngine}, \texttt{ExtractiveSummarizer} & Chuẩn hoá dấu tiếng Việt NFD, chấm điểm tìm kiếm đa phân hệ, tính điểm gợi ý cục bộ và rút trích câu tóm tắt ngoại tuyến. \\ \hline
+    \texttt{WorkManager} & \texttt{WaveMovieDownloadWorker}, \texttt{WaveNewsSyncWorker} & Tải tệp phim MP4 dung lượng lớn trong nền có báo tiến độ; tự đồng bộ lại bảng tin RSS ngay khi thiết bị có mạng trở lại. \\ \hline
+    Luồng âm thanh gốc & Media3 ExoPlayer, Oboe/AAudio, ONNX Runtime & Giải mã âm thanh/video thời gian thực, phân tích nhịp AutoMix và xuất tín hiệu PCM tới USB DAC. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Mẫu thiết kế}
+% Bảng dưới lấy từ báo cáo bao-cao
+Bảng~\ref{tab:mau-thiet-ke} tóm tắt các mẫu thiết kế dùng trong cả app và \code{wave-api}; các mục con sau đó giải thích kỹ bốn mẫu chính.
+\begin{table}[H]
+  \centering
+  \caption{Các mẫu thiết kế áp dụng trong hệ thống Wave}
+  \label{tab:mau-thiet-ke}
+  \small\begin{tabularx}{\textwidth}{|L{3.5cm}|L{4.4cm}|Y|}
+    \hline
+    \textbf{Mẫu thiết kế} & \textbf{Vị trí cài đặt} & \textbf{Vai trò} \\
+    \hline
+    Offline-First Repository & \texttt{WaveMovieRepository}, \texttt{WaveNewsRepository} & Hợp nhất dữ liệu đệm cục bộ, hạt giống đóng gói sẵn và dữ liệu từ xa; cho phép tiêm hàm giả lập (\texttt{remoteFetcher}) khi viết unit test. \\ \hline
+    Singleton Atomic Store & \texttt{WaveMovieStore}, \texttt{WaveNewsStore}, \texttt{WaveSubtitleStore} & Đồng bộ trạng thái JSON trên đĩa bằng ghi tệp tạm rồi đổi tên nguyên tử, tránh hỏng dữ liệu khi ứng dụng bị đóng đột ngột. \\ \hline
+    Factory & \texttt{MeloMediaSourceFactory} & Khởi tạo đúng \texttt{MediaSource} cho ba nhánh \texttt{ytm://}, tệp cục bộ và \texttt{addon://} không DRM. \\ \hline
+    Adapter / Normalizer & \texttt{RssXmlParser}, \texttt{wave-api/src/news.ts} & Chuyển đổi ba định dạng nguồn tin khác nhau (RSS 2.0, Atom 1.0, JSON Feed 1.1) về cùng mô hình \texttt{WaveArticle}. \\ \hline
+    Edge Proxy \& Relay & \texttt{wave-api/src/index.ts}, \texttt{GeminiRelay} & Giấu khoá bí mật, gom bộ nhớ đệm biên, áp giới hạn tần suất và định tuyến Gemini qua vùng địa lý ổn định (\texttt{wnam}). \\ \hline
+    Fallback Chain & \texttt{WaveNewsRepository}, \texttt{WaveWhisperClient} & Tự động hạ cấp theo tầng: Proxy $\rightarrow$ Tải trực tiếp RSS; Gemini $\rightarrow$ \texttt{ExtractiveSummarizer}; Kho chia sẻ $\rightarrow$ Cache đoạn $\rightarrow$ Whisper AI. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Repository}
+\textbf{Là gì:} một lớp duy nhất chịu trách nhiệm lấy và lưu một loại dữ liệu, che giấu việc dữ liệu đến từ đâu. \textbf{Dùng ở đâu:} \code{WaveNewsRepository}, \code{WaveMovieRepository}. Đoạn mã dưới đây là hàm tóm tắt bài báo, thể hiện cả offline-first và phương án dự phòng.
+
+\begin{lstlisting}[caption={Tóm tắt bài báo trong \code{WaveNewsRepository} (rút gọn)}]
+suspend fun getOrCreateSummary(article: WaveArticle, aiEnabled: Boolean): SummaryState {
+    if (!aiEnabled) return SummaryState.Disabled        // FR-19: AI tat thi khong goi mang
+    val cached = store.getSummary(article.id)
+    if (cached != null && (cached.aiGenerated || !isOnline())) {
+        return SummaryState.Ready(cached)                // Luu truoc - hien ngay
+    }
+    if (isOnline()) {
+        val remote = aiSummaryFetcher(SummarizeApiRequest(article.id, article.title, ...))
+        if (remote != null && remote.bullets.isNotEmpty()) {
+            val summary = ArticleAiSummary(bullets = remote.bullets.take(3), aiGenerated = true, ...)
+            store.saveSummary(summary)                   // luu de doc offline
+            return SummaryState.Ready(summary)
+        }
+    }
+    val fallback = ExtractiveSummarizer.summarize(article)   // du phong tren may
+    store.saveSummary(fallback)
+    return SummaryState.Ready(fallback)
+}
+\end{lstlisting}
+
+\subsubsection{Singleton}
+Mỗi Repository chỉ có một thể hiện dùng chung trong toàn app, tạo qua hàm \code{get(context)} có khoá đồng bộ, để mọi màn hình thấy cùng một dữ liệu và không đọc tệp nhiều lần.
+
+\subsubsection{Observer}
+Repository công bố dữ liệu qua \code{StateFlow} (ví dụ \code{feed}, \code{savedArticles}, \code{summaries}). Màn hình đăng ký theo dõi và tự cập nhật khi có tin mới, không cần tải lại thủ công.
+
+\subsubsection{Chuỗi dự phòng (Fallback chain)}
+Khi một nguồn lỗi, hệ thống thử nguồn kế tiếp: tin tức đi từ \code{wave-api} sang RSS trực tiếp rồi sang bộ nhớ đệm; tóm tắt đi từ Gemini sang tóm tắt trích câu. Đây là câu trả lời cho tình huống ``API bị chặn'' (Mục~\ref{sec:tinh-huong}).
+
+\subsection{Các thành phần chính}
+% Bảng dưới lấy từ báo cáo bao-cao
+Bảng~\ref{tab:thanh-phan-chinh} liệt kê các tệp mã nguồn chính mà nhóm viết mới cho phần 3 trong 1 (\code{v1.1.0}--\code{v1.2.0}).
+{\small\begin{longtable}{|L{4.6cm}|L{1.9cm}|L{6.6cm}|}
+  \caption{Danh mục các thành phần chính ở phía Android và máy chủ biên}
+  \label{tab:thanh-phan-chinh} \\
+  \hline
+  \textbf{Thành phần / Tệp} & \textbf{Phía} & \textbf{Trách nhiệm chính} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Thành phần / Tệp} & \textbf{Phía} & \textbf{Trách nhiệm chính} \\
+  \hline
+  \endhead
+  \endfoot
+  \texttt{WaveHomeScreen.kt}, \texttt{WaveCommonComponents.kt} & Android UI & Trang chủ 3 trong 1 (lời chào, lọc nhanh, \emph{Tiếp tục xem}, \emph{Dành cho bạn}), biểu ngữ ngoại tuyến và nhãn AI dùng chung. \\ \hline
+  \texttt{MoviesScreen.kt}, \texttt{MovieDetailScreen.kt}, \texttt{MoviePlayerScreen.kt}, \texttt{MovieSubtitleOverlay.kt} & Android UI & Duyệt phim mở, trang chi tiết, trình phát video ExoPlayer toàn màn hình và lớp phủ phụ đề Whisper 4 chế độ. \\ \hline
+  \texttt{NewsScreen.kt}, \texttt{ArticleDetailScreen.kt}, \texttt{NewsSourcesSheet.kt} & Android UI & Bảng tin RSS 8 thẻ (6 chủ đề, Tất cả, Đã lưu), đọc bài báo kèm thẻ tóm tắt 3 ý chính AI và trang quản lý/tự phát hiện nguồn báo tuỳ chỉnh. \\ \hline
+  \texttt{UnifiedSearchScreen.kt}, \texttt{ProfileScreen.kt}, \texttt{WaveDownloadsScreen.kt} & Android UI & Tìm kiếm hợp nhất đa phân hệ, trang Cá nhân với 4 công tắc AI, quản lý dung lượng tải và xoá lịch sử một chạm. \\ \hline
+  \texttt{WaveMovieRepository.kt}, \texttt{WaveMovieStore.kt}, \texttt{WaveMovieDownloadWorker.kt} & Android Data & Lưu đệm danh mục phim, vị trí xem dở, trạng thái tải và thực thi tải MP4 nền qua WorkManager. \\ \hline
+  \texttt{WaveNewsRepository.kt}, \texttt{WaveNewsStore.kt}, \texttt{RssXmlParser.kt}, \texttt{RssFeedDiscovery.kt}, \texttt{ExtractiveSummarizer.kt} & Android Data & Đồng bộ 23 RSS mặc định + nguồn tuỳ chỉnh, phân tích RSS/Atom/JSON, tự phát hiện nguồn, lưu bài offline và tóm tắt rút trích cục bộ. \\ \hline
+  \texttt{WaveAudioChunkExtractor.kt}, \texttt{WaveWhisperClient.kt}, \texttt{WaveWhisperChunkCache.kt}, \texttt{WaveSubtitleStore.kt} & Android AI & Tách đoạn âm thanh $\le 3{,}2$ MB (AAC/Opus/WAV 16 kHz), gọi Whisper AI theo lô, lưu đệm cục bộ và đồng bộ kho \texttt{.lrc} chia sẻ. \\ \hline
+  \texttt{WaveUnifiedSearchEngine.kt}, \texttt{WaveRecommendationEngine.kt}, \texttt{WaveTextNormalization.kt} & Android AI & Chuẩn hoá dấu tiếng Việt NFD, mở rộng cụm đồng nghĩa, tìm kiếm đa phân hệ và tính điểm gợi ý cục bộ. \\ \hline
+  \texttt{HardwareBitmaps.kt} & Android Utils & Kiểm tra và chuyển đổi an toàn bitmap \texttt{Config.HARDWARE} sang bitmap phần mềm, ngăn sập RenderThread. \\ \hline
+  \texttt{wave-api/src/index.ts} & Edge Proxy & Bộ định tuyến REST, Edge Cache, giới hạn tần suất IP và lớp \texttt{GeminiRelay} Durable Object. \\ \hline
+  \texttt{wave-api/src/movies.ts}, \texttt{moviesCatalog.ts} & Edge Proxy & Cung cấp danh mục 16 phim mở và làm giàu poster/mô tả từ TMDB kèm ghi công. \\ \hline
+  \texttt{wave-api/src/news.ts}, \texttt{rssFeeds.ts}, \texttt{feedDiscovery.ts}, \texttt{ssrf.ts} & Edge Proxy & Gom 23 nguồn RSS chính thống, tự phát hiện feed từ URL tuỳ chỉnh và chặn tấn công SSRF đa lớp. \\ \hline
+  \texttt{wave-api/src/summarize.ts}, \texttt{whisper.ts}, \texttt{lyricsStore.ts}, \texttt{rateLimit.ts} & Edge Proxy & Gọi Gemini tóm tắt/dịch, gọi Workers AI Whisper lọc ảo giác, quản lý bảng SQLite \texttt{shared\_lyrics} và đếm giới hạn IP. \\ \hline
+\end{longtable}}
+
+\subsection{Thiết kế dữ liệu}
+\appname{} không dùng cơ sở dữ liệu quan hệ cho phần Phim và Tin tức. Dữ liệu được lưu thành các tệp JSON trong bộ nhớ riêng của app, đọc và ghi bằng \code{kotlinx.serialization}. Mỗi lần ghi, app ghi ra tệp tạm rồi mới đổi tên, để không hỏng dữ liệu nếu app bị tắt giữa chừng. Lý do chọn cách này ở Bảng~\ref{tab:quyet-dinh}.
+
+\begin{table}[H]
+\centering
+\caption{Các tệp dữ liệu lưu trên máy}
+\label{tab:tep-du-lieu}
+\small
+\begin{tabular}{|P{1.5cm}|P{3.8cm}|P{5.9cm}|P{1.8cm}|}
+\hline
+\textbf{Mảng} & \textbf{Tệp} & \textbf{Nội dung} & \textbf{FR} \\ \hline
+Tin tức & \code{feed-cache.json} & Danh sách tin gần nhất và thời điểm cập nhật & FR-13 \\ \hline
+Tin tức & \code{saved-articles.json} & Bài người dùng lưu để đọc offline & FR-15 \\ \hline
+Tin tức & \code{summaries.json} & Bản tóm tắt (AI hoặc trích câu) theo mã bài & FR-16 \\ \hline
+Tin tức & \code{read-history.json} & Lịch sử đọc, dùng cho gợi ý & FR-18 \\ \hline
+Tin tức & \code{sources.json} & Nguồn báo tuỳ chỉnh và trạng thái bật/tắt của 4 báo mặc định & FR-23 \\ \hline
+Phim & Thư mục phụ đề, mỗi phim một tệp JSON & Phụ đề Whisper đã tạo theo từng đoạn 45 giây, để xem lại offline & FR-22 \\ \hline
+Nhạc & Bộ đệm đoạn Whisper (24 giờ) & Kết quả nhận diện từng đoạn của bài hát, tránh gửi lại khi tạo lời bị gián đoạn & FR-08 \\ \hline
+Phim & \code{catalog.json} & Danh mục phim lưu đệm từ máy chủ & FR-09 \\ \hline
+Phim & \code{watch-progress.json} & Vị trí xem dở của từng phim & FR-11 \\ \hline
+Phim & \code{downloads.json} và thư mục \code{movie-files} & Trạng thái các bản tải và tệp phim & FR-12 \\ \hline
+Phim & \code{wave_movies_seed.json} (trong APK) & Danh mục phim có sẵn khi chưa từng kết nối máy chủ & NFR-04 \\ \hline
+Cài đặt & DataStore & Giao diện, công tắc AI, chế độ phụ đề, tự tạo lời, tab & FR-04 \\ \hline
+\end{tabular}
+\end{table}
+
+Hình~\ref{fig:lop-du-lieu} là sơ đồ lớp của các đối tượng dữ liệu chính.
+\screenshotfig{so_do_lop}{0.85}{Sơ đồ lớp dữ liệu Tin tức và Phim}{fig:lop-du-lieu}
+% Gợi ý vẽ: WaveArticle (id, title, description, imageUrl, sourceName, topic, publishedAtMs, link),
+% ArticleAiSummary (articleId, bullets, aiGenerated, isLocalFallback, model, updatedAtMs),
+% ReadArticleRecord, WaveMovie, MovieWatchProgress, MovieDownloadRecord (status: MovieDownloadStatus).
+% Mở WaveNewsModels.kt và WaveMovieModels.kt để lấy đúng tên trường.
+
+\subsection{Luồng dữ liệu offline-first}
+Tất cả màn hình Phim và Tin tức theo cùng một luồng:
+\begin{enumerate}
+  \item \textbf{Lưu trước:} mọi dữ liệu nhận được đều được ghi xuống tệp trên máy.
+  \item \textbf{Hiện ngay:} khi mở màn hình, app đọc tệp và hiện ngay, không chờ mạng.
+  \item \textbf{Cập nhật sau:} nếu có mạng và dữ liệu đã cũ, app tải bản mới ở nền. Nếu không có mạng, app hiện ``Đang offline'', ``Cập nhật lúc \ldots'' và giao cho WorkManager tự tải lại khi mạng trở lại (với thời gian chờ tăng dần).
+\end{enumerate}
+
+\textbf{Thế nào là ``dữ liệu đã cũ''?} Mỗi loại dữ liệu có một ngưỡng làm mới riêng, đặt theo tốc độ thay đổi của nguồn:
+\begin{table}[H]
+\centering
+\caption{Ngưỡng làm mới dữ liệu}
+\label{tab:nguong-lam-moi}
+\small
+\begin{tabular}{|P{2.2cm}|P{2.6cm}|P{2.2cm}|P{5.5cm}|}
+\hline
+\textbf{Dữ liệu} & \textbf{Trên máy (app)} & \textbf{Trên \code{wave-api}} & \textbf{Lý do} \\ \hline
+Tin tức & 10 phút & 10 phút & Báo cập nhật nhiều lần mỗi giờ; dưới 10 phút thì gần như không có tin mới mà tốn pin, tốn hạn mức. \\ \hline
+Danh mục phim & 6 giờ & 24 giờ & Kho phim giấy phép mở hiếm khi đổi; app kiểm tra 6 giờ một lần để kịp nhận khi nhóm sửa link phim hỏng (như bản 1.1.1). \\ \hline
+Tóm tắt AI & Không hết hạn; giữ 120 tóm tắt mới nhất & 24 giờ & Nội dung một bài không đổi; lưu trên máy để đọc lại offline (tóm tắt trích câu offline sẽ được thay bằng bản AI khi có mạng), lưu trên máy chủ để nhiều người đọc cùng bài chỉ tốn một lần gọi Gemini. \\ \hline
+Tin lưu đệm & Giữ 220 tin mới nhất & -- & Giới hạn dung lượng tệp \code{feed-cache.json}; lịch sử đọc giữ 200 mục. \\ \hline
+\end{tabular}
+\end{table}
+Kéo xuống để làm mới (\code{refresh(force = true)}) bỏ qua ngưỡng này. Giá trị lấy từ hằng \code{REFRESH_TTL_MS}, \code{MAX_CACHED_SUMMARIES}, \code{MAX_CACHED_FEED} trong \code{WaveNewsRepository}, \code{WaveNewsStore}, \code{WaveMovieRepository}, và cấu hình lưu đệm của \code{wave-api}.
+
+\textbf{Hành vi banner ``Đang offline'' hiện tại:} \code{NetworkMonitor} theo dõi mạng qua \code{registerDefaultNetworkCallback}. Trong một lần thử trên máy ảo (khi đang build app), nhóm thấy một lần banner chưa hiện ngay nếu đang mở app rồi mới tắt mạng. Khi chạy đủ 25 ca trên máy ảo Pixel 8 (API 37) cùng ngày, lỗi này không tái hiện: TC-05 đạt cả khi mở app lúc đã mất mạng và khi mất mạng lúc app đang mở (banner hiện ngay ở tab Phim và Tin tức). Tuy nhiên khi chạy lại trên v1.2.1 (12/12/2026), bật chế độ máy bay lúc app đang mở thì 8/11 lần app vẫn coi như còn mạng và báo lỗi chung, trong đó 4 lần ghi nhận không có banner; tắt hẳn app rồi mở lại thì đúng. Khả năng cao hàm \code{onLost} hỏi lại \code{activeNetwork} khi hệ thống chưa cập nhật xong; lỗi này chưa sửa.
+
+\subsection{Xử lý tình huống lỗi}
+\label{sec:tinh-huong}
+Mỗi dòng ứng với một câu hỏi tình huống và có ca kiểm thử tương ứng ở Chương~\ref{sec:kiem-thu}.
+
+{\small
+\begin{longtable}{|P{3.6cm}|P{8.2cm}|P{1.6cm}|}
+\caption{Các tình huống lỗi và cách xử lý}\label{tab:loi}\\
+\hline
+\textbf{Tình huống} & \textbf{Cách xử lý} & \textbf{Kiểm thử} \\ \hline
+\endfirsthead
+\hline
+\textbf{Tình huống} & \textbf{Cách xử lý} & \textbf{Kiểm thử} \\ \hline
+\endhead
+Mất mạng khi đọc tin & Hiện tin đã lưu đệm, banner ``Đang offline'' và thời điểm cập nhật; WorkManager tự tải lại khi có mạng. & TC-05 \\ \hline
+Mất mạng khi đang xem phim trực tuyến & Báo ``Phát video bị gián đoạn\ldots'', lưu vị trí xem, gợi ý xem bản đã tải. & TC-08 \\ \hline
+Mất mạng khi nghe nhạc & Nhạc trên máy và bài trong bộ đệm âm thanh vẫn phát; bài trực tuyến báo ``Cần kết nối mạng để phát nhạc trực tuyến.'' (có từ v1.2.1; chỉ đúng khi mở app lúc đã mất mạng, nếu mất mạng lúc app đang mở thì 3/5 lần tìm nhạc báo ``The search was interrupted.'', xem TC-03). & TC-03 \\ \hline
+\code{wave-api} bị chặn hoặc ngừng hoạt động & Tin tức chuyển sang đọc RSS trực tiếp từ các báo; danh mục phim dùng bản lưu đệm hoặc bản có sẵn trong APK; tóm tắt dùng bộ trích câu. & TC-09 \\ \hline
+Gemini lỗi hoặc vượt giới hạn gọi & Dùng tóm tắt trích câu trên máy, nhãn ``Tóm tắt nhanh (offline)''. & TC-10 \\ \hline
+YouTube từ chối luồng nhạc & Thử nguồn luồng khác; nếu vẫn lỗi thì bỏ qua bài kèm lý do (bản quyền, vùng miền, bị gỡ\ldots). & TC-11 \\ \hline
+Spotify đổi giao thức & Thư viện Spotify tạm không tải được; nhạc vẫn phát qua YouTube Music. & -- \\ \hline
+Một nguồn RSS ngừng hoạt động & Các nguồn còn lại vẫn hiện; tin trùng được lọc theo mã bài. & -- \\ \hline
+Người dùng từ chối quyền truy cập tệp & Tab Thư viện > Trên máy hiện thẻ ``Truy cập nhạc trên điện thoại'' với nút ``Cho phép'' để xin lại quyền (\code{READ_MEDIA_AUDIO} từ Android 13, \code{READ_EXTERNAL_STORAGE} ở bản cũ hơn); các phần khác vẫn dùng bình thường. & TC-13 \\ \hline
+Tệp nhạc bị hỏng & Bỏ qua bài, phát bài kế tiếp. & -- \\ \hline
+Có cuộc gọi đến khi đang phát & Media3 nhận mất audio focus, tạm dừng; tiếp tục sau cuộc gọi. & TC-14 \\ \hline
+Rút tai nghe & Tạm dừng phát để không phát ra loa ngoài. & TC-14 \\ \hline
+Hết bộ nhớ khi tải phim & Hiện tại lỗi ghi tệp được coi như lỗi mạng: tác vụ về ``Đang chờ'' và thử lại, chưa báo riêng ``hết bộ nhớ''. Hướng sửa: kiểm tra dung lượng trống trước khi tải và báo lỗi rõ. & TC-15 \\ \hline
+App bị tắt khi đang ghi dữ liệu & Ghi qua tệp tạm rồi đổi tên nên tệp cũ không bị hỏng. & Kiểm thử đơn vị \\ \hline
+Tạo phụ đề hoặc lời bài hát khi offline & Phụ đề đã tạo trước đó vẫn hiện; đoạn mới cần báo ``Cần kết nối mạng để sử dụng Whisper AI.''. Ở v1.2.0 trình phát phim báo ``Không thể nhận diện âm thanh lúc này\ldots'' vì chưa đổi mã lỗi \code{offline} thành câu báo cần mạng; đã sửa ở v1.2.1, nhưng chỉ đúng khi mở app lúc đã mất mạng; nếu mất mạng lúc app đang mở thì 5/6 lần vẫn báo câu cũ (TC-26). & TC-26 \\ \hline
+Whisper vượt giới hạn gọi & Báo ``Whisper AI đang bận, vui lòng thử lại sau 1 phút.''; không làm hỏng phụ đề, lời đã có. Phần này chưa được thử trên máy. & TC-27 \\ \hline
+Bài không có lời hát rõ (nhạc không lời) & Báo ``Không phát hiện giọng hát hoặc lời thoại rõ ràng trong bản này.''. Ở v1.2.0 Whisper sinh câu bịa (ví dụ ``Thank you.'') nên app hiện lời giả thay vì câu báo này; v1.2.1 bỏ các câu bịa đã biết và coi bản chỉ còn câu bịa là không có giọng hát. Chạy lại trên v1.2.1, 2/3 bản không lời vẫn hiện lời bịa. & TC-27 \\ \hline
+Nguồn báo tuỳ chỉnh không có RSS hoặc là địa chỉ nội bộ & Báo không tìm thấy nguồn hoặc địa chỉ không hợp lệ; máy chủ chặn địa chỉ \code{localhost}, \code{.local}, \code{.internal}, giới hạn 3 lần chuyển hướng, 1,5 MB và 5 giây mỗi lần đọc. & TC-28 \\ \hline
+\end{longtable}
+}
+
+\subsection{Bảo mật và quyền riêng tư}
+\begin{itemize}
+  \item \textbf{Không có khoá bí mật trong APK:} khoá Gemini và TMDB chỉ lưu trong biến bí mật của Cloudflare Workers. Ai giải nén APK cũng không lấy được khoá.
+  \item \textbf{Chỉ dùng HTTPS:} khi build, địa chỉ \code{wave-api} bắt buộc bắt đầu bằng \code{https://} (trừ \code{localhost} lúc phát triển); build sẽ dừng nếu sai.
+  \item \textbf{Giới hạn tần suất:} \code{wave-api} cho phép tối đa 20 yêu cầu tóm tắt và 24 yêu cầu Whisper mỗi phút cho mỗi địa chỉ IP, chống lạm dụng làm tốn hạn mức.
+  \item \textbf{Chống SSRF:} khi đọc hộ nguồn báo tuỳ chỉnh, máy chủ từ chối địa chỉ nội bộ, giới hạn số lần chuyển hướng, dung lượng và thời gian đọc, để không ai dùng \code{wave-api} gọi vào mạng nội bộ.
+  \item \textbf{Dữ liệu cá nhân ở lại trên máy:} lịch sử nghe, xem, đọc và gợi ý ``Dành cho bạn'' đều tính trên máy. Máy chủ chỉ nhận: tiêu đề và đoạn mở đầu bài báo cần tóm tắt; địa chỉ nguồn báo người dùng thêm; và \textbf{đoạn âm thanh} (tối đa khoảng 3 MB mỗi đoạn) khi người dùng bật phụ đề hoặc tạo lời bằng Whisper. Âm thanh không được lưu trên máy chủ, chỉ kết quả chữ được lưu đệm 24 giờ (phụ đề) hoặc lâu dài (lời bài hát dùng chung). Đây là thay đổi so với thiết kế ban đầu là chạy Whisper trên máy; lý do ở Bảng~\ref{tab:quyet-dinh}.
+  \item \textbf{Quyền kiểm soát của người dùng:} mỗi tính năng AI có công tắc riêng; xoá toàn bộ lịch sử trong một thao tác.
+\end{itemize}
+
+% Bảng dưới lấy từ báo cáo bao-cao
+Bảng~\ref{tab:du-lieu-di-dau} phân định dữ liệu nào ở lại trên máy, dữ liệu nào gửi ra mạng; Bảng~\ref{tab:moi-de-doa} là mô hình mối đe doạ và biện pháp đã cài trong mã nguồn.
+\begin{table}[H]
+  \centering
+  \caption{Phân định rõ dữ liệu lưu trên máy và dữ liệu gửi ra mạng}
+  \label{tab:du-lieu-di-dau}
+  \small\begin{tabularx}{\textwidth}{|L{3.6cm}|L{2.7cm}|Y|}
+    \hline
+    \textbf{Loại dữ liệu} & \textbf{Nơi xử lý / lưu} & \textbf{Ghi chú quyền riêng tư} \\
+    \hline
+    Lịch sử nghe nhạc, vị trí xem phim, lịch sử đọc báo, từ khoá tìm kiếm & 100\% trên máy & Không bao giờ gửi lên \texttt{wave-api}; xoá sạch toàn bộ bằng 1 thao tác xác nhận ở mục \emph{Cá nhân}. \\ \hline
+    Điểm gợi ý \emph{``Dành cho bạn''} & 100\% trên máy & Tính toán thuần cục bộ trong \texttt{WaveRecommendationEngine}. \\ \hline
+    Tệp nhạc lưu cục bộ trên điện thoại & 100\% trên máy (trừ khi bật Whisper) & Mã bài cục bộ bị chặn bởi biểu thức chính quy \texttt{isShareableOnlineTrackId}, không bao giờ tra cứu hay tải lời lên kho chia sẻ. \\ \hline
+    Tiêu đề và mô tả ngắn bài báo & \texttt{wave-api} $\rightarrow$ Gemini & Chỉ gửi khi công tắc \emph{Tóm tắt tin bằng AI} đang bật; không đính kèm định danh người dùng. \\ \hline
+    Đoạn âm thanh 45s / 90s & \texttt{wave-api} $\rightarrow$ Workers AI & Chỉ gửi khi người dùng chủ động bật phụ đề AI hoặc bấm \emph{Tạo lời bằng Whisper AI}; tệp tạm trên máy bị xoá ngay trong khối \texttt{finally}. \\
+    \hline
+  \end{tabularx}
+\end{table}
+\begin{table}[H]
+  \centering
+  \caption{Mô hình mối đe doạ và biện pháp bảo vệ trong Wave v1.2.1}
+  \label{tab:moi-de-doa}
+  \small\begin{tabularx}{\textwidth}{|L{3.5cm}|L{4.4cm}|Y|}
+    \hline
+    \textbf{Mối đe doạ} & \textbf{Bề mặt tấn công} & \textbf{Biện pháp phòng vệ đã cài đặt} \\
+    \hline
+    Dịch ngược APK lấy khoá Gemini / TMDB & Gói cài đặt \texttt{.apk} phát hành công khai & Toàn bộ khoá bí mật nằm trên Cloudflare Secrets; APK chỉ chứa URL HTTPS của \texttt{wave-api}. \\ \hline
+    Tấn công SSRF qua tính năng thêm nguồn báo & \texttt{/api/news/discover} và \texttt{/api/news/feed} & Lớp \texttt{ssrf.ts} chỉ cho phép HTTP/HTTPS cổng chuẩn (80/443), chặn \texttt{localhost}, hậu tố nội bộ (\texttt{.local}, \texttt{.internal}), toàn bộ dải IPv4 riêng (RFC 1918, loopback \texttt{127.0.0.0/8}, link-local/metadata \texttt{169.254.0.0/16}), IPv6 nội bộ (\texttt{::1}, \texttt{fc00::/7}, \texttt{fe80::/10}) và kiểm tra lại mọi bước chuyển hướng 3xx. \\ \hline
+    Lạm dụng hạn ngạch AI (DoS chi phí) & \texttt{/api/ai/summarize}, \texttt{/api/ai/whisper} & Giới hạn tần suất theo IP (\texttt{IpRateLimiter}: 20 và 24 lượt/phút), kiểm tra kích thước gói (8 KB JSON; 3,2 MB audio), đệm biên 24 giờ và kho SQLite chia sẻ tránh tính toán lại. \\ \hline
+    Bơm nội dung rác vào kho lời chia sẻ & \texttt{POST /api/ai/lyrics} & Kiểm tra định dạng mã bài trực tuyến (\texttt{ytm:track:} hoặc \texttt{spotify:track:}), yêu cầu dấu nhận diện đầu tệp Whisper hợp lệ, giới hạn dung lượng và không cho phép ghi đè tuỳ tiện bản ghi đã tồn tại. \\ \hline
+    Nghe lén kết nối mạng công cộng & Lưu lượng giữa app và \texttt{wave-api} & Bắt buộc giao thức \texttt{https://} ở cả bước cấu hình Gradle lẫn \texttt{WaveApiClient.isAllowedProxyUrl}. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Giấy phép và đạo đức}
+\begin{itemize}
+  \item \textbf{Mã nguồn:} \appname{} xây dựng trên Melo theo giấy phép GPL-3.0~\cite{gpl}, nên mã nguồn của \appname{} cũng phải công khai theo GPL-3.0 và ghi công Melo.
+  \item \textbf{Phim:} chỉ dùng phim có giấy phép mở (Blender Open Movies~\cite{blender} theo CC BY, Internet Archive~\cite{archive} thuộc phạm vi công cộng); trang chi tiết luôn hiện mục ``Bản quyền \& nguồn''.
+  \item \textbf{Tin tức:} chỉ dùng RSS chính thức do báo công bố, không cào trang web; luôn ghi tên báo và dẫn link bài gốc.
+  \item \textbf{AI:} nội dung AI có nhãn ``Tạo bởi AI'' để người đọc biết có thể sai lệch; AI chỉ tóm tắt phần mở đầu do báo công khai trong RSS.
+  \item \textbf{Nhạc:} \appname{} là ứng dụng khách không chính thức của YouTube Music và Spotify, không liên kết với hai công ty này. Đây là rủi ro pháp lý được nêu ở Mục~\ref{sec:rui-ro}.
+  \item \textbf{Font:} Be Vietnam Pro~\cite{bevietnam} dùng giấy phép SIL Open Font License, được phép đóng gói vào app.
+\end{itemize}
+
+\subsection{Các quyết định kiến trúc}
+{\small
+\begin{longtable}{|P{2.8cm}|P{3.0cm}|P{7.6cm}|}
+\caption{Các quyết định kiến trúc}\label{tab:quyet-dinh}\\
+\hline
+\textbf{Quyết định} & \textbf{Phương án khác} & \textbf{Lý do chọn} \\ \hline
+\endfirsthead
+\hline
+\textbf{Quyết định} & \textbf{Phương án khác} & \textbf{Lý do chọn} \\ \hline
+\endhead
+Offline-first & Online-first & Người dùng mục tiêu hay mất sóng khi di chuyển; app vẫn có nội dung thay vì màn hình lỗi. Đổi lại phải quản lý bộ nhớ đệm và đồng bộ. \\ \hline
+Dựng trên Melo & Dựng trên Auxio (phương án ban đầu), hoặc viết từ đầu & Melo đã có sẵn phát nhạc trực tuyến từ YouTube Music, thư viện Spotify, giao diện Compose hiện đại; Auxio chỉ phát nhạc trên máy. Nhóm tập trung thời gian cho Phim, Tin tức, AI. \\ \hline
+Máy chủ trung gian \code{wave-api} & App gọi thẳng Gemini, TMDB & Giữ khoá bí mật ngoài APK; lưu đệm chung cho mọi người dùng; giới hạn tần suất; đổi nguồn dữ liệu mà không cần phát hành lại app. \\ \hline
+Cloudflare Workers & Máy chủ riêng (VPS) & Gói miễn phí đủ dùng, không phải quản trị máy chủ, chạy gần người dùng. \\ \hline
+Tệp JSON & Cơ sở dữ liệu Room (SQLite) & Dữ liệu Phim/Tin nhỏ (vài trăm bản ghi), đọc ghi cả khối, không cần truy vấn phức tạp; ít mã hơn, dễ kiểm thử. Khi dữ liệu lớn hơn sẽ cân nhắc chuyển sang Room. \\ \hline
+Gemini kèm tóm tắt trích câu & Chỉ dùng AI & Tính năng vẫn hoạt động khi mất mạng hoặc khi AI lỗi. \\ \hline
+Whisper chạy trên máy chủ (Workers AI) & Chạy Whisper ngay trên điện thoại & Mô hình \code{large-v3-turbo} quá nặng cho máy tầm trung; bản nhỏ chạy được trên máy thì nhận diện tiếng Việt kém. Đổi lại âm thanh phải gửi lên máy chủ, nên cả hai tính năng mặc định tắt. Dòng mô tả trong Cá nhân nên nói rõ âm thanh được gửi lên máy chủ. \\ \hline
+Cắt âm thanh thành đoạn (phim 45 giây, nhạc 90 giây, tối đa 7 đoạn) & Gửi cả bài hoặc cả phim & Mỗi yêu cầu nhỏ hơn giới hạn của Workers AI (khoảng 3,5 MB); phụ đề hiện dần trong lúc xem thay vì chờ cả phim. \\ \hline
+Lời bài hát dùng chung trên máy chủ & Mỗi máy tự tạo lời & Tiết kiệm hạn mức Whisper; bài phổ biến chỉ cần tạo một lần. \\ \hline
+Phim giấy phép mở & Lấy phim từ các trang không rõ bản quyền & Hợp pháp, an toàn khi nộp và trình bày. \\ \hline
+Không bắt buộc đăng nhập & Bắt buộc tài khoản & Giảm rào cản dùng thử; không phải lưu dữ liệu cá nhân trên máy chủ. \\ \hline
+\end{longtable}
+}

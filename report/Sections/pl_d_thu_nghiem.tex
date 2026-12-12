@@ -1,0 +1,55 @@
+\section{Kịch bản thử nghiệm người dùng}
+\label{sec:pl-thu-nghiem}
+
+\subsection{Chuẩn bị}
+\begin{itemize}
+  \item Một điện thoại cài sẵn \appname{} v1.2.0, đã có vài phim đang xem dở và tin đã tải.
+  \item Người hướng dẫn đọc từng nhiệm vụ, không gợi ý cách làm; người ghi chép đếm số lần chạm, bấm giờ, ghi chỗ người dùng bị vấp.
+  \item Người tham gia được khuyến khích nói to suy nghĩ khi thao tác.
+  \item Trước khi bắt đầu, đọc cho người tham gia: mục đích là thử app chứ không phải thử người dùng; buổi thử mất khoảng 15 phút; không ghi tên, chỉ ghi mã P1, P2\ldots; có thể dừng bất cứ lúc nào.
+  \item Mỗi buổi gồm: 2 phút giới thiệu, khoảng 8 phút làm 5 nhiệm vụ, 3 phút trả lời SUS, 2 phút hỏi thêm (``Chỗ nào làm bạn lúng túng nhất?'').
+\end{itemize}
+
+\subsection{Nhiệm vụ}
+\begin{enumerate}
+  \item[N1.] ``Hãy phát một bài hát bất kỳ.''
+  \item[N2.] ``Hãy xem tiếp bộ phim bạn đang xem dở.''
+  \item[N3.] ``Hãy đọc tóm tắt một bài báo công nghệ.''
+  \item[N4.] ``Hãy lưu một bài báo rồi đọc lại khi tắt mạng.''
+  \item[N5.] ``Hãy chuyển app sang giao diện tối.''
+\end{enumerate}
+
+\subsection{Bảng hỏi SUS}
+Người tham gia chấm từ 1 (rất không đồng ý) đến 5 (rất đồng ý):
+\begin{enumerate}
+  \item Tôi nghĩ tôi sẽ muốn dùng ứng dụng này thường xuyên.
+  \item Tôi thấy ứng dụng phức tạp không cần thiết.
+  \item Tôi thấy ứng dụng dễ dùng.
+  \item Tôi nghĩ tôi cần người hỗ trợ kỹ thuật để dùng được ứng dụng này.
+  \item Tôi thấy các chức năng được kết hợp tốt với nhau.
+  \item Tôi thấy ứng dụng có quá nhiều chỗ không nhất quán.
+  \item Tôi nghĩ hầu hết mọi người sẽ học dùng ứng dụng này rất nhanh.
+  \item Tôi thấy ứng dụng rất rườm rà khi dùng.
+  \item Tôi cảm thấy tự tin khi dùng ứng dụng.
+  \item Tôi cần học nhiều thứ trước khi dùng được ứng dụng này.
+\end{enumerate}
+\textbf{Cách tính điểm:} câu lẻ lấy (điểm $-$ 1), câu chẵn lấy (5 $-$ điểm); cộng lại rồi nhân 2,5 để được thang 0--100 \cite{sus}.
+
+\subsection{Phiếu ghi chép cho mỗi người tham gia}
+Mỗi nhiệm vụ ghi một dòng. ``Hoàn thành'' ghi \emph{Có} nếu người tham gia tự làm xong, \emph{Gợi ý} nếu cần nhắc, \emph{Không} nếu bỏ cuộc hoặc quá 2 phút.
+\begin{table}[H]
+\centering
+\caption{Phiếu ghi chép thử nghiệm người dùng (mẫu)}
+\label{tab:phieu-ghi}
+\small
+\begin{tabular}{|P{1.0cm}|P{2.0cm}|P{1.6cm}|P{1.8cm}|P{6.0cm}|}
+\hline
+\textbf{Mã} & \textbf{Hoàn thành} & \textbf{Số chạm} & \textbf{Thời gian (giây)} & \textbf{Chỗ vấp, câu nói đáng chú ý} \\ \hline
+N1 & & & & \\ \hline
+N2 & & & & \\ \hline
+N3 & & & & \\ \hline
+N4 & & & & \\ \hline
+N5 & & & & \\ \hline
+\end{tabular}
+\end{table}
+\textbf{Tổng hợp:} điểm SUS của từng người tính theo công thức trên, rồi lấy trung bình; với 5--8 người nên báo cáo cả điểm thấp nhất, cao nhất. Tỉ lệ hoàn thành mỗi nhiệm vụ bằng số người ghi \emph{Có} chia cho số người tham gia.

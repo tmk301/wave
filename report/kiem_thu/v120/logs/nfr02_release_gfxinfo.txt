@@ -1,0 +1,12 @@
+﻿Total frames rendered: 980
+Janky frames: 492 (50.20%)
+Janky frames (legacy): 978 (99.80%)
+50th percentile: 44ms
+90th percentile: 57ms
+95th percentile: 65ms
+99th percentile: 117ms
+Number Missed Vsync: 31
+Number High input latency: 966
+Number Slow UI thread: 443
+Number Slow bitmap uploads: 2
+Number Slow issue draw commands: 482

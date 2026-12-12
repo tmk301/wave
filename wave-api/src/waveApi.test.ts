@@ -92,6 +92,19 @@ describe("feed dates and HTML entities", () => {
     assert.equal(items[0].description, "Công an tỉnh phát thông báo \u2013 xong.");
     assert.equal(items[0].imageUrl, "https://images2.thanhnien.vn/a.jpg");
     assert.equal(items[0].publishedAtMs, Date.UTC(2026, 11, 11, 14, 21, 0));
+
+    // Non-CDATA entity-escaped HTML in standard RSS/Atom feeds must extract images and strip tags cleanly.
+    const nonCdata = parseRssItems(
+      `<rss><channel><item>
+        <title>Tin &amp;aacute; mới</title>
+        <description>&lt;p&gt;&lt;img src=&quot;https://images2.thanhnien.vn/b.jpg&quot;&gt; Tin mới &amp;aacute;&lt;/p&gt;</description>
+        <link>https://thanhnien.vn/b.htm</link>
+        <pubDate>Fri, 11 Dec 26 21:21:00 +0700</pubDate></item></channel></rss>`,
+      { sourceId: "thanhnien", sourceName: "Thanh Niên", topic: "thoi-su", url: "https://thanhnien.vn/rss/thoi-su.rss" },
+    );
+    assert.equal(nonCdata[0].imageUrl, "https://images2.thanhnien.vn/b.jpg");
+    assert.equal(nonCdata[0].description, "Tin mới á");
+    assert.ok(!nonCdata[0].description.includes("<p>"));
   });
 });
 
@@ -312,6 +325,30 @@ describe("Whisper AI endpoint & segment normalization", () => {
     assert.equal(segments[0].startMs, 46_000);
     assert.equal(segments[0].endMs, 48_500);
     assert.equal(segments[0].text, "Hello everyone");
+
+    // Do not resurrect top-level `text` when all returned `segments` were filtered out.
+    const allFiltered = normalizeWhisperSegments(
+      {
+        text: "silence noise Thank you for watching!",
+        segments: [
+          { start: 0.0, end: 2.0, text: "silence noise", no_speech_prob: 0.95 },
+          { start: 2.0, end: 4.0, text: "Thank you for watching!", no_speech_prob: 0.1 },
+        ],
+      },
+      0,
+      "lyrics",
+    );
+    assert.deepEqual(allFiltered, []);
+
+    // Top-level `text` fallback still works when model omits `segments`.
+    const textOnly = normalizeWhisperSegments(
+      { text: "Real fallback speech", segments: [] },
+      10,
+      "subtitle",
+    );
+    assert.equal(textOnly.length, 1);
+    assert.equal(textOnly[0].startMs, 10_000);
+    assert.equal(textOnly[0].text, "Real fallback speech");
   });
 
   it("handles POST /api/ai/whisper with mocked Workers AI + Gemini translation and enforces rate/size limits", async () => {

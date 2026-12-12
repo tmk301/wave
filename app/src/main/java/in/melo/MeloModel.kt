@@ -1356,7 +1356,7 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
                 if (!refresh || !online.value) return@launch
             }
             if (!online.value) {
-                if (stored == null) mutableDetails.update { it + (item.id to DetailUi(error = str(`in`.melo.R.string.spotify_link_unavailable))) }
+                if (stored == null) mutableDetails.update { it + (item.id to DetailUi(error = str(`in`.melo.R.string.wave_online_music_needs_network))) }
                 return@launch
             }
             try {
@@ -3005,11 +3005,12 @@ class MeloModel(private val app: Application) : AndroidViewModel(app) {
         player.close()
     }
     /** [service] names where a plain network failure happened, so a YouTube Music page never blames Spotify. */
-    private fun readable(failure: Exception, service: String = "Spotify"): String = when (failure) {
-        is SpotifyFailure -> failure.message ?: "Spotify is unavailable. Try again."
-        is YouTubeFailure -> failure.message ?: "YouTube Music is unavailable. Try again."
-        is InvalidProtocolBufferException -> "The Spotify response could not be read."
-        is IOException -> "The connection to $service was interrupted. Try again."
+    private fun readable(failure: Exception, service: String = "Spotify"): String = when {
+        !online.value && failure is IOException -> str(`in`.melo.R.string.wave_online_music_needs_network)
+        failure is SpotifyFailure -> failure.message ?: "Spotify is unavailable. Try again."
+        failure is YouTubeFailure -> failure.message ?: "YouTube Music is unavailable. Try again."
+        failure is InvalidProtocolBufferException -> "The Spotify response could not be read."
+        failure is IOException -> "The connection to $service was interrupted. Try again."
         else -> "This operation could not be completed. Try again."
     }
     /** Tracks to add to a playlist, from one source; nothing is kept in the search history. */

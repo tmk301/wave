@@ -69,14 +69,8 @@ class WaveMovieRepository internal constructor(
      * The bundled seed's durations are measured from the files we stream, while the server may pass TMDB's
      * runtime, rounded to minutes and sometimes of another cut (Big Buck Bunny: 8:00 instead of 9:56).
      */
-    private fun withSeedDurations(movies: List<WaveMovie>): List<WaveMovie> {
-        val seedDurations = runCatching { seedLoader() }.getOrDefault(emptyList())
-            .associate { it.id to it.durationSec }
-        return movies.map { movie ->
-            val seeded = seedDurations[movie.id]
-            if (seeded != null && seeded > 0 && seeded != movie.durationSec) movie.copy(durationSec = seeded) else movie
-        }
-    }
+    private fun withSeedDurations(movies: List<WaveMovie>): List<WaveMovie> =
+        WaveMovieStore.withSeedDurations(movies, runCatching { seedLoader() }.getOrDefault(emptyList()))
 
     fun saveProgress(movieId: String, positionMs: Long, durationMs: Long) {
         ensureLoaded()

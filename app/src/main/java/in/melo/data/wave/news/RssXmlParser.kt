@@ -66,11 +66,16 @@ object RssXmlParser {
         "EEE, dd MMM yy HH:mm:ss Z",
         "EEE, d MMM yy HH:mm:ss Z",
         "EEE, dd MMM yy HH:mm:ss zzz",
+        "EEE, d MMM yy HH:mm:ss zzz",
         "yyyy-MM-dd'T'HH:mm:ssXXX",
         "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
+        "yyyy-MM-dd'T'HH:mm:ssZ",
         "yyyy-MM-dd'T'HH:mm:ss'Z'",
         "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'",
     )
+
+    private val explicitZoneSuffix = Regex("(?:[Zz]|[+-]\\d{2}:?\\d{2}|\\b(?:GMT|UTC)\\b)\\s*$")
+    private val isoSpaceSeparator = Regex("^(\\d{4}-\\d{2}-\\d{2}) ")
 
     /**
      * Dates written without a zone, such as Tuổi Trẻ's "12/11/2026 6:57:00 PM". The outlets are Vietnamese,
@@ -258,20 +263,29 @@ object RssXmlParser {
             ?.let { if (it.startsWith("http://")) "https://${it.removePrefix("http://")}" else it }
 
     internal fun parseDateMs(raw: String): Long? {
-        if (raw.isBlank()) return null
+        val text = raw.trim()
+        if (text.isEmpty()) return null
+        val isoOffset = runCatching {
+            java.time.OffsetDateTime.parse(text.replaceFirst(isoSpaceSeparator, "$1T"))
+                .toInstant()
+                .toEpochMilli()
+        }.getOrNull()
+        if (isoOffset != null) return isoOffset
         for (pattern in dateFormats) {
             val parsed = runCatching {
                 SimpleDateFormat(pattern, Locale.US).apply {
                     if (pattern.endsWith("'Z'")) timeZone = TimeZone.getTimeZone("UTC")
-                }.parse(raw)?.time
+                }.parse(text)?.time
             }.getOrNull()
             if (parsed != null) return parsed
         }
-        for (pattern in localDateFormats) {
-            val parsed = runCatching {
-                SimpleDateFormat(pattern, Locale.US).apply { timeZone = vietnamTimeZone }.parse(raw)?.time
-            }.getOrNull()
-            if (parsed != null) return parsed
+        if (!explicitZoneSuffix.containsMatchIn(text)) {
+            for (pattern in localDateFormats) {
+                val parsed = runCatching {
+                    SimpleDateFormat(pattern, Locale.US).apply { timeZone = vietnamTimeZone }.parse(text)?.time
+                }.getOrNull()
+                if (parsed != null) return parsed
+            }
         }
         return null
     }

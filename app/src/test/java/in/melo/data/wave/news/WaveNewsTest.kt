@@ -64,6 +64,8 @@ class WaveNewsTest {
         assertEquals(expected, RssXmlParser.parseDateMs("Fri, 11 Dec 2026 21:28:26 +0700"))
         assertEquals(expected, RssXmlParser.parseDateMs("2026-12-11T21:28:26+07:00"))
         assertEquals(expected, RssXmlParser.parseDateMs("2026-12-11T14:28:26Z"))
+        assertEquals(expected + 500L, RssXmlParser.parseDateMs("2026-12-11T14:28:26.500000Z"))
+        assertEquals(expected, RssXmlParser.parseDateMs("2026-12-11 14:28:26Z"))
     }
 
     @Test fun htmlEntitiesInThanhNienFeedAndProxyArticlesAreDecoded() {

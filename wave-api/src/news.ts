@@ -124,16 +124,13 @@ export function parseFeedDateMs(raw: string): number | null {
   return Number.isFinite(parsed) ? parsed : null;
 }
 
-function unwrapCdata(raw: string): string {
-  const match = raw.match(/^<!\[CDATA\[([\s\S]*?)\]\]>$/);
-  return match ? match[1] : raw;
-}
-
 function extractTag(block: string, tag: string): string {
   const re = new RegExp(`<${tag}(?:\\s[^>]*)?>([\\s\\S]*?)<\\/${tag}>`, "i");
   const match = block.match(re);
   if (!match) return "";
-  return unwrapCdata(match[1].trim()).trim();
+  const inner = match[1].trim();
+  const cdata = inner.match(/^<!\[CDATA\[([\s\S]*?)\]\]>$/);
+  return cdata ? cdata[1].trim() : decodeHtmlEntities(inner, 1).trim();
 }
 
 function normalizeImageUrl(raw: string | undefined): string | undefined {

@@ -52,8 +52,15 @@ class WaveMovieStore(private val rootDir: File) {
             cachedCatalog.schemaVersion >= CATALOG_SCHEMA_VERSION &&
             cachedCatalog.movies.none { LEGACY_BROKEN_HOST in it.streamUrl }
         if (validCache) {
-            mutableMovies.value = cachedCatalog!!.movies
+            val reconciled = withSeedDurations(
+                cachedCatalog!!.movies,
+                runCatching { seedMovies() }.getOrDefault(emptyList()),
+            )
+            mutableMovies.value = reconciled
             mutableLastUpdatedMs.value = cachedCatalog.updatedAtMs
+            if (reconciled != cachedCatalog.movies) {
+                writeJson(catalogFile, cachedCatalog.copy(movies = reconciled))
+            }
         } else {
             val seed = seedMovies()
             mutableMovies.value = seed
@@ -191,6 +198,15 @@ class WaveMovieStore(private val rootDir: File) {
     companion object {
         internal const val CATALOG_SCHEMA_VERSION = 2
         private const val LEGACY_BROKEN_HOST = "gtv-videos-bucket"
+
+        internal fun withSeedDurations(movies: List<WaveMovie>, seedMovies: List<WaveMovie>): List<WaveMovie> {
+            if (movies.isEmpty() || seedMovies.isEmpty()) return movies
+            val seedDurations = seedMovies.associate { it.id to it.durationSec }
+            return movies.map { movie ->
+                val seeded = seedDurations[movie.id]
+                if (seeded != null && seeded > 0 && seeded != movie.durationSec) movie.copy(durationSec = seeded) else movie
+            }
+        }
 
         internal val JSON = Json {
             ignoreUnknownKeys = true

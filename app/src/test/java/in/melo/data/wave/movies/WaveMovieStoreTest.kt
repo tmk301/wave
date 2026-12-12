@@ -100,6 +100,27 @@ class WaveMovieStoreTest {
         }
     }
 
+    @Test fun cachedCatalogFromBeforeTheFixRestoresSeedDurationOnLoad() {
+        val dir = Files.createTempDirectory("wave-movie-cached-duration").toFile()
+        try {
+            val staleCached = listOf(
+                sampleMovies.first().copy(durationSec = 480),
+                WaveMovie(id = "m9", title = "Other", durationSec = 300, streamUrl = "https://example.test/o.mp4"),
+            )
+            WaveMovieStore(dir).saveCatalog(staleCached, updatedAtMs = 123_456L)
+
+            val seed = sampleMovies.map { if (it.id == "m1") it.copy(durationSec = 596) else it }
+            val reloaded = WaveMovieStore(dir)
+            reloaded.ensureLoaded { seed }
+
+            assertEquals(596, reloaded.movies.value.first { it.id == "m1" }.durationSec)
+            assertEquals(300, reloaded.movies.value.first { it.id == "m9" }.durationSec)
+            assertEquals(123_456L, reloaded.lastUpdatedMs.value)
+        } finally {
+            dir.deleteRecursively()
+        }
+    }
+
     @Test fun legacySchemaCatalogCacheIsUpgradedToSeedWhileKeepingProgress() {
         val dir = Files.createTempDirectory("wave-movie-upgrade").toFile()
         try {

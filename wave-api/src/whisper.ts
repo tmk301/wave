@@ -68,7 +68,7 @@ const HALLUCINATION_PATTERNS = [
   /^please subscribe\.?!*$/i,
   /^subtitles by\b/i,
   /^amara\.org\b/i,
-  /^cảm ơn (các bạn )?đã (xem|theo dõi)/i,
+  /^cảm ơn (các bạn )?đã (xem|theo dõi|lắng nghe)/i,
   /^hãy đăng ký kênh/i,
   /^hẹn gặp lại các bạn trong (những|các) video/i,
 ];
@@ -216,7 +216,7 @@ export function normalizeWhisperSegments(
   }
 
   // Fallback if model returned only top-level `text` without `segments`
-  if (results.length === 0 && typeof rawOutput.text === "string" && rawOutput.text.trim().length > 0) {
+  if (rawSegments.length === 0 && typeof rawOutput.text === "string" && rawOutput.text.trim().length > 0) {
     const cleaned = rawOutput.text.replace(/\s+/g, " ").trim();
     if (!HALLUCINATION_PATTERNS.some((re) => re.test(cleaned))) {
       results.push({

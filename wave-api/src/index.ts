@@ -117,7 +117,7 @@ export async function handleRequest(
     const lang = (url.searchParams.get("lang") ?? "vi").slice(0, 10);
     const ttl = intEnv(env.MOVIES_CACHE_TTL_SEC, DEFAULT_MOVIES_TTL);
     const cache = getEdgeCache();
-    const cacheKey = new Request(`https://wave-api.internal/movies-v3?lang=${encodeURIComponent(lang)}`);
+    const cacheKey = new Request(`https://wave-api.internal/movies-v4?lang=${encodeURIComponent(lang)}`);
 
     if (cache) {
       const hit = await cache.match(cacheKey);
@@ -146,7 +146,7 @@ export async function handleRequest(
     const ttl = intEnv(env.NEWS_CACHE_TTL_SEC, DEFAULT_NEWS_TTL);
     const cache = getEdgeCache();
     const cacheKey = new Request(
-      `https://wave-api.internal/news?topic=${encodeURIComponent(topic)}&source=${encodeURIComponent(source)}&limit=${Number.isFinite(limit) ? limit : 60}`,
+      `https://wave-api.internal/news-v2?topic=${encodeURIComponent(topic)}&source=${encodeURIComponent(source)}&limit=${Number.isFinite(limit) ? limit : 60}`,
     );
 
     if (cache) {
@@ -212,7 +212,7 @@ export async function handleRequest(
 
     const cache = getEdgeCache();
     const cacheKey = new Request(
-      `https://wave-api.internal/news-custom-v1?url=${encodeURIComponent(rawUrl)}&sourceId=${encodeURIComponent(sourceId)}&name=${encodeURIComponent(sourceName)}&topic=${encodeURIComponent(topic)}&limit=${Number.isFinite(limit) ? limit : 15}`,
+      `https://wave-api.internal/news-custom-v2?url=${encodeURIComponent(rawUrl)}&sourceId=${encodeURIComponent(sourceId)}&name=${encodeURIComponent(sourceName)}&topic=${encodeURIComponent(topic)}&limit=${Number.isFinite(limit) ? limit : 15}`,
     );
     if (cache) {
       const hit = await cache.match(cacheKey);
@@ -347,7 +347,7 @@ export async function handleRequest(
     const ttl = intEnv(env.WHISPER_CACHE_TTL_SEC, DEFAULT_WHISPER_TTL);
     const cache = getEdgeCache();
     const cacheKey = new Request(
-      `https://wave-api.internal/ai-whisper-v1/${encodeURIComponent(parsed.mediaId)}/${parsed.chunkIndex}?mode=${encodeURIComponent(parsed.mode)}&lang=${encodeURIComponent(parsed.language ?? "auto")}&translateTo=${encodeURIComponent(parsed.translateTo ?? "")}`,
+      `https://wave-api.internal/ai-whisper-v2/${encodeURIComponent(parsed.mediaId)}/${parsed.chunkIndex}?mode=${encodeURIComponent(parsed.mode)}&lang=${encodeURIComponent(parsed.language ?? "auto")}&translateTo=${encodeURIComponent(parsed.translateTo ?? "")}`,
     );
 
     if (cache) {

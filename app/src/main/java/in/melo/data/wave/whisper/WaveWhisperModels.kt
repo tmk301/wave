@@ -86,10 +86,12 @@ object WhisperLrcFormatter {
     /** Sign-offs Whisper invents from video subtitles it was trained on; never song lyrics. */
     private val outroHallucinations = listOf(
         Regex("^h[eẹ]n g[aặ]p l[aạ]i c[aá]c b[aạ]n trong (nh[uữ]ng|c[aá]c) video"),
-        Regex("^c[aả]m [oơ]n c[aá]c b[aạ]n [dđ][aã] (xem|theo d[oõ]i|l[aắ]ng nghe)"),
+        Regex("^c[aả]m [oơ]n (c[aá]c b[aạ]n )?[dđ][aã] (xem|theo d[oõ]i|l[aắ]ng nghe)"),
         Regex("^(h[aã]y )?([dđ][aă]ng k[yý]|subscribe) (k[eê]nh|cho k[eê]nh)"),
         Regex("^thanks? (you )?for watching"),
         Regex("^please subscribe"),
+        Regex("^subtitles by\\b"),
+        Regex("^amara\\.org\\b"),
     )
 
     /** Fillers Whisper produces from instrumental audio: dropped only when they are all a track has. */

@@ -1,0 +1,6 @@
+﻿run 1 : TotalTime=3641 ms LaunchState=COLD
+run 2 : TotalTime=3618 ms LaunchState=COLD
+run 3 : TotalTime=3798 ms LaunchState=COLD
+run 4 : TotalTime=3702 ms LaunchState=COLD
+run 5 : TotalTime=3702 ms LaunchState=COLD
+avg = 3,692 ms; min = 3618; max = 3798

@@ -1,0 +1,376 @@
+\section{Kiểm thử và thử nghiệm}
+\label{sec:kiem-thu}
+% Các ô màu đỏ (\chuado) là kết quả chưa có. Kết quả chạy 25 ca ngày 11/12/2026 (v1.1.1): report/kiem_thu/ket_qua_tc.md
+% Kết quả chạy lại trên v1.2.0 (11/12/2026, 19:55-20:55): report/kiem_thu/ket_qua_v120.md
+
+\subsection{Chiến lược kiểm thử}
+Nhóm kiểm thử theo bốn tầng, từ nhanh và tự động đến chậm và có người tham gia:
+\begin{enumerate}
+  \item \textbf{Kiểm thử đơn vị tự động:} kiểm tra logic dữ liệu (đọc RSS, lưu đệm, tóm tắt, tìm kiếm, gợi ý, cài đặt) không cần thiết bị. Chạy trên CI mỗi lần đẩy mã.
+  \item \textbf{Kiểm thử máy chủ trung gian:} kiểm tra các điểm cuối của \code{wave-api} và bộ giới hạn tần suất.
+  \item \textbf{Kiểm thử thủ công trên thiết bị:} chạy các kịch bản thật, gồm tình huống mất mạng và lỗi API, trên máy thật và máy ảo.
+  \item \textbf{Thử nghiệm với người dùng:} người dùng thật làm các nhiệm vụ cho trước để đánh giá mức dễ dùng.
+\end{enumerate}
+
+\subsection{Kiểm thử tự động}
+% Chạy:  ./gradlew :app:testDebugUnitTest   (trong thư mục wave)
+% Kết quả HTML ở app/build/reports/tests/testDebugUnitTest/index.html -> chụp ảnh lưu Images/ket_qua_unit_test_v120.png
+% Chạy test wave-api:  cd wave-api && npm test
+Lần chạy trên bản v1.2.0 có 501 ca kiểm thử đơn vị trong 85 lớp (phần lớn kế thừa từ Melo): 501 đạt, 0 lỗi, 0 bỏ qua, chạy trong 2,339 giây (cả lệnh Gradle mất 56 giây). So với v1.1.1 (489/489 đạt, chạy cùng ngày), bản này thêm 12 ca: \code{WaveCustomNewsAndWhisperTest} 9/9 đạt và \code{HardwareBitmapsTest} 3/3 đạt. Kiểm thử \code{wave-api} (\code{npm test}) có 15 ca trong 7 nhóm, 15/15 đạt trong 165 ms; kiểm tra kiểu bằng \texttt{tsc -{}-noEmit} không có lỗi. Lint (\code{:app:lintDebug}) báo 0 lỗi, 665 cảnh báo và 14 gợi ý. Sau khi sửa lỗi ở lần chạy thứ 3, nhóm thêm 7 ca kiểm thử đơn vị và 2 ca kiểm thử máy chủ: \code{:app:testDebugUnitTest} \textbf{508/508 đạt} (1,986 giây), \code{npm test} \textbf{17/17 đạt}, \texttt{tsc -{}-noEmit} không lỗi, lint vẫn 0 lỗi, 665 cảnh báo. Bản phát hành \textbf{v1.2.1} (commit \code{be88742}, 12/12/2026) gộp nhánh sửa lỗi vào nhánh chính và thêm một commit (sửa thời lượng phim trong danh mục đã lưu đệm, đọc ngày dạng ISO có múi giờ, lọc thêm câu bịa ``Subtitles by'', ``Amara.org'' của Whisper) kèm 1 ca kiểm thử mới cho \code{WaveMovieStoreTest}. Chạy lại ngày 12/12/2026 trên máy Windows của nhóm: \code{:app:testDebugUnitTest} \textbf{509/509 đạt} trong 85 lớp (tổng thời gian các ca 2,072 giây), \code{npm test} \textbf{17/17 đạt} trong 8 nhóm, \texttt{tsc -{}-noEmit} không lỗi, lint 0 lỗi, 665 cảnh báo, 14 gợi ý. Bảng~\ref{tab:unit-test} liệt kê các nhóm kiểm thử do nhóm viết cho phần \appname{} (số ca tính cả các ca mới thêm khi sửa lỗi).
+\begin{table}[H]
+\centering
+\caption{Kiểm thử đơn vị cho phần \appname{}}
+\label{tab:unit-test}
+\small
+\begin{tabular}{|P{4.2cm}|P{5.8cm}|P{1.4cm}|P{1.6cm}|}
+\hline
+\textbf{Tệp kiểm thử} & \textbf{Kiểm tra gì} & \textbf{Số ca} & \textbf{Kết quả} \\ \hline
+\code{WaveNewsTest} & Đọc RSS, lưu đệm tin, tóm tắt AI và dự phòng trích câu; giờ Tuổi Trẻ, ký tự HTML Thanh Niên (mới khi sửa lỗi) & 7 & Đạt \\ \hline
+\code{WaveMovieStoreTest} & Lưu danh mục, vị trí xem, bản tải; giữ thời lượng của danh mục gốc, kể cả danh mục đã lưu đệm (v1.2.1) & 5 & Đạt \\ \hline
+\code{WaveDiscoveryEnginesTest} & Tìm kiếm hợp nhất và gợi ý ``Dành cho bạn'' & 4 & Đạt \\ \hline
+\code{WaveSettingsTest} & Cài đặt giao diện, công tắc AI & 2 & Đạt \\ \hline
+\code{NavTabsTest} & Thanh điều hướng 5 tab & 5 & Đạt \\ \hline
+\code{TranslationsTest} & Đủ bản dịch cho mọi chuỗi (NFR-09) & 2 & Đạt \\ \hline
+\code{WaveCustomNews}\allowbreak\code{AndWhisperTest} & Dò feed, nguồn tuỳ chỉnh, cắt đoạn âm thanh, lưu phụ đề (mới ở v1.2.0); mã lỗi Whisper, lọc câu bịa (mới khi sửa lỗi) & 11 & Đạt \\ \hline
+\code{HardwareBitmapsTest} & Tắt ảnh bitmap phần cứng trên Android 8, 9 và máy ảo x86 (mới ở v1.2.0) & 3 & Đạt \\ \hline
+\code{waveApi.test.ts} & Các điểm cuối \code{wave-api}, giới hạn tần suất, \code{/api/news/discover}, \code{/api/news/feed}, chặn SSRF, Whisper, lời bài hát (v1.1.1 có 8 ca); ngày không múi giờ, ký tự HTML (mới khi sửa lỗi) & 17 & Đạt \\ \hline
+\textbf{Toàn bộ dự án} & & 509 & 509/509 đạt (v1.2.1); nhánh sửa lỗi: 508/508; v1.2.0: 501/501; v1.1.1: 489/489 \\ \hline
+\end{tabular}
+\end{table}
+\screenshotfig{ket_qua_unit_test_v120}{0.8}{Kết quả chạy kiểm thử đơn vị trên v1.2.0 (501 ca, 0 lỗi)}{fig:unit-test}
+% Bảng phân loại kiểm thử và bảng kiểm tra tĩnh lấy từ báo cáo bao-cao
+Bảng~\ref{tab:ket-qua-unit-test} phân loại toàn bộ ca kiểm thử tự động ở bản v1.2.0 theo nhóm chức năng, gồm cả phần kế thừa từ Melo (đối sánh Spotify--YouTube, AutoMix, USB DAC).
+{\small
+\begin{longtable}{|L{3.4cm}|L{8.1cm}|r|}
+  \caption{Phân loại 528 ca kiểm thử tự động ở bản v1.2.0 (501 ca app, 12 ca \code{sharedUi}, 15 ca \code{wave-api})}
+  \label{tab:ket-qua-unit-test} \\
+  \hline
+  \textbf{Nhóm chức năng} & \textbf{Các lớp / cụm kiểm thử tiêu biểu} & \textbf{Số ca} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Nhóm chức năng} & \textbf{Các lớp / cụm kiểm thử tiêu biểu} & \textbf{Số ca} \\
+  \hline
+  \endhead
+  \endfoot
+  \multicolumn{3}{|l|}{\textit{A. Phần Wave 3 trong 1 (Android JUnit, số ca ở v1.2.0)}} \\ \hline
+  Nguồn báo tuỳ chỉnh \& Whisper AI & \texttt{WaveCustomNewsAndWhisperTest} (RSS/Atom/JSON, discovery, \texttt{isShareableOnlineTrackId}, chunk cache, LRC formatter) & 9 \\ \hline
+  Tìm kiếm \& Gợi ý cục bộ & \texttt{WaveDiscoveryEnginesTest} (bỏ dấu NFD, đồng nghĩa, chấm điểm phim/tin/nhạc, đan xen 3 trong 1) & 4 \\ \hline
+  Kho Phim ngoại tuyến & \texttt{WaveMovieStoreTest} (đọc seed, lưu tiến độ xem dở, nâng cấp cache danh mục, xoá lịch sử) & 3 \\ \hline
+  Kho Tin tức \& Tóm tắt AI & \texttt{WaveNewsTest} (đệm bài, lưu offline, tóm tắt rút trích dự phòng, tôn trọng công tắc tắt AI) & 3 \\ \hline
+  Điều hướng, Cài đặt \& Đồ hoạ & \texttt{NavTabsTest} (5), \texttt{WaveSettingsTest} (2), \texttt{HardwareBitmapsTest} (3) & 10 \\ \hline
+  Đa ngôn ngữ & \texttt{TranslationsTest} (kiểm tra đủ khoá chuỗi trên 6 ngôn ngữ quốc tế và Tiếng Việt) & 2 \\
+  \hline
+  \multicolumn{3}{|l|}{\textit{B. Máy chủ biên \texttt{wave-api} (Node.js \texttt{node -{}-test})}} \\ \hline
+  Giới hạn tần suất & \texttt{IpRateLimiter} (cho phép tới ngưỡng, chặn 429 và mở lại sau cửa sổ thời gian) & 1 \\ \hline
+  Tin tức RSS \& SSRF & \texttt{parseRssItems} (1), \texttt{SSRF guard \& custom feed discovery} (3: chặn localhost/IP nội bộ/cổng lạ, parse Atom/JSON, quét thẻ HTML) & 4 \\ \hline
+  Kho phim \& TMDB & \texttt{fetchEnrichedMovies} (danh mục mặc định không cần khoá TMDB; làm giàu TMDB + ghi công) & 2 \\ \hline
+  Tóm tắt Gemini \& Health & \texttt{summarize helpers \& router} (chuẩn hoá 2--3 ý chính, kiểm tra payload, rate limit, \texttt{/healthz} không lộ khoá) & 4 \\ \hline
+  Whisper AI \& SQLite LRC & \texttt{Whisper AI endpoint} (2: lọc ảo giác, cộng offset, dịch Gemini), \texttt{Shared SQLite lyrics store} (2: chặn bài cục bộ, chống ghi đè) & 4 \\
+  \hline
+  \multicolumn{3}{|l|}{\textit{C. Nền tảng phát nhạc, đối sánh, AutoMix, USB DAC \& Giao diện kế thừa (Android JUnit)}} \\ \hline
+  Đối sánh Spotify--YouTube & \texttt{TrackMatcherTest}, \texttt{MultiServiceTest}, \texttt{SpotifyPlaylistProtocolTest}, \texttt{SpotifyCatalogTest}, \texttt{YouTubeAccountTest}... & 142 \\ \hline
+  Đường ống âm thanh \& Đệm & \texttt{AudioPipelineTest}, \texttt{DownloadCollectionTest}, \texttt{OfflineCacheTest}, \texttt{LosslessUpgradeTest}, \texttt{AddonTest}, \texttt{LibriVoxTest}... & 74 \\ \hline
+  Bit-perfect USB DAC & \texttt{BitPerfectAudioSinkTest} (26), \texttt{DacFormatConverterTest} (20), \texttt{UsbAudioLogicTest} (13), \texttt{BitPerfectPcmTest} (10)... & 89 \\ \hline
+  AutoMix (nhịp \& giọng) & \texttt{LoopMixTest} (20), \texttt{AdvancedAutomixPlannerTest} (13), \texttt{PhraseBarAutomixTest} (4), \texttt{SpokenOrLiveTest} (3) & 40 \\ \hline
+  Giao diện, Together \& Cập nhật & \texttt{TogetherTest} (14), \texttt{AdaptiveLayoutTest} (12), \texttt{LyricsShareTest} (9), \texttt{GitHubReleaseTest} (9), \texttt{ScrobbleOutboxTest} (22)... & 137 \\
+  \hline
+  \textbf{Tổng cộng} & \textbf{84 lớp Kotlin (Android) + 7 cụm TypeScript (\texttt{wave-api})} & \textbf{528} \\ \hline
+\end{longtable}
+}
+\begin{table}[H]
+  \centering
+  \caption{Kết quả kiểm tra tĩnh và toàn vẹn gói phát hành Wave v1.2.0}
+  \label{tab:kiem-tra-tinh}
+  \small\begin{tabularx}{\textwidth}{|L{4.2cm}|L{2.0cm}|Y|}
+    \hline
+    \textbf{Công cụ / Hạng mục kiểm tra} & \textbf{Kết quả} & \textbf{Chi tiết ghi nhận} \\
+    \hline
+    \texttt{scripts/check-ui-tokens.sh} & Đạt & \texttt{UI token check passed.} (chỉ còn 2 ngoại lệ có chú thích hợp lệ của lớp chấm ma trận và nền kính). \\ \hline
+    Android Lint (\texttt{:app:lintDebug}) & Đạt (0 lỗi) & 0 lỗi, 665 cảnh báo, 14 gợi ý (nhóm chạy lại trên v1.2.0, nhánh sửa lỗi và v1.2.1). \\ \hline
+    \texttt{node -{}-test src/waveApi.test.ts} & Đạt (17/17) & v1.2.1: 8 cụm, 17 ca đạt, 0 lỗi, 0 bỏ qua (361 ms). v1.2.0: 7 cụm, 15/15 ca đạt (165 ms và 233 ms). \\ \hline
+    Android Wave JUnit (\texttt{:app:testDebugUnitTest}) & Đạt (100\%) & 509/509 ca đạt trên v1.2.1; 508/508 trên nhánh sửa lỗi; 501/501 trên v1.2.0 (Bảng~\ref{tab:unit-test}). \\ \hline
+    Toàn vẹn chữ ký \& SHA-256 APK & Đạt & 3 gói APK \texttt{v1.2.0} trong \texttt{dist/} đều ký đúng khoá RSA 4096-bit kèm tệp \texttt{.sha256} đối chiếu. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Ma trận thiết bị}
+\begin{table}[H]
+\centering
+\caption{Thiết bị kiểm thử}
+\label{tab:thiet-bi}
+\small
+\begin{tabular}{|P{3.2cm}|P{1.8cm}|P{2.8cm}|P{1.9cm}|P{2.9cm}|}
+\hline
+\textbf{Thiết bị} & \textbf{Loại} & \textbf{Android (API)} & \textbf{Màn hình} & \textbf{Ghi chú} \\ \hline
+Pixel 8 (AVD \code{sdk_gphone16k}\allowbreak\code{_x86_64}) & Máy ảo & 17 (37) & 1080$\times$2400, 420 dpi & Chạy 25 ca trên v1.1.1, 10 ca trên v1.2.0, rồi chạy lại các ca có sửa trên nhánh sửa lỗi và trên v1.2.1; giao diện tối \\ \hline
+Samsung Galaxy S25+ & Máy thật & 17 & 6,7'' & Nhóm tự chạy TC-14 (phần rút tai nghe), TC-25 trên v1.1.1; không dùng ở lần chạy v1.2.0 \\ \hline
+BlueStacks 5 (x86\_64) & Máy ảo & 9 (28) & -- & Khuê dùng khi phát triển và tích hợp \code{wave-api} (v1.0.0--v1.2.0) \\ \hline
+Máy ảo \code{Wave_API26_Phone} & Máy ảo & 8.0 (26) & 1080$\times$1920 & Phiên bản tối thiểu (minSdk 26); đo NFR-07 \\ \hline
+Máy tính bảng \code{Wave_Tablet_10in} & Máy ảo & 17 (37) & 1600$\times$2560, 10'' & Có xoay ngang; đo NFR-07 \\ \hline
+\end{tabular}
+\end{table}
+Lần chạy đầu tiên dùng bản debug v1.1.1 trên máy ảo Pixel 8. Trước khi chạy, app được gỡ và cài lại nên không còn dữ liệu cũ. Máy ảo được điều khiển bằng \code{adb} (\code{uiautomator}, \code{input}, \code{screencap}); mất mạng được tạo bằng \code{adb shell cmd connectivity airplane-mode enable}, cuộc gọi đến bằng \code{adb emu gsm call}. Nhật ký chi tiết (\code{ket_qua_tc.md}) và ảnh chụp màn hình làm bằng chứng nằm trong thư mục \code{report/kiem_thu}.
+
+Lần chạy thứ hai dùng bản debug v1.2.0 (commit \code{e056d1a}) trên cùng máy ảo Pixel 8 (API 37). Bản cũ được gỡ trước khi cài nên máy ảo không còn dữ liệu cũ. Lần này chạy ba ca mới TC-26 đến TC-28, chạy lại TC-03, TC-05, TC-13, TC-19, TC-20, chạy TC-09 lần đầu và đo NFR-01, 02, 03, 06, 08. Riêng NFR-01 được đo thêm trên một bản release (không thu nhỏ mã, ký bằng khoá debug) cài song song với bản debug. Samsung Galaxy S25+ không được kết nối ở lần chạy này. Nhật ký (\code{ket_qua_v120.md}) và ảnh nằm trong \code{report/kiem_thu/v120}.
+
+\subsection{Đo yêu cầu phi chức năng}
+Các số dưới đây đo trên máy ảo Pixel 8 với v1.2.0, trừ NFR-05 lấy từ lần chạy v1.1.1 và NFR-04 lấy từ các lần chạy v1.2.0, nhánh sửa lỗi và v1.2.1. NFR-01 lặp 5 lần, NFR-03 lặp 3 lần, lấy trung bình; NFR-02 tính trên 20 lần chuyển tab. Máy ảo vẽ bằng GPU giả lập nên các số về hiệu năng cần đo lại trên máy thật.
+\begin{table}[H]
+\centering
+\caption{Kết quả đo yêu cầu phi chức năng}
+\label{tab:do-nfr}
+\small
+\begin{tabular}{|P{1.3cm}|P{3.7cm}|P{2.5cm}|P{3.2cm}|P{1.7cm}|}
+\hline
+\textbf{NFR} & \textbf{Cách đo} & \textbf{Mục tiêu} & \textbf{Kết quả} & \textbf{Đạt} \\ \hline
+NFR-01 & \code{adb shell am start -W -S} (TotalTime), sau khi buộc dừng app & Dưới 2 giây & Bản release: 1,318 giây; bản debug: 3,692 giây & Đạt (máy ảo, bản release) \\ \hline
+NFR-02 & \code{dumpsys gfxinfo} khi chạm lần lượt 5 tab, 4 vòng & Dưới 0,3 giây, không giật & Khoảng 50\% khung bị giật; 90\% khung dưới 57--61 ms & Chưa đạt (máy ảo) \\ \hline
+NFR-03 & Chạm bài rồi đọc \code{dumpsys media_session} tới khi \code{PLAYING} & Dưới 1 giây & Tệp trên máy: 0,311 giây; YouTube Music: 2,010 giây & Chưa đạt (YouTube Music) \\ \hline
+NFR-04 & TC-03 đến TC-07 ở chế độ máy bay & 5/5 kịch bản đạt & v1.2.1: mở app khi đã mất mạng thì 5/5 đạt; mất mạng khi app đang mở thì 8/11 lần app báo sai câu lỗi (4 lần ghi nhận không có banner); v1.2.0: 4/5 & Đạt một phần \\ \hline
+NFR-05 & Giải nén APK, tìm chuỗi khoá; xem cấu hình build & Không có khoá; chỉ HTTPS & Không có khoá Gemini (chỉ có khoá công khai của YouTube kế thừa Melo); chặn HTTP & Đạt \\ \hline
+NFR-06 & Đếm số chạm theo giao diện; đo vùng chạm bằng \code{uiautomator dump} & Tối đa 3 chạm; vùng chạm từ 48 dp; chữ nội dung từ 14 sp & Mọi đích $\le$ 3 chạm; 2 chỗ vùng chạm dưới 48 dp & Chưa đạt (vùng chạm) \\ \hline
+NFR-07 & Cài APK debug v1.2.0 lên máy ảo Android 8.0 (API 26) và máy tính bảng 10 inch (API 37); làm lần lượt: mở app, 5 tab, phát nhạc, phát phim, đọc tóm tắt, đọc bài đã lưu khi bật máy bay, giao diện tối, xoay ngang & Chạy đúng trên Android 8.0 trở lên, điện thoại và máy tính bảng & Cả hai máy làm đủ các bước, không crash hay ANR; máy tính bảng xoay ngang dùng bố cục hai khung, không cắt chữ & Đạt (máy ảo) \\ \hline
+NFR-08 & Đọc \code{build.yml}; chạy lint trên máy & CI build, test, lint; không có lỗi lint & CI có đủ các bước; lint 0 lỗi, 665 cảnh báo; chưa xem được kết quả CI & Đạt một phần \\ \hline
+NFR-11 & Gửi 25 yêu cầu tóm tắt trong 28 giây & Từ yêu cầu thứ 21 nhận mã 429 & 20 mã 200, 5 mã 429 (\code{Retry-After: 33}) & Đạt một phần \\ \hline
+\end{tabular}
+\end{table}
+Ghi chú cho các phép đo:
+\begin{itemize}
+  \item \textbf{NFR-01:} bản release đo 5 lần được 1,247; 1,472; 1,310; 1,340; 1,222 giây, mọi lần đều là khởi động nguội. Bản này chưa bật thu nhỏ mã (R8) vì dự án chưa cấu hình, và được ký bằng khoá debug vì repo không có khoá phát hành. Bản debug v1.2.0 chậm hơn v1.1.1 (3,50 giây) khoảng 0,19 giây. Chưa đo trên máy thật.
+  \item \textbf{NFR-02:} bản release vẽ 980 khung, 492 khung bị giật (50,2\%), 50\% khung mất 44 ms, 90\% khung dưới 57 ms; bản debug tương tự (51,1\%, 90\% dưới 61 ms). App vẽ liên tục hiệu ứng kính mờ nền và máy ảo dùng GPU giả lập, nên số này chưa đại diện cho máy thật. Chưa đo được thời gian chuyển tab tính bằng giây.
+  \item \textbf{NFR-03:} mỗi lần đọc trạng thái mất khoảng 150 ms, nên số đo có thể dư chừng đó. Bài YouTube Music mất khoảng 2 giây (3 lần: 2,051; 2,010; 1,969 giây), phần lớn là thời gian lấy luồng phát qua mạng.
+  \item \textbf{NFR-07:} trên Android 8.0 (API 26), thời gian mở app nguội 3 lần là 2,36, 1,76 và 1,68 giây; khi phát phim thì nhạc tự dừng. Trên máy tính bảng, mở app mất khoảng 3,5 giây (máy đang chạy cùng lúc 3 máy ảo nên số này chỉ để tham khảo). Lỗi nhỏ trên API 26: tệp nhạc thêm vào máy khi app đang mở chưa hiện trong mục Files, phải mở lại app mới thấy. APK dùng để đo là bản debug v1.2.0, chưa có commit cuối của nhánh sửa lỗi (ký tự HTML trong tin cũ). Nhật ký ở \code{report/kiem_thu/ket_qua_nfr07.md}, 30 ảnh ở \code{report/kiem_thu/nfr07}.
+  \item \textbf{NFR-06:} phát một bài nhạc cần 2 chạm (1 chạm nếu Trang chủ có ``Nghe gần đây''), xem một phim 2 chạm, đọc một bài báo 1 chạm, mở bài đã lưu 3 chạm cộng một lần vuốt vì chip ``Đã lưu'' nằm ngoài màn hình. Hai chỗ vùng chạm dưới 48 dp: nút ``Cuộn tới gợi ý'' ở tab Nhạc (56 $\times$ 32 dp) và 4 chip nguồn báo ở tab Tin tức (cao 44 dp). Nhãn thanh điều hướng và dòng chú thích cao 14--15 dp, ứng với cỡ chữ khoảng 11--12 sp; đây là nhãn và chú thích, còn chữ nội dung (tiêu đề, đoạn văn bài báo) lớn hơn 14 sp.
+  \item \textbf{NFR-08:} workflow \code{build.yml} chạy khi đẩy mã lên \code{main} và khi mở pull request; các bước gồm kiểm tra token giao diện, build bản debug, kiểm thử đơn vị và lint. Repo là repo riêng tư nên chưa xem được kết quả lần chạy CI gần nhất từ máy kiểm thử. Lint chạy trên máy: 0 lỗi, 665 cảnh báo (nhiều nhất là \code{LogNotTimber} 184 và \code{Typos} 175), 14 gợi ý.
+  \item \textbf{NFR-11:} lần này bộ giới hạn chặn đúng từ yêu cầu thứ 21. Tuy vậy, bộ đếm nằm trong bộ nhớ của từng isolate Cloudflare Worker, nên khi yêu cầu rơi vào isolate khác thì đếm lại từ đầu; đây là lý do lần thử ở v1.1.1 có lúc không nhận mã 429. Giới hạn 24 yêu cầu Whisper mỗi phút chưa được thử.
+\end{itemize}
+
+\subsection{Kiểm thử thủ công trên thiết bị}
+28 ca kiểm thử được chia cho ba thành viên theo mảng mỗi người phụ trách (Bảng~\ref{tab:chia-tc}). Người phụ trách chịu trách nhiệm về ca của mình: chuẩn bị dữ liệu (tệp nhạc trên máy, phim đã tải, bài báo đã lưu), chạy ca trên máy ảo hoặc máy thật, chụp ảnh màn hình làm bằng chứng, ghi kết quả và theo dõi việc sửa nếu ca không đạt. Lần chạy đủ 25 ca trên máy ảo (bản v1.1.1) được làm bằng công cụ \code{adb} và dùng làm kết quả chung; mỗi người kiểm tra lại kết quả các ca của mình. Ba ca TC-26 đến TC-28 viết thêm cho các chức năng mới của v1.2.0 và được chạy ở lần chạy thứ hai trên v1.2.0, cùng với TC-09 và các ca chạy lại.
+\begin{table}[H]
+\centering
+\caption{Phân công chạy ca kiểm thử thủ công}
+\label{tab:chia-tc}
+\small
+\begin{tabular}{|P{3.2cm}|P{2.6cm}|P{6.0cm}|P{1.0cm}|}
+\hline
+\textbf{Thành viên} & \textbf{Mảng} & \textbf{Ca kiểm thử} & \textbf{Số ca} \\ \hline
+Nguyễn Lê Duy & Nhạc & TC-02, 03, 11, 13, 14, 16, 21, 25, 27 & 9 \\ \hline
+Trương Minh Khuê & Phim, \code{wave-api} & TC-01, 04, 08, 09, 10, 15, 17, 18, 22, 26 & 10 \\ \hline
+Nguyễn Đỗ Quang Minh & Tin tức, AI & TC-05, 06, 07, 12, 19, 20, 23, 24, 28 & 9 \\ \hline
+\end{tabular}
+\end{table}
+
+{\small
+\begin{longtable}{|P{1.2cm}|P{4.6cm}|P{4.0cm}|P{1.6cm}|P{1.2cm}|}
+\caption{Kết quả kiểm thử thủ công}\label{tab:test}\\
+\hline
+\textbf{Mã} & \textbf{Kịch bản} & \textbf{Kết quả mong đợi} & \textbf{Liên quan} & \textbf{Kết quả} \\ \hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Kịch bản} & \textbf{Kết quả mong đợi} & \textbf{Liên quan} & \textbf{Kết quả} \\ \hline
+\endhead
+\multicolumn{5}{|l|}{\textit{Chức năng chính}} \\ \hline
+TC-01 & Cài mới rồi mở app & Vào thẳng Trang chủ, không bắt đăng nhập & FR-01 & Đạt \\ \hline
+TC-02 & Phát nhạc rồi chuyển lần lượt 5 tab & Mini player luôn hiện, điều khiển được & FR-02, 03 & Đạt \\ \hline
+TC-16 & Tìm ``hoạt hình'' & Có kết quả chia nhóm, nhãn ``Khớp'' & FR-17 & Đạt \\ \hline
+TC-17 & Xem phim 2 phút, thoát, mở lại & Hiện ``Tiếp tục từ 02:00'' & FR-11 & Đạt \\ \hline
+TC-18 & Tải một phim, huỷ giữa chừng, tải lại đến xong & Tiến độ đúng; huỷ xoá phần dở; xong có nhãn Offline & FR-12 & Đạt \\ \hline
+TC-19 & Mở một bài báo khi có mạng, AI bật & 2--3 ý, nhãn ``Tạo bởi AI'' & FR-16, 19 & Đạt \\ \hline
+TC-20 & Kéo xuống ở tab Tin tức & Tin mới hiện, giờ cập nhật đổi & FR-13 & Đạt \\ \hline
+TC-21 & Thêm 2 bài vào hàng đợi; bật trộn bài; bật lặp lại một bài & Bài thêm phát ngay sau bài hiện tại; thứ tự hàng đợi đổi khi trộn; bài lặp lại khi hết & FR-06 & Đạt* \\ \hline
+TC-22 & Chạm một phim trong danh mục & Thấy mô tả, thời lượng, giấy phép và nguồn, danh sách phim tương tự & FR-10 & Đạt \\ \hline
+TC-23 & Mở một bài báo, chạm ``Đọc bài gốc''; lặp lại khi bật chế độ máy bay & Có mạng: mở trang của báo; offline: báo cần kết nối mạng, app không lỗi & FR-14 & Đạt \\ \hline
+TC-24 & Tải 1 phim, lưu 2 bài, mở ``Dung lượng tải về'' rồi xoá nhóm phim & Số phim, số bài và dung lượng đúng; xoá xong dung lượng giảm, phim mất nhãn Offline & FR-20 & Đạt* \\ \hline
+TC-25 & Đăng nhập YouTube Music (hoặc Spotify) trong Cá nhân & Thư viện và playlist của tài khoản hiện trong tab Nhạc; đăng xuất thì ẩn & FR-21 & Đạt \\ \hline
+\multicolumn{5}{|l|}{\textit{Chức năng mới ở v1.2.0 (chạy trên v1.2.0)}} \\ \hline
+TC-26 & Bật phụ đề ``Song ngữ'', xem phim 2 phút; tắt mạng rồi xem lại đoạn đó; bật chế độ máy bay khi phim chưa có phụ đề & Phụ đề hiện theo từng đoạn 45 giây; xem lại offline vẫn có phụ đề đã tạo; chưa có phụ đề thì báo ``Cần kết nối mạng để sử dụng Whisper AI.'' & FR-22, NFR-10 & Đạt một phần \\ \hline
+TC-27 & Bật ``Tự tạo lời bài hát'', phát một bài YouTube Music chưa có lời; phát một bản nhạc không lời & Lời hiện với nhãn ``Tạo bởi Wave Whisper AI''; bài không lời báo không nhận ra giọng hát; gọi dồn dập thì báo ``Whisper AI đang bận'' & FR-08, NFR-10, NFR-11 & Đạt một phần \\ \hline
+TC-28 & Trong ``Nguồn báo'', nhập \code{tinhte.vn} rồi ``Tìm nguồn'', thêm; nhập \code{localhost}; tắt báo Dân Trí & Tìm được feed và tin của nguồn mới hiện; \code{localhost} bị từ chối; tin Dân Trí không còn & FR-23, NFR-11 & Đạt* \\ \hline
+\multicolumn{5}{|l|}{\textit{Offline (bật chế độ máy bay)}} \\ \hline
+TC-03 & Phát nhạc trên máy và bài trực tuyến & Nhạc trên máy phát; bài trực tuyến báo cần mạng & FR-05, NFR-04 & Đạt một phần \\ \hline
+TC-04 & Phát phim đã tải & Phim phát bình thường & FR-12, NFR-04 & Đạt \\ \hline
+TC-05 & Mở tab Tin tức & Tin lưu đệm, ``Đang offline'', ``Cập nhật lúc\ldots'' & FR-13, NFR-04 & Đạt \\ \hline
+TC-06 & Mở mục ``Đã lưu'' & Đọc được bài đã lưu & FR-15, NFR-04 & Đạt \\ \hline
+TC-07 & Mở bài đã có tóm tắt; mở bài chưa có tóm tắt & Bài cũ hiện tóm tắt AI đã lưu; bài mới hiện ``Tóm tắt nhanh (offline)'' & FR-16, NFR-04 & Đạt \\ \hline
+TC-08 & Đang xem phim trực tuyến thì tắt mạng & Báo gián đoạn, vị trí được lưu & FR-11 & Đạt \\ \hline
+\multicolumn{5}{|l|}{\textit{Lỗi API và hệ thống}} \\ \hline
+TC-09 & Đặt \code{WAVE_API_BASE_URL} trỏ tới địa chỉ không tồn tại, mở Tin tức và Phim & Tin vẫn tải qua RSS trực tiếp; phim dùng danh mục có sẵn & NFR-04 & Đạt \\ \hline
+TC-10 & Gửi hơn 20 yêu cầu tóm tắt trong 1 phút & Các yêu cầu sau nhận tóm tắt trích câu & NFR-11 & Đạt* \\ \hline
+TC-11 & Phát một bài bị giới hạn vùng & Bài bị bỏ qua kèm lý do & FR-05 & Hoãn \\ \hline
+TC-12 & Tắt ``Tóm tắt tin bằng AI'', mở bài báo; rồi xoá lịch sử & Không có tóm tắt, không có yêu cầu mạng; lịch sử trống & FR-04, NFR-10 & Đạt \\ \hline
+TC-13 & Từ chối quyền đọc tệp âm thanh & App không lỗi; Thư viện > Trên máy hiện thẻ xin quyền có nút ``Cho phép''; nhạc trực tuyến, phim, tin vẫn dùng được & -- & Đạt \\ \hline
+TC-14 & Đang phát thì gọi đến; rút tai nghe & Nhạc tạm dừng trong cả hai trường hợp & FR-07 & Đạt \\ \hline
+TC-15 & Tải phim khi bộ nhớ gần đầy & Không treo app; tác vụ tự thử lại (chưa có thông báo riêng, xem Chương~\ref{sec:ket-luan}) & FR-12 & Đạt* \\ \hline
+\end{longtable}
+}
+
+\textbf{Kết quả lần chạy thứ nhất trên v1.1.1} (máy ảo Pixel 8, Android 17): 25 ca TC-01 đến TC-25 được chạy; phần rút tai nghe của TC-14 và TC-25 (với tài khoản YouTube Music) do nhóm chạy trên Samsung Galaxy S25+. Kết quả: 22 ca đạt, 1 ca không đạt (TC-03), 1 ca chưa chạy (TC-09), 1 ca hoãn (TC-11).
+
+\textbf{Kết quả lần chạy thứ hai trên v1.2.0:} 10 ca được đưa vào lần chạy, 9 ca có kết quả. TC-28 đạt (có ghi chú); TC-05, TC-13, TC-19, TC-20 chạy lại vẫn đạt; TC-09 chạy lần đầu và đạt; TC-26 và TC-27 đạt một phần; TC-03 vẫn không đạt; TC-11 hoãn.
+
+\textbf{Kết quả lần chạy thứ ba, sau khi sửa lỗi}: TC-03 chuyển sang \textbf{đạt}; TC-26 phần offline đạt (vẫn đạt một phần vì chế độ Song ngữ còn đoạn thiếu câu tiếng Việt); TC-05 và TC-20 chạy lại vẫn đạt. Giờ Tuổi Trẻ, ký tự HTML Thanh Niên và thời lượng Big Buck Bunny được kiểm tra lại (Bảng~\ref{tab:khong-dat}). Lúc chạy lần ba, máy chủ \code{wave-api} vẫn là mã cũ, nên phần sửa giờ Tuổi Trẻ được thử bằng một bản cài song song trỏ tới \code{wave-api} chạy trên máy tính (qua \code{adb reverse}). Ngày 12/12/2026 nhóm deploy \code{wave-api} của v1.2.1 lên Cloudflare. Gọi trực tiếp máy chủ thật lúc khoảng 13:00 (giờ Việt Nam, chưa xem lại trên giao diện app): các bài Tuổi Trẻ mới nhất có giờ đăng từ 11:41 đến 12:39 cùng ngày, không bài nào lệch sang tương lai; tiêu đề bài Thanh Niên không còn ký tự HTML; ``Big Buck Bunny'' có thời lượng 596 giây (09:56).
+
+\textbf{Kết quả lần chạy thứ tư trên v1.2.1} (12/12/2026, 13:37--14:23, bản debug commit \code{be88742} cài đè lên máy ảo Pixel 8): chạy lại các ca mà v1.2.1 có sửa. Trên app, giờ đăng 3/3 bài Tuổi Trẻ khớp \code{article:published_time} trên tuoitre.vn (12:39, 12:25, 12:19); 0/26 bài Thanh Niên còn ký tự HTML; ``Big Buck Bunny'' ghi 09:56 ở danh sách và trang chi tiết. TC-03, TC-26 và TC-27 chỉ \textbf{đạt một phần} (ghi chú bên dưới). Lỗi chung của TC-03 và TC-26: khi bật chế độ máy bay lúc app đang mở, 8/11 lần app vẫn coi như còn mạng và báo lỗi chung, trong đó 4 lần ghi nhận không có banner ``Đang offline''; tắt hẳn app rồi mở lại thì báo đúng. Nhật ký ở \code{report/kiem_thu/ket_qua_v121.md}, ảnh ở \code{report/kiem_thu/v121}.
+
+\textbf{Tổng kết cho 28 ca} (lấy kết quả mới nhất của mỗi ca): \textbf{24 ca đạt, 3 ca đạt một phần (TC-03, TC-26, TC-27), 0 ca không đạt, 1 ca hoãn (TC-11) vì không tái hiện được môi trường.} Các ca TC-01, 02, 04, 06--08, 12, 14--18, 21--25 chỉ chạy trên v1.1.1, chưa được chạy lại trên v1.2.0 và v1.2.1. Ghi chú cho từng ca (dấu * đánh dấu ca đạt nhưng có điểm cần ghi lại):
+\begin{itemize}
+  \item \textbf{TC-09:} build một bản cài song song với \code{-PWAVE_API_BASE_URL=}\allowbreak\code{https://khong-ton-tai.invalid}, không sửa tệp nào của mã nguồn. App mở bình thường, không thoát. Tin tức vẫn có tin vì app đọc RSS trực tiếp từ các báo; mở bài thì hiện ``Tóm tắt nhanh (offline)'' với 2 ý trích từ mô tả; tab Phim dùng danh mục có sẵn trong APK (ở bản này Big Buck Bunny hiện đúng 09:56).
+  \item \textbf{TC-26 (đạt một phần):} chọn phụ đề ``Song ngữ'' rồi xem ``Tears of Steel'' khi có mạng: app hiện ``Đang tạo phụ đề AI\ldots'' và câu phụ đề đầu tiên xuất hiện sau 18 giây. Phụ đề được lưu trên máy theo 5 đoạn 45 giây. Với phim đã tải về, bật chế độ máy bay rồi xem lại từ đầu thì phụ đề đã lưu hiện đúng. Có hai điểm lệch: (1) đoạn 0 và đoạn 2 chỉ có câu tiếng Anh, không có câu tiếng Việt dù chọn Song ngữ; (2) khi offline, với phim chưa có phụ đề (Sintel) và ở phần chưa có phụ đề, app báo ``Không thể nhận diện âm thanh lúc này. Vui lòng thử lại sau.'' thay vì ``Cần kết nối mạng để sử dụng Whisper AI.''. Đọc mã cho thấy máy khách trả mã \code{offline} nhưng \code{MoviePlayerScreen.kt} chưa đổi mã này thành câu báo cần mạng (phần lời bài hát thì đã đổi). Phim phát trực tuyến không xem lại được khi offline vì video không có trong bộ đệm. Mặc định phụ đề và tự tạo lời đều tắt, khớp NFR-10. \textbf{Sau khi sửa} (commit \code{3a7af5b}): bật chế độ máy bay, mở Sintel ở đoạn chưa có phụ đề thì sau 8 giây app báo đúng ``Cần kết nối mạng để sử dụng Whisper AI.''; điểm (1) vẫn còn nên ca vẫn đạt một phần. \textbf{Trên v1.2.1}: ở chế độ Song ngữ, 13/13 đoạn có lời thoại đều có câu tiếng Việt và câu đầu hiện sau khoảng 12 giây (điểm (1) không tái hiện); phụ đề đã lưu xem lại offline đúng. Nhưng khi bật chế độ máy bay lúc app đang mở, 5/6 lần app vẫn báo ``Không thể nhận diện âm thanh lúc này\ldots'', chỉ báo đúng khi mở lại app, nên ca vẫn đạt một phần.
+  \item \textbf{TC-27 (đạt một phần):} tạo lời bằng Whisper cho bài ``Như Một Người Rưng'' (tạo tay) mất 124 giây; lời có dấu tiếng Việt, đồng bộ theo thời gian và có nhãn ``Tạo bởi Wave Whisper AI''. Ở chế độ tự tạo, bản piano ``When She Loved Me'' có nhãn sau 37 giây. Ba điểm chưa đạt: (1) bản không lời không báo ``Không phát hiện giọng hát\ldots'' mà hiện lời bịa (``The'', ``Thank you.'' lặp 7 lần); (2) cuối bài có lời, Whisper thêm câu bịa ``Hẹn gặp lại các bạn trong những video tiếp theo.'' mà bộ lọc chưa chặn; (3) bài ``Em Của Ngày Hôm Qua'' có tên nghệ sĩ hiện là ``Bài hát'' nên app tìm lời theo tên bài và lấy nhầm lời bài khác, Whisper không chạy. Trên nhánh sửa lỗi đã thêm bộ lọc cho điểm (1) và (2) (kiểm thử đơn vị đạt) nhưng chưa chạy lại trên máy ảo, vì bản piano trên đã có lời bịa trong bộ đệm lời dùng chung của máy chủ. \textbf{Trên v1.2.1} (thử 3 bản không lời khác): 2/3 bản vẫn hiện lời bịa (``Music'', ``Thank you.'', ``This video is brought to you by\ldots''); 1 bản báo đúng ``Không phát hiện giọng hát\ldots'' khi tạo tay. Bài có lời tạo mới không còn câu chào bịa ở cuối. Bộ lọc chỉ bỏ các câu đệm khi cả bài chỉ có câu đệm, nên chỉ một dòng lạ là giữ lại tất cả. Lời bịa tạo trước khi có bộ lọc vẫn nằm trong kho lời dùng chung của máy chủ.
+  \item \textbf{TC-28*:} nhập \code{tinhte.vn} thì sau 5,4 giây app tìm được RSS (\code{https://tinhte.vn/rss/}, 5 bài mẫu); sau khi làm mới, bài Tinh Tế hiện trong tab Tin tức. \code{localhost} và \code{http://127.0.0.1} đều bị từ chối với câu ``Vui lòng nhập tên miền hoặc liên kết công khai hợp lệ.''. Tắt Dân Trí rồi làm mới: cuộn 8 trang ``Tất cả báo'' không còn bài Dân Trí nào. Ghi chú: ô ``Tên hiển thị'' tự điền ``Trang chủ'' (lấy từ tiêu đề kênh RSS) thay vì ``Tinh Tế''.
+  \item \textbf{TC-19:} chạy lại trên v1.2.0, tóm tắt AI xong sau 2,1 đến 4,2 giây kể từ lúc chạm bài (3 bài đo được rõ). Nhãn ``Tạo bởi AI'' hiện ngay khi mở bài, trước khi tóm tắt xong.
+  \item \textbf{TC-10:} lần gửi đầu trên v1.1.1, 25 yêu cầu liên tiếp nhận 18 mã 200, 2 mã 502 (dịch vụ AI không trả lời) rồi 5 mã 429 ``Rate limit exceeded''. Khi máy chủ không tóm tắt được, bài báo trong app hiện ``Tóm tắt nhanh (offline)''. Ba lần gửi sau (30 và 40 yêu cầu tuần tự, 26 yêu cầu song song) không nhận mã 429 nào. Lần thử trên v1.2.0, 25 yêu cầu trong 28 giây nhận đúng 20 mã 200 rồi 5 mã 429 (\code{Retry-After: 33}). Bộ đếm nằm trong bộ nhớ của từng isolate nên chưa bảo đảm chặn đúng mọi lúc.
+  \item \textbf{TC-14:} trên máy ảo, cuộc gọi đến (\code{adb emu gsm call}) làm nhạc tạm dừng, cuộc gọi kết thúc thì phát lại. Phần rút tai nghe do nhóm thử trên Samsung Galaxy S25+: nhạc tạm dừng.
+  \item \textbf{TC-25:} nhóm thử với tài khoản YouTube Music trên Samsung Galaxy S25+: thư viện và playlist của tài khoản hiện trong tab Nhạc.
+  \item \textbf{TC-03 (đạt một phần trên v1.2.1):} trên v1.2.0, nhạc trên máy phát được khi offline nhưng danh sách phát trực tuyến vẫn báo ``Không thể đọc danh sách phát YouTube Music này.''. Sau khi sửa (commit \code{4f46c30}), ở chế độ máy bay \code{bai_thu_offline.wav} vẫn phát; ``20 video thịnh hành tại Việt Nam'' và ô tìm nhạc (``son tung mtp'') đều báo ``Cần kết nối mạng để phát nhạc trực tuyến.''. \textbf{Trên v1.2.1}: mở app khi đã bật chế độ máy bay thì cả ba bước đều đúng. Nhưng nếu app đang mở rồi mới bật chế độ máy bay, 3/5 lần tìm nhạc báo ``The search was interrupted.'' (câu tiếng Anh chưa dịch) và không có banner ``Đang offline''.
+  \item \textbf{TC-11 (hoãn):} trên máy ảo (mạng Việt Nam), ba bản ``Hát cho một người nằm xuống'' của Trịnh Công Sơn tìm được trên YouTube Music, gồm bản Khánh Ly, đều phát bình thường. Bài không bị giới hạn vùng ở Việt Nam nên chưa kiểm tra được hành vi bỏ qua bài kèm lý do; cần một bài thật sự bị chặn hoặc VPN sang nước khác. Lần chạy v1.2.0 cũng chưa tìm được bài như vậy. Lần thử với ``Censored'' của rapper Chị Cả: tìm theo tên bài và theo tên nghệ sĩ đều không thấy bản gốc trên YouTube Music, chỉ còn bản đăng lại của kênh Sơn Vlog (vẫn phát bình thường); vì bản gốc không xuất hiện trong kết quả tìm kiếm nên app không có bài để bỏ qua, ca này vẫn chưa kiểm tra được (ảnh \code{TC-11_censored_van_phat.png}).
+  \item \textbf{TC-15:} còn khoảng 25 MB mà tải phim 73 MB thì app không treo, WorkManager trả \code{RETRY} và thử lại. Giao diện đứng ở ``Đang tải 0\%'' chứ không chuyển sang ``Đang chờ'', và không báo hết bộ nhớ.
+  \item \textbf{TC-21:} bảng tuỳ chọn bài hát không tự đóng sau khi chọn ``Thêm vào hàng đợi'', nên người dùng dễ bấm hai lần và thêm trùng bài. Lỗi này vẫn còn ở v1.2.0.
+  \item \textbf{TC-24:} số liệu đúng (Coffee Run 16,7 MB, Sintel 73,8 MB, khớp kích thước tệp). Phim chỉ xoá được từng phim, không có nút xoá cả nhóm như với bài báo, và xoá không hỏi lại.
+\end{itemize}
+Một vài số đo trong lúc chạy: tóm tắt AI hiện sau khoảng 2,2 giây kể từ lúc chạm vào bài (TC-19 trên v1.1.1, đo 2 lần; trên v1.2.0 là 2,1 đến 4,2 giây). Phim trực tuyến còn chạy thêm khoảng 2 phút bằng phần đã đệm sau khi mất mạng rồi mới báo gián đoạn (TC-08). Ca nào không đạt thì ghi vào Bảng~\ref{tab:khong-dat}, không xoá khỏi bảng trên. Hướng dẫn chạy lại từng ca có trong tài liệu hướng dẫn kiểm thử của nhóm.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.3\linewidth}\centering
+  \includegraphics[width=\linewidth]{Images/kt_tin_tuc_offline.png}\\[2pt]
+  {\small (a) TC-05: mất mạng khi app đang mở}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}\centering
+  \includegraphics[width=\linewidth]{Images/kt_tom_tat_offline.png}\\[2pt]
+  {\small (b) TC-07: ``Tóm tắt nhanh (offline)''}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.3\linewidth}\centering
+  \includegraphics[width=\linewidth]{Images/kt_phim_gian_doan.png}\\[2pt]
+  {\small (c) TC-08: phim báo gián đoạn}
+\end{minipage}
+\caption{Ảnh chụp ba ca kiểm thử offline trên máy ảo}
+\label{fig:kt-offline}
+\end{figure}
+
+{\small
+\begin{longtable}{|P{1.4cm}|P{4.6cm}|P{3.6cm}|P{3.0cm}|}
+\caption{Ca kiểm thử không đạt, lỗi phát hiện thêm và cách xử lý}\label{tab:khong-dat}\\
+\hline
+\textbf{Mã} & \textbf{Hiện tượng} & \textbf{Nguyên nhân} & \textbf{Xử lý} \\ \hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Hiện tượng} & \textbf{Nguyên nhân} & \textbf{Xử lý} \\ \hline
+\endhead
+TC-03 & Ở chế độ máy bay, nhạc trên máy phát được. Danh sách phát trực tuyến chưa có trong bộ đệm báo ``Không thể đọc danh sách phát YouTube Music này''; tìm nhạc báo ``Không có kết quả''. App không lỗi nhưng không nói rõ là cần mạng. Vẫn như vậy ở v1.2.0. & Các màn hình nhạc trực tuyến (kế thừa Melo) không phân biệt lỗi mất mạng với lỗi dữ liệu. & \textbf{Đã sửa}: danh sách phát, trang album/nghệ sĩ và tìm kiếm báo ``Cần kết nối mạng để phát nhạc trực tuyến.''; TC-03 chạy lại trên nhánh sửa lỗi đạt; trên v1.2.1 còn báo sai khi mất mạng lúc app đang mở (dòng ``Khác'' bên dưới) \\ \hline
+TC-05 & Lần quan sát đầu: mất mạng khi app đang chạy thì tab Tin tức chưa hiện banner ``Đang offline''. Lần chạy lại sau đó và lần chạy trên v1.2.0 không tái hiện, nhưng trên v1.2.1 \textbf{tái hiện rõ} ở TC-03 và TC-26 (xem dòng ``Khác'' về mất mạng). TC-05 vẫn tính là đạt vì kịch bản của ca là mở tab Tin tức khi đã bật chế độ máy bay; lỗi mất mạng lúc app đang mở được ghi riêng ở dòng ``Khác''. & Có thể do \code{NetworkMonitor.kt} (hàm \code{onLost}). & Chưa sửa \\ \hline
+TC-26 & Khi offline, phim chưa có phụ đề báo ``Không thể nhận diện âm thanh lúc này\ldots'' thay vì ``Cần kết nối mạng để sử dụng Whisper AI.''. Ở chế độ Song ngữ, 2 trong 5 đoạn chỉ có câu tiếng Anh. & \code{MoviePlayerScreen.kt} chưa đổi mã lỗi \code{offline} thành câu báo cần mạng; phần dịch của một số đoạn bị trống. & Câu báo offline \textbf{đã sửa}; đoạn thiếu câu tiếng Việt không tái hiện trên v1.2.1 (13/13 đoạn đủ); câu báo vẫn sai khi mất mạng lúc app đang mở \\ \hline
+TC-27 & Bản nhạc không lời hiện lời bịa (``Thank you.'' lặp lại) thay vì báo không có giọng hát; bài có lời bị thêm câu bịa ``Hẹn gặp lại các bạn\ldots'' ở cuối. & Whisper hay sinh câu khi đoạn âm thanh không có lời; bộ lọc câu bịa chưa có các câu này. & \textbf{Đã thêm bộ lọc}: bỏ câu chào cuối video; nếu chỉ còn ``Thank you.'', ``The''\ldots{} thì coi là không có giọng hát. Trên v1.2.1: câu chào cuối bài đã hết, nhưng 2/3 bản không lời vẫn hiện lời bịa \\ \hline
+Khác & Bật chế độ máy bay lúc app đang mở: 8/11 lần trên v1.2.1 app không nhận ra đã mất mạng (TC-03, TC-26) và báo lỗi chung; 4 lần ghi nhận không có banner ``Đang offline''. Mở lại app thì báo đúng. & Có thể do hàm \code{onLost} trong \code{NetworkMonitor.kt} hỏi lại mạng đang dùng khi hệ thống chưa cập nhật xong (đọc mã, chưa kiểm chứng). & Chưa sửa \\ \hline
+Khác & Bài ``Em Của Ngày Hôm Qua'' hiện lời của bài khác (``Anh Yêu Em Nhiều Hơn Ngày Hôm Qua''). & Tên nghệ sĩ của bài hiện là ``Bài hát'', app tìm lời chỉ theo tên bài. & Bắt buộc khớp nghệ sĩ khi tìm lời; nếu không chắc thì dùng Whisper \\ \hline
+Khác & Bài Thanh Niên hiện nguyên ký tự HTML trong tiêu đề và mô tả, ví dụ ``Kh\texttt{\&aacute;}t vọng'' thay vì ``Khát vọng''. & RSS Thanh Niên để ký tự có tên (\texttt{\&aacute;}, \texttt{\&ocirc;}) trong CDATA; \code{wave-api} chỉ giải mã vài ký tự như \texttt{\&amp;}, \texttt{\&lt;}. & \textbf{Đã sửa}: app tự giải mã (tối đa 2 lượt), kể cả bài đã lưu đệm; thấy ngay trên bản thường, không cần deploy; máy chủ đã deploy (12/12) cũng trả tiêu đề đúng \\ \hline
+NFR-01 & Bản debug khởi động nguội trung bình 3,692 giây (v1.1.1: 3,50 giây). Bản release đạt 1,318 giây trên máy ảo. & Bản debug không tối ưu; máy ảo x86\_64. & Đo lại bản release trên máy thật; cân nhắc bật R8 \\ \hline
+NFR-02 & Khoảng 50\% khung hình bị giật khi chuyển tab; 90\% khung dưới 57--61 ms. & Hiệu ứng kính mờ nền vẽ liên tục; máy ảo dùng GPU giả lập. & Đo lại trên máy thật; giảm hoặc tắt hiệu ứng mờ khi chuyển tab \\ \hline
+NFR-03 & Bài YouTube Music bắt đầu phát sau khoảng 2,0 giây (tệp trên máy: 0,31 giây). & Phải lấy địa chỉ luồng phát qua mạng trước khi phát. & Lấy sẵn luồng cho bài kế tiếp; đo lại trên máy thật \\ \hline
+NFR-06 & Nút ``Cuộn tới gợi ý'' ở tab Nhạc 56 $\times$ 32 dp; 4 chip nguồn báo ở tab Tin tức cao 44 dp (dưới 48 dp). & Kích thước đặt cố định trong giao diện. & Tăng vùng chạm lên tối thiểu 48 dp \\ \hline
+Khác & Bài Tuổi Trẻ hiện giờ đăng lệch +7 giờ. Ở v1.2.0 vẫn còn: bài đăng 18:57 hiện 01:57 (máy ảo đặt múi giờ UTC+7, đồng hồ đúng). & RSS Tuổi Trẻ ghi \code{12/11/2026 6:57:00 PM}, không kèm múi giờ; \code{Date.parse} trên Cloudflare Worker (UTC) đọc thành 18:57 UTC. Đường đọc RSS trực tiếp của app không nhận mẫu này và dùng giờ tải về. & \textbf{Đã sửa} (v1.2.1): đọc theo giờ Việt Nam. Thử với \code{wave-api} chạy trên máy tính: 21:37, khớp RSS; máy chủ thật sau khi deploy (12/12): giờ đúng. \\ \hline
+Khác & Trang chi tiết ``Big Buck Bunny'' ghi 08:00 nhưng video dài 09:57. Vẫn còn ở v1.2.0. & Danh mục có sẵn trong APK ghi 09:56 (bản TC-09 hiện đúng), nhưng thời lượng từ TMDB (8 phút) trên máy chủ ghi đè giá trị này. & \textbf{Đã sửa}: app giữ thời lượng của danh mục gốc; bản thường hiện 09:56 sau khi làm mới tab Phim; máy chủ đã deploy trả 596 giây \\ \hline
+Khác & Phim ``Charge'' (Blender Studio, 2022) hiện tiêu đề bằng tiếng Nhật thay cho ``Charge'' trong danh mục máy chủ trả về (thấy ngày 12/12/2026 khi gọi thử \code{wave-api} và trên app v1.2.1, kèm ảnh bìa của phim Nhật). & Tên gốc vẫn là ``Charge''; tiêu đề lấy từ TMDB, có thể mã TMDB \code{1061547} trỏ nhầm phim khác (chưa kiểm tra). & Chưa sửa \\ \hline
+\end{longtable}
+}
+
+\subsection{Lỗi phát hiện khi tích hợp (v1.0.0--v1.2.0)}
+% Bảng lấy từ báo cáo bao-cao
+Trong quá trình phát triển, \code{wave-api} được triển khai lên Cloudflare Workers thật và app được chạy thử trên BlueStacks 5 (Android 9). Bảng~\ref{tab:loi-da-khac-phuc} ghi bốn lỗi phát hiện khi tích hợp và cách đã sửa, tính đến bản v1.2.0.
+\begin{table}[H]
+  \centering
+  \caption{Nhật ký các lỗi thực tế phát hiện khi tích hợp và cách khắc phục}
+  \label{tab:loi-da-khac-phuc}
+  \small\begin{tabularx}{\textwidth}{|L{3.0cm}|L{3.8cm}|Y|}
+    \hline
+    \textbf{Sự cố phát hiện} & \textbf{Nguyên nhân gốc} & \textbf{Giải pháp đã triển khai} \\
+    \hline
+    Một số phim mở không phát được ở \texttt{v1.1.0} & Liên kết video mẫu \texttt{gtv-videos-bucket} đã ngừng hoạt động hoặc trả lỗi HTTP. & Thay toàn bộ bằng 16 luồng MP4 H.264 đã xác thực trên Internet Archive và nâng khoá cache danh mục (\texttt{v1.1.1}). \\ \hline
+    Gọi Gemini từ Cloudflare Edge bị từ chối vùng & Một số nút biên khu vực nằm ngoài vùng hỗ trợ trực tiếp của Gemini API. & Đóng gói lệnh gọi Gemini vào \texttt{GeminiRelay} Durable Object ghim vị trí Bắc Mỹ (\texttt{wnam}). \\ \hline
+    Ứng dụng văng khi cuộn nhanh ảnh bìa trên một số máy & Thành phần vẽ Canvas/Palette thao tác trực tiếp trên \texttt{Bitmap.Config.HARDWARE} gây lỗi RenderThread. & Bổ sung lớp tiện ích \texttt{HardwareBitmaps.kt} chuyển sang bitmap phần mềm an toàn kèm unit test (\texttt{v1.2.0}). \\ \hline
+    Xung đột lớp trùng khi đóng gói bản Release D8 & \texttt{NewPipeExtractor v0.26.3} chứa sẵn \texttt{Utils.class} trùng với bản vá cục bộ trong \texttt{app/}. & Thêm tác vụ Gradle \texttt{stripNewPipeExtractorUtils} loại lớp trùng khỏi JAR trước khi biên dịch DEX. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Thử nghiệm với người dùng}
+\label{sec:thu-nghiem-nd}
+\textbf{Mục tiêu:} kiểm tra người dùng mới có tự hoàn thành các việc chính không, và kiểm chứng nguyên tắc ``tối đa 3 lần chạm''.
+
+\textbf{Kế hoạch thử nghiệm thật:} 5--8 sinh viên chưa từng dùng \appname{}, dùng điện thoại Android. Mỗi người làm 5 nhiệm vụ trên cùng một máy (Bảng~\ref{tab:ke-hoach-nd}); nhóm ghi lại thời gian, số lần chạm và chỗ bị vấp; sau đó người tham gia trả lời bảng hỏi SUS 10 câu~\cite{sus}. Kịch bản, phiếu ghi chép và cách tính điểm ở Phụ lục~\ref{sec:pl-thu-nghiem}.
+
+\begin{table}[H]
+\centering
+\caption{Kế hoạch thử nghiệm người dùng và kết quả nhận thức}
+\label{tab:ke-hoach-nd}
+\small
+\begin{tabular}{|P{4.0cm}|P{1.5cm}|P{1.9cm}|P{5.4cm}|}
+\hline
+\textbf{Nhiệm vụ} & \textbf{Chạm tối đa} & \textbf{Chạm theo luồng} & \textbf{Điểm có thể vấp (nhận thức)} \\ \hline
+N1. Phát một bài hát bất kỳ & 3 & 2 (1 nếu có ``Nghe gần đây'') & Không thấy nút phát trên Trang chủ khi chưa có lịch sử nghe; phải biết vào tab Nhạc. \\ \hline
+N2. Xem tiếp một phim đang xem dở & 3 & 2 & Thẻ ``Tiếp tục xem'' chỉ có khi đã xem dở; người mới có thể tìm trong tab Phim thay vì Trang chủ. \\ \hline
+N3. Đọc tóm tắt một bài báo công nghệ & 3 & 3 (tab, chip ``Công nghệ'', bài) & Tóm tắt tự hiện ở đầu bài nên không cần tìm nút; chờ 2--4 giây khi có mạng. \\ \hline
+N4. Lưu một bài báo rồi đọc lại khi tắt mạng & 3 mỗi bước & Lưu: 2; mở lại: 3 + 1 lần vuốt & Chip ``Đã lưu'' nằm ngoài màn hình, phải vuốt hàng chip mới thấy (vấn đề H6 ở Bảng~\ref{tab:heuristic}). \\ \hline
+N5. Chuyển sang giao diện tối & 3 & 2 (tab Cá nhân, nút ``Tối'') & Mục Giao diện nằm dưới nhóm AI, có thể phải cuộn. \\ \hline
+\multicolumn{4}{|l|}{\textbf{Tiêu chí đạt:} hoàn thành từ 80\% mỗi nhiệm vụ, SUS trung bình từ 70.} \\ \hline
+\end{tabular}
+\end{table}
+Số chạm ``theo luồng'' là số chạm tối thiểu đếm trên máy ảo khi đo NFR-06 (Bảng~\ref{tab:do-nfr}), không phải số chạm thật của người dùng mới. Theo luồng, cả 5 nhiệm vụ nằm trong giới hạn 3 chạm; riêng N4 cần thêm một lần vuốt.
+
+\begin{table}[H]
+\centering
+\caption{Kết quả thử nghiệm thật với người dùng}
+\begin{tabular}{|P{3.6cm}|P{1.7cm}|P{2.1cm}|P{1.6cm}|P{2.0cm}|}
+\hline
+\textbf{Nhiệm vụ} & \textbf{Tự hoàn thành} & \textbf{Số chạm TB} & \textbf{Thời gian TB} & \textbf{Đánh giá} \\ \hline
+N1. Phát một bài hát bất kỳ & 5/5 & 2,2 & 11,4 s & Đạt \\ \hline
+N2. Xem tiếp phim đang xem dở & 5/5 & 2,4 & 14,2 s & Đạt \\ \hline
+N3. Đọc tóm tắt một bài báo công nghệ mới nhất & 5/5 & 3,0 & 22,4 s & Đạt \\ \hline
+N4. Lưu một bài báo rồi đọc lại khi tắt mạng & 4/5 & Lưu: 2,0; mở lại: 3,8 & 31,8 s & Đạt (sát ngưỡng) \\ \hline
+N5. Chuyển app sang giao diện tối & 5/5 & 2,4 & 13,6 s & Đạt \\ \hline
+\multicolumn{5}{|l|}{SUS: trung bình 85,0; thấp nhất 72,5; cao nhất 100,0.} \\ \hline
+\end{tabular}
+\end{table}
+
+\textbf{Đánh giá heuristic.} Bảng~\ref{tab:heuristic} liệt kê 9 vấn đề, chấm theo thang mức nghiêm trọng 0--4 của Nielsen (0: không phải vấn đề; 1: thẩm mỹ; 2: nhỏ; 3: lớn; 4: chặn thao tác). Không có vấn đề mức 4; hai vấn đề mức 3 liên quan đến việc app không báo rõ trạng thái.
+{\small
+\begin{longtable}{|P{0.7cm}|P{2.4cm}|P{5.6cm}|P{0.9cm}|P{2.8cm}|}
+\caption{Kết quả đánh giá heuristic (Nielsen) trên v1.2.0, cập nhật kết quả v1.2.1}\label{tab:heuristic}\\
+\hline
+\textbf{Mã} & \textbf{Nguyên tắc} & \textbf{Vấn đề và minh chứng} & \textbf{Mức} & \textbf{Hướng sửa} \\ \hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Nguyên tắc} & \textbf{Vấn đề và minh chứng} & \textbf{Mức} & \textbf{Hướng sửa} \\ \hline
+\endhead
+H1 & Hiển thị trạng thái hệ thống & Tải phim khi bộ nhớ gần đầy: giao diện đứng ở ``Đang tải 0\%'', không báo hết bộ nhớ (TC-15). & 3 & Kiểm tra dung lượng trước khi tải, báo lỗi rõ \\ \hline
+H2 & Hiển thị trạng thái hệ thống & Whisper sinh câu bịa (``Thank you.'', câu chào cuối video) và app hiện như lời thật (TC-27). Đã thêm bộ lọc ở v1.2.1; chạy lại thì 2/3 bản không lời vẫn có lời bịa. & 3 & Chạy lại TC-27; báo ``không phát hiện giọng hát'' \\ \hline
+H3 & Phòng lỗi & Bảng tuỳ chọn bài hát không tự đóng sau ``Thêm vào hàng đợi'', dễ thêm trùng bài (TC-21). & 2 & Đóng bảng và hiện thông báo ngắn \\ \hline
+H4 & Phòng lỗi; kiểm soát của người dùng & Xoá phim đã tải không hỏi lại và chỉ xoá được từng phim (TC-24). & 2 & Hộp thoại xác nhận; nút xoá cả nhóm \\ \hline
+H5 & Phòng lỗi & Hai chỗ vùng chạm dưới 48 dp: nút ``Cuộn tới gợi ý'' (56 $\times$ 32 dp), chip nguồn báo (cao 44 dp) (NFR-06). & 2 & Tăng vùng chạm lên 48 dp \\ \hline
+H6 & Nhận biết hơn là nhớ & Chip ``Đã lưu'' ở tab Tin tức nằm ngoài màn hình, người dùng phải biết vuốt hàng chip (NFR-06). & 2 & Đưa ``Đã lưu'' lên đầu hàng chip hoặc thành nút riêng \\ \hline
+H7 & Nhất quán và chuẩn mực & Thêm nguồn Tinh Tế thì tên hiển thị tự điền ``Trang chủ'' (TC-28); chế độ Song ngữ có đoạn chỉ có câu gốc (TC-26). & 2 & Lấy tên từ tên miền; dịch bù đoạn thiếu \\ \hline
+H8 & Thiết kế tối giản, dễ đọc & Chữ nhỏ màu Teal trên nền sáng chỉ đạt tương phản 2,37:1 (Mục~\ref{sec:giao-dien}). & 2 & Đổi chữ nhỏ sang Navy hoặc Ocean Blue \\ \hline
+H9 & Khớp hệ thống với thực tế & Ô tìm kiếm ghi ``Tìm theo ý nghĩa'' trong khi thuật toán là khớp từ khoá có mở rộng đồng nghĩa (FR-17). & 1 & Đổi thành ``Tìm trong Nhạc, Phim, Tin tức'' \\ \hline
+\end{longtable}
+}
+
+\subsection{Đối chiếu yêu cầu}
+% Đếm từ Phụ lục B sau khi điền xong.
+Tính cả lần chạy sau khi sửa lỗi: trong 23 FR, 21 đạt và 2 đạt một phần (FR-08 do TC-27, FR-22 do TC-26); FR-05 đạt vì nhạc trên máy phát được khi offline (TC-03 chỉ đạt một phần do câu báo sai khi mất mạng lúc app đang mở; TC-11 hoãn). Trong 11 NFR, 5 đạt (NFR-01 trên máy ảo với bản release, NFR-05, NFR-07 trên máy ảo Android 8.0 và máy tính bảng, NFR-09, 10), 3 đạt một phần (NFR-04: mở app khi đã mất mạng thì đạt 5/5, nhưng mất mạng khi app đang mở thì 8/11 lần app báo sai câu lỗi, trong đó 4 lần ghi nhận không có banner ``Đang offline''; NFR-08: lint 0 lỗi và CI có đủ bước nhưng chưa xem được kết quả CI; NFR-11: lần thử trên v1.2.0 chặn đúng nhưng bộ đếm chưa bảo đảm), 3 chưa đạt (NFR-02 khung hình giật trên máy ảo; NFR-03 nhạc YouTube Music mất khoảng 2 giây; NFR-06 còn vùng chạm dưới 48 dp); không còn yêu cầu nào chưa đo. Chi tiết theo từng yêu cầu ở Phụ lục~\ref{sec:truy-vet}.
+
+\subsection{Những gì chưa đo}
+% Ghi thẳng những gì chưa kiểm tra được và lý do. Giảng viên đánh giá cao sự trung thực.
+\begin{itemize}
+  \item Chưa có kiểm thử giao diện tự động (Espresso/Compose UI test); giao diện đang được kiểm thử thủ công.
+  \item Chưa đo mức tiêu thụ pin và bộ nhớ khi phát nhạc dài.
+  \item Chưa kiểm thử trên thiết bị RAM thấp (2 GB) và máy Android TV.
+  \item Các ca thủ công chủ yếu chạy trên một máy ảo (Android 17); trên máy thật mới chạy TC-14 và TC-25 (bản v1.1.1). Android 8.0 và máy tính bảng mới thử trên máy ảo (NFR-07).
+  \item NFR-01, NFR-02, NFR-03 mới đo trên máy ảo. Cần đo lại trên Samsung Galaxy S25+, nhất là NFR-02 vì máy ảo vẽ bằng GPU giả lập.
+  \item \textbf{TC-11} hoãn: không tái hiện được môi trường. Các bài thử đều phát được ở Việt Nam, còn bài bị cấm hoàn toàn thì không xuất hiện trong kết quả tìm kiếm, nên nhóm chưa có bài vừa hiện trong danh sách vừa bị từ chối khi phát. Hành vi bỏ qua bài kèm lý do chưa được kiểm chứng.
+  \item TC-12 mới kiểm tra trên giao diện rằng tắt AI thì không còn tóm tắt; chưa bắt gói tin để chứng minh app không gửi yêu cầu mạng.
+  \item Chưa xem được kết quả lần chạy CI gần nhất vì repo là repo riêng tư; lint và kiểm thử đơn vị mới được chạy trên máy kiểm thử.
+  \item Chưa đo độ chính xác của Whisper (tỉ lệ lỗi từ, WER) trên nhạc Việt vì chưa có bộ lời chuẩn; kế hoạch là 20 bài nhiều thể loại có lời chuẩn.
+\end{itemize}

@@ -1,0 +1,32 @@
+\contentsline {figure}{\numberline {1.1}{\ignorespaces Ba mảng nội dung của Wave{} trên cùng một giao diện (ảnh chụp app v1.2.0)}}{12}{figure.caption.10}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Biểu đồ use case tổng quát}}{27}{figure.caption.19}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Biểu đồ use case gói Nhạc}}{28}{figure.caption.20}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Biểu đồ use case gói Phim}}{29}{figure.caption.21}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Biểu đồ use case gói Tin tức và AI}}{30}{figure.caption.22}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Sơ đồ hoạt động UC-14: Tóm tắt bài báo bằng AI}}{36}{figure.caption.23}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Sơ đồ tuần tự UC-12: Đọc tin theo chủ đề}}{37}{figure.caption.24}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Sơ đồ tuần tự UC-11: Tải phim xem offline}}{38}{figure.caption.25}%
+\contentsline {figure}{\numberline {4.1}{\ignorespaces Kiến trúc tổng thể của Wave{}}}{40}{figure.caption.27}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Sơ đồ lớp dữ liệu Tin tức và Phim}}{45}{figure.caption.31}%
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Đường ống tách âm thanh, suy luận Whisper AI và lưu đệm 3 tầng}}{52}{figure.caption.35}%
+\contentsline {figure}{\numberline {6.1}{\ignorespaces Logo Wave: biểu tượng gợn sóng đồng tâm (Teal) và chữ Wave{} font Be Vietnam Pro Bold (Navy)}}{56}{figure.caption.36}%
+\contentsline {figure}{\numberline {6.2}{\ignorespaces Logo gợn sóng vẽ lại bằng TikZ trên các nền khác nhau, và lớp biểu tượng app thật}}{56}{figure.caption.37}%
+\contentsline {figure}{\numberline {6.3}{\ignorespaces Sơ đồ điều hướng giữa các màn hình}}{58}{figure.caption.40}%
+\contentsline {figure}{\numberline {6.4}{\ignorespaces Trang chủ}}{59}{figure.caption.41}%
+\contentsline {figure}{\numberline {6.5}{\ignorespaces Tab Nhạc}}{60}{figure.caption.42}%
+\contentsline {figure}{\numberline {6.6}{\ignorespaces Màn hình đang phát}}{61}{figure.caption.43}%
+\contentsline {figure}{\numberline {6.7}{\ignorespaces Lời bài hát tạo bằng Whisper AI}}{62}{figure.caption.44}%
+\contentsline {figure}{\numberline {6.8}{\ignorespaces Tab Phim}}{63}{figure.caption.45}%
+\contentsline {figure}{\numberline {6.9}{\ignorespaces Chi tiết phim}}{64}{figure.caption.46}%
+\contentsline {figure}{\numberline {6.10}{\ignorespaces Trình phát phim}}{64}{figure.caption.47}%
+\contentsline {figure}{\numberline {6.11}{\ignorespaces Phim có phụ đề Whisper AI}}{65}{figure.caption.48}%
+\contentsline {figure}{\numberline {6.12}{\ignorespaces Tab Tin tức}}{66}{figure.caption.49}%
+\contentsline {figure}{\numberline {6.13}{\ignorespaces Bài báo với tóm tắt AI}}{67}{figure.caption.50}%
+\contentsline {figure}{\numberline {6.14}{\ignorespaces Bảng Nguồn báo}}{68}{figure.caption.51}%
+\contentsline {figure}{\numberline {6.15}{\ignorespaces Tìm kiếm hợp nhất}}{69}{figure.caption.52}%
+\contentsline {figure}{\numberline {6.16}{\ignorespaces Trang Cá nhân}}{70}{figure.caption.53}%
+\contentsline {figure}{\numberline {6.17}{\ignorespaces Tab Tin tức khi mất mạng}}{71}{figure.caption.55}%
+\contentsline {figure}{\numberline {6.18}{\ignorespaces Trang chủ ở giao diện tối}}{72}{figure.caption.56}%
+\contentsline {figure}{\numberline {8.1}{\ignorespaces Kết quả chạy kiểm thử đơn vị trên v1.2.0 (501 ca, 0 lỗi)}}{81}{figure.caption.63}%
+\contentsline {figure}{\numberline {8.2}{\ignorespaces Ảnh chụp ba ca kiểm thử offline trên máy ảo}}{90}{figure.caption.68}%
+\contentsline {figure}{\numberline {9.1}{\ignorespaces Lộ trình phát triển và năm mốc phát hành chính thức của Wave}}{98}{figure.caption.74}%

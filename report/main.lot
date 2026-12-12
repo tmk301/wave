@@ -1,0 +1,60 @@
+\contentsline {table}{\numberline {1.1}{\ignorespaces Phân tích SWOT của dự án Wave (v1.2.1)}}{13}{table.caption.12}%
+\contentsline {table}{\numberline {1.2}{\ignorespaces Cách kiểm chứng từng vế trong điểm khác biệt của Wave}}{13}{table.caption.14}%
+\contentsline {table}{\numberline {1.3}{\ignorespaces Chỉ số thành công}}{15}{table.caption.15}%
+\contentsline {table}{\numberline {2.1}{\ignorespaces So sánh các ứng dụng giải trí hiện có với Wave{}}}{17}{table.caption.16}%
+\contentsline {table}{\numberline {3.1}{\ignorespaces Persona}}{21}{table.caption.17}%
+\contentsline {table}{\numberline {3.2}{\ignorespaces Yêu cầu chức năng}}{22}{table.3.2}%
+\contentsline {table}{\numberline {3.3}{\ignorespaces Yêu cầu phi chức năng}}{24}{table.3.3}%
+\contentsline {table}{\numberline {3.4}{\ignorespaces Các tác nhân của hệ thống}}{25}{table.caption.18}%
+\contentsline {table}{\numberline {3.5}{\ignorespaces Danh sách use case}}{26}{table.3.5}%
+\contentsline {table}{\numberline {3.6}{\ignorespaces Đặc tả use case UC-01}}{30}{table.3.6}%
+\contentsline {table}{\numberline {3.7}{\ignorespaces Đặc tả use case UC-02}}{31}{table.3.7}%
+\contentsline {table}{\numberline {3.8}{\ignorespaces Đặc tả use case UC-05}}{31}{table.3.8}%
+\contentsline {table}{\numberline {3.9}{\ignorespaces Đặc tả use case UC-10}}{32}{table.3.9}%
+\contentsline {table}{\numberline {3.10}{\ignorespaces Đặc tả use case UC-11}}{32}{table.3.10}%
+\contentsline {table}{\numberline {3.11}{\ignorespaces Đặc tả use case UC-12}}{33}{table.3.11}%
+\contentsline {table}{\numberline {3.12}{\ignorespaces Đặc tả use case UC-13}}{34}{table.3.12}%
+\contentsline {table}{\numberline {3.13}{\ignorespaces Đặc tả use case UC-14}}{34}{table.3.13}%
+\contentsline {table}{\numberline {3.14}{\ignorespaces Đặc tả use case UC-17}}{35}{table.3.14}%
+\contentsline {table}{\numberline {3.15}{\ignorespaces Các ràng buộc kỹ thuật và pháp lý của dự án}}{38}{table.caption.26}%
+\contentsline {table}{\numberline {4.1}{\ignorespaces Phân bổ các luồng thực thi trong ứng dụng Android}}{41}{table.caption.28}%
+\contentsline {table}{\numberline {4.2}{\ignorespaces Các mẫu thiết kế áp dụng trong hệ thống Wave}}{42}{table.caption.29}%
+\contentsline {table}{\numberline {4.3}{\ignorespaces Danh mục các thành phần chính ở phía Android và máy chủ biên}}{43}{table.4.3}%
+\contentsline {table}{\numberline {4.4}{\ignorespaces Các tệp dữ liệu lưu trên máy}}{45}{table.caption.30}%
+\contentsline {table}{\numberline {4.5}{\ignorespaces Ngưỡng làm mới dữ liệu}}{46}{table.caption.32}%
+\contentsline {table}{\numberline {4.6}{\ignorespaces Các tình huống lỗi và cách xử lý}}{47}{table.4.6}%
+\contentsline {table}{\numberline {4.7}{\ignorespaces Phân định rõ dữ liệu lưu trên máy và dữ liệu gửi ra mạng}}{49}{table.caption.33}%
+\contentsline {table}{\numberline {4.8}{\ignorespaces Mô hình mối đe doạ và biện pháp bảo vệ trong Wave v1.2.1}}{49}{table.caption.34}%
+\contentsline {table}{\numberline {4.9}{\ignorespaces Các quyết định kiến trúc}}{50}{table.4.9}%
+\contentsline {table}{\numberline {6.1}{\ignorespaces Bảng màu Wave}}{57}{table.caption.38}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Hệ thống phông chữ \emph {Be Vietnam Pro} đóng gói ngoại tuyến}}{57}{table.caption.39}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Nguyên tắc UI/UX và nơi áp dụng}}{57}{table.6.3}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Các nhóm tuỳ chọn kiểm soát trong màn hình Cá nhân (\texttt {ProfileScreen.kt})}}{71}{table.caption.54}%
+\contentsline {table}{\numberline {7.1}{\ignorespaces Công nghệ sử dụng}}{74}{table.7.1}%
+\contentsline {table}{\numberline {7.2}{\ignorespaces Công nghệ và phiên bản sử dụng trong Wave v1.2.1}}{75}{table.caption.57}%
+\contentsline {table}{\numberline {7.3}{\ignorespaces Phương án công nghệ đã cân nhắc}}{75}{table.7.3}%
+\contentsline {table}{\numberline {7.4}{\ignorespaces Quy mô mã nguồn ở commit v1.2.0 (\code {e056d1a}), đếm bằng \code {wc -l} gồm cả dòng trống và chú thích}}{77}{table.caption.58}%
+\contentsline {table}{\numberline {7.5}{\ignorespaces Các công cụ và cờ build tự động hoá trong dự án Wave}}{77}{table.caption.59}%
+\contentsline {table}{\numberline {7.6}{\ignorespaces Kích thước thực tế các gói APK phát hành Wave v1.2.0 (versionCode = 4)}}{78}{table.caption.60}%
+\contentsline {table}{\numberline {7.7}{\ignorespaces Giấy phép thành phần mã nguồn mở và nguồn nội dung của Wave}}{78}{table.caption.61}%
+\contentsline {table}{\numberline {8.1}{\ignorespaces Kiểm thử đơn vị cho phần Wave{}}}{80}{table.caption.62}%
+\contentsline {table}{\numberline {8.2}{\ignorespaces Phân loại 528 ca kiểm thử tự động ở bản v1.2.0 (501 ca app, 12 ca \code {sharedUi}, 15 ca \code {wave-api})}}{81}{table.8.2}%
+\contentsline {table}{\numberline {8.3}{\ignorespaces Kết quả kiểm tra tĩnh và toàn vẹn gói phát hành Wave v1.2.0}}{82}{table.caption.64}%
+\contentsline {table}{\numberline {8.4}{\ignorespaces Thiết bị kiểm thử}}{83}{table.caption.65}%
+\contentsline {table}{\numberline {8.5}{\ignorespaces Kết quả đo yêu cầu phi chức năng}}{84}{table.caption.66}%
+\contentsline {table}{\numberline {8.6}{\ignorespaces Phân công chạy ca kiểm thử thủ công}}{85}{table.caption.67}%
+\contentsline {table}{\numberline {8.7}{\ignorespaces Kết quả kiểm thử thủ công}}{86}{table.8.7}%
+\contentsline {table}{\numberline {8.8}{\ignorespaces Ca kiểm thử không đạt, lỗi phát hiện thêm và cách xử lý}}{91}{table.8.8}%
+\contentsline {table}{\numberline {8.9}{\ignorespaces Nhật ký các lỗi thực tế phát hiện khi tích hợp và cách khắc phục}}{93}{table.caption.69}%
+\contentsline {table}{\numberline {8.10}{\ignorespaces Kế hoạch thử nghiệm người dùng và kết quả nhận thức}}{94}{table.caption.70}%
+\contentsline {table}{\numberline {8.11}{\ignorespaces Kết quả thử nghiệm thật với người dùng}}{94}{table.caption.71}%
+\contentsline {table}{\numberline {8.12}{\ignorespaces Kết quả đánh giá heuristic (Nielsen) trên v1.2.0, cập nhật kết quả v1.2.1}}{95}{table.8.12}%
+\contentsline {table}{\numberline {9.1}{\ignorespaces Phân công công việc}}{97}{table.caption.72}%
+\contentsline {table}{\numberline {9.2}{\ignorespaces Các mốc chính}}{98}{table.caption.73}%
+\contentsline {table}{\numberline {9.3}{\ignorespaces Các thay đổi lớn so với kế hoạch ban đầu}}{99}{table.caption.75}%
+\contentsline {table}{\numberline {9.4}{\ignorespaces Rủi ro và cách giảm thiểu}}{100}{table.caption.76}%
+\contentsline {table}{\numberline {10.1}{\ignorespaces Lộ trình phát triển}}{105}{table.caption.77}%
+\contentsline {table}{\numberline {B.1}{\ignorespaces Truy vết yêu cầu chức năng}}{109}{table.B.1}%
+\contentsline {table}{\numberline {D.1}{\ignorespaces Phiếu ghi chép thử nghiệm người dùng (mẫu)}}{112}{table.caption.79}%
+\contentsline {table}{\numberline {E.1}{\ignorespaces Danh mục 16 phim giấy phép mở trong \texttt {wave\_movies\_seed.json}}}{113}{table.E.1}%
+\contentsline {table}{\numberline {E.2}{\ignorespaces 23 nguồn RSS công khai mặc định của bốn toà soạn Việt Nam (\texttt {rssFeeds.ts})}}{113}{table.caption.80}%

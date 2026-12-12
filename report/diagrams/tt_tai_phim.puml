@@ -1,0 +1,44 @@
+@startuml tt_tai_phim
+!include _wave_style.iuml
+title Sơ đồ tuần tự UC-11: Tải phim xem offline (tải tiếp khi mất mạng)
+autonumber
+
+actor "Người dùng" as U
+participant "MovieDetailScreen" as UI
+participant "WaveMovieRepository" as Repo
+participant "WorkManager" as WM
+participant "WaveMovieDownloadWorker" as W
+database "WaveMovieStore\n(<id>.mp4.part, <id>.mp4)" as Store
+participant "Máy chủ phim\n(Archive.org / Blender)" as Src
+
+U -> UI : Chạm "Tải xem offline"
+UI -> Repo : download(context, movie)
+Repo -> Store : ghi trạng thái QUEUED
+Repo -> WM : enqueueUniqueWork(KEEP)\nđiều kiện: có mạng\nthử lại: lũy thừa, từ 15 giây
+WM -> W : doWork() khi có mạng
+W -> Store : đọc số byte đã có trong .mp4.part
+alt Chưa có phần nào
+  W -> Src : GET (HTTPS)
+else Đã có N byte
+  W -> Src : GET, Range: bytes=N-
+end
+alt 200 hoặc 206
+  Src --> W : dữ liệu phim
+  loop mỗi 64 KB
+    W -> Store : ghi tiếp vào .mp4.part
+    W -> Store : cập nhật % (tối đa 4 lần/giây)
+  end
+  W -> Store : đổi tên .mp4.part thành .mp4, ghi COMPLETED
+  Store --> UI : StateFlow: nhãn "Offline"
+else Lỗi 5xx
+  W --> WM : Result.retry()
+else Lỗi HTTP khác
+  W -> Store : ghi FAILED
+  W --> WM : Result.failure()
+end
+
+== Mất mạng hoặc lỗi ghi tệp giữa chừng ==
+W -> Store : ghi QUEUED (giữ nguyên .mp4.part)
+W --> WM : Result.retry()
+WM -> W : chạy lại khi có mạng, tải tiếp từ byte N
+@enduml

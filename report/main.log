@@ -1,0 +1,2675 @@
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.9.16)  12 DEC 2026 18:36
+entering extended mode
+ restricted \write18 enabled.
+ file:line:error style messages enabled.
+ %&-line parsing enabled.
+**d:/User_Files/Downloads/term_261/APP/Wave/report/main.tex
+(d:/User_Files/Downloads/term_261/APP/Wave/report/main.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+(C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/base\article.cls
+Document Class: article 2025/01/22 v1.4n Standard LaTeX document class
+(C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/base\size10.clo
+File: size10.clo 2025/01/22 v1.4n Standard LaTeX file (size option)
+)
+\c@part=\count275
+\c@section=\count276
+\c@subsection=\count277
+\c@subsubsection=\count278
+\c@paragraph=\count279
+\c@subparagraph=\count280
+\c@figure=\count281
+\c@table=\count282
+\abovecaptionskip=\skip49
+\belowcaptionskip=\skip50
+\bibindent=\dimen148
+) (hcmut.sty (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/a4wide\a4wide.sty
+Package: a4wide 1994/08/30
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/ntgclass\a4.sty
+Package: a4 2025/12/29 v1.2g A4 based page layout
+)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amssymb.sty
+Package: amssymb 2013/01/14 v3.01 AMS font symbols
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\amsfonts.sty
+Package: amsfonts 2013/01/14 v3.01 Basic AMSFonts support
+\@emptytoks=\toks17
+\symAMSa=\mathgroup4
+\symAMSb=\mathgroup5
+LaTeX Font Info:    Redeclaring math symbol \hbar on input line 98.
+LaTeX Font Info:    Overwriting math alphabet `\mathfrak' in version `bold'
+(Font)                  U/euf/m/n --> U/euf/b/n on input line 106.
+)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/base\latexsym.sty
+Package: latexsym 1998/08/17 v2.2e Standard LaTeX package (lasy symbols)
+\symlasy=\mathgroup6
+LaTeX Font Info:    Overwriting symbol font `lasy' in version `bold'
+(Font)                  U/lasy/m/n --> U/lasy/b/n on input line 52.
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/tools\array.sty
+Package: array 2025/09/25 v2.6n Tabular extension package (FMi)
+\col@sep=\dimen149
+\ar@mcellbox=\box53
+\extrarowheight=\dimen150
+\NC@list=\toks18
+\extratabsurround=\skip51
+\backup@length=\skip52
+\ar@cellbox=\box54
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/tools\hhline.sty
+Package: hhline 2020/01/04 v2.04 Table rule package (DPC)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/fancyhdr\fancyhdr.sty
+Package: fancyhdr 2025/02/07 v5.2 Extensive control of page headers and footers
+\f@nch@headwidth=\skip53
+\f@nch@offset@elh=\skip54
+\f@nch@offset@erh=\skip55
+\f@nch@offset@olh=\skip56
+\f@nch@offset@orh=\skip57
+\f@nch@offset@elf=\skip58
+\f@nch@offset@erf=\skip59
+\f@nch@offset@olf=\skip60
+\f@nch@offset@orf=\skip61
+\f@nch@height=\skip62
+\f@nch@footalignment=\skip63
+\f@nch@widthL=\skip64
+\f@nch@widthC=\skip65
+\f@nch@widthR=\skip66
+\@temptokenb=\toks19
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/base\fontenc.sty
+Package: fontenc 2025/07/18 v2.1d Standard LaTeX package
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/cyrillic\t2aenc.def
+File: t2aenc.def 2023/11/07 v1.0k Cyrillic encoding definition file
+Now handling font encoding T2A ...
+... processing UTF-8 mapping file for font encoding T2A
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/base\t2aenc.dfu
+File: t2aenc.dfu 2022/06/07 v1.3c UTF-8 support
+   defining Unicode char U+00A4 (decimal 164)
+   defining Unicode char U+00A7 (decimal 167)
+   defining Unicode char U+00AB (decimal 171)
+   defining Unicode char U+00BB (decimal 187)
+   defining Unicode char U+0131 (decimal 305)
+   defining Unicode char U+0237 (decimal 567)
+   defining Unicode char U+0400 (decimal 1024)
+   defining Unicode char U+0401 (decimal 1025)
+   defining Unicode char U+0402 (decimal 1026)
+   defining Unicode char U+0403 (decimal 1027)
+   defining Unicode char U+0404 (decimal 1028)
+   defining Unicode char U+0405 (decimal 1029)
+   defining Unicode char U+0406 (decimal 1030)
+   defining Unicode char U+0407 (decimal 1031)
+   defining Unicode char U+0408 (decimal 1032)
+   defining Unicode char U+0409 (decimal 1033)
+   defining Unicode char U+040A (decimal 1034)
+   defining Unicode char U+040B (decimal 1035)
+   defining Unicode char U+040C (decimal 1036)
+   defining Unicode char U+040D (decimal 1037)
+   defining Unicode char U+040E (decimal 1038)
+   defining Unicode char U+040F (decimal 1039)
+   defining Unicode char U+0410 (decimal 1040)
+   defining Unicode char U+0411 (decimal 1041)
+   defining Unicode char U+0412 (decimal 1042)
+   defining Unicode char U+0413 (decimal 1043)
+   defining Unicode char U+0414 (decimal 1044)
+   defining Unicode char U+0415 (decimal 1045)
+   defining Unicode char U+0416 (decimal 1046)
+   defining Unicode char U+0417 (decimal 1047)
+   defining Unicode char U+0418 (decimal 1048)
+   defining Unicode char U+0419 (decimal 1049)
+   defining Unicode char U+041A (decimal 1050)
+   defining Unicode char U+041B (decimal 1051)
+   defining Unicode char U+041C (decimal 1052)
+   defining Unicode char U+041D (decimal 1053)
+   defining Unicode char U+041E (decimal 1054)
+   defining Unicode char U+041F (decimal 1055)
+   defining Unicode char U+0420 (decimal 1056)
+   defining Unicode char U+0421 (decimal 1057)
+   defining Unicode char U+0422 (decimal 1058)
+   defining Unicode char U+0423 (decimal 1059)
+   defining Unicode char U+0424 (decimal 1060)
+   defining Unicode char U+0425 (decimal 1061)
+   defining Unicode char U+0426 (decimal 1062)
+   defining Unicode char U+0427 (decimal 1063)
+   defining Unicode char U+0428 (decimal 1064)
+   defining Unicode char U+0429 (decimal 1065)
+   defining Unicode char U+042A (decimal 1066)
+   defining Unicode char U+042B (decimal 1067)
+   defining Unicode char U+042C (decimal 1068)
+   defining Unicode char U+042D (decimal 1069)
+   defining Unicode char U+042E (decimal 1070)
+   defining Unicode char U+042F (decimal 1071)
+   defining Unicode char U+0430 (decimal 1072)
+   defining Unicode char U+0431 (decimal 1073)
+   defining Unicode char U+0432 (decimal 1074)
+   defining Unicode char U+0433 (decimal 1075)
+   defining Unicode char U+0434 (decimal 1076)
+   defining Unicode char U+0435 (decimal 1077)
+   defining Unicode char U+0436 (decimal 1078)
+   defining Unicode char U+0437 (decimal 1079)
+   defining Unicode char U+0438 (decimal 1080)
+   defining Unicode char U+0439 (decimal 1081)
+   defining Unicode char U+043A (decimal 1082)
+   defining Unicode char U+043B (decimal 1083)
+   defining Unicode char U+043C (decimal 1084)
+   defining Unicode char U+043D (decimal 1085)
+   defining Unicode char U+043E (decimal 1086)
+   defining Unicode char U+043F (decimal 1087)
+   defining Unicode char U+0440 (decimal 1088)
+   defining Unicode char U+0441 (decimal 1089)
+   defining Unicode char U+0442 (decimal 1090)
+   defining Unicode char U+0443 (decimal 1091)
+   defining Unicode char U+0444 (decimal 1092)
+   defining Unicode char U+0445 (decimal 1093)
+   defining Unicode char U+0446 (decimal 1094)
+   defining Unicode char U+0447 (decimal 1095)
+   defining Unicode char U+0448 (decimal 1096)
+   defining Unicode char U+0449 (decimal 1097)
+   defining Unicode char U+044A (decimal 1098)
+   defining Unicode char U+044B (decimal 1099)
+   defining Unicode char U+044C (decimal 1100)
+   defining Unicode char U+044D (decimal 1101)
+   defining Unicode char U+044E (decimal 1102)
+   defining Unicode char U+044F (decimal 1103)
+   defining Unicode char U+0450 (decimal 1104)
+   defining Unicode char U+0451 (decimal 1105)
+   defining Unicode char U+0452 (decimal 1106)
+   defining Unicode char U+0453 (decimal 1107)
+   defining Unicode char U+0454 (decimal 1108)
+   defining Unicode char U+0455 (decimal 1109)
+   defining Unicode char U+0456 (decimal 1110)
+   defining Unicode char U+0457 (decimal 1111)
+   defining Unicode char U+0458 (decimal 1112)
+   defining Unicode char U+0459 (decimal 1113)
+   defining Unicode char U+045A (decimal 1114)
+   defining Unicode char U+045B (decimal 1115)
+   defining Unicode char U+045C (decimal 1116)
+   defining Unicode char U+045D (decimal 1117)
+   defining Unicode char U+045E (decimal 1118)
+   defining Unicode char U+045F (decimal 1119)
+   defining Unicode char U+0490 (decimal 1168)
+   defining Unicode char U+0491 (decimal 1169)
+   defining Unicode char U+0492 (decimal 1170)
+   defining Unicode char U+0493 (decimal 1171)
+   defining Unicode char U+0496 (decimal 1174)
+   defining Unicode char U+0497 (decimal 1175)
+   defining Unicode char U+0498 (decimal 1176)
+   defining Unicode char U+0499 (decimal 1177)
+   defining Unicode char U+049A (decimal 1178)
+   defining Unicode char U+049B (decimal 1179)
+   defining Unicode char U+049C (decimal 1180)
+   defining Unicode char U+049D (decimal 1181)
+   defining Unicode char U+04A0 (decimal 1184)
+   defining Unicode char U+04A1 (decimal 1185)
+   defining Unicode char U+04A2 (decimal 1186)
+   defining Unicode char U+04A3 (decimal 1187)
+   defining Unicode char U+04A4 (decimal 1188)
+   defining Unicode char U+04A5 (decimal 1189)
+   defining Unicode char U+04AA (decimal 1194)
+   defining Unicode char U+04AB (decimal 1195)
+   defining Unicode char U+04AE (decimal 1198)
+   defining Unicode char U+04AF (decimal 1199)
+   defining Unicode char U+04B0 (decimal 1200)
+   defining Unicode char U+04B1 (decimal 1201)
+   defining Unicode char U+04B2 (decimal 1202)
+   defining Unicode char U+04B3 (decimal 1203)
+   defining Unicode char U+04B6 (decimal 1206)
+   defining Unicode char U+04B7 (decimal 1207)
+   defining Unicode char U+04B8 (decimal 1208)
+   defining Unicode char U+04B9 (decimal 1209)
+   defining Unicode char U+04BA (decimal 1210)
+   defining Unicode char U+04BB (decimal 1211)
+   defining Unicode char U+04C0 (decimal 1216)
+   defining Unicode char U+04C1 (decimal 1217)
+   defining Unicode char U+04C2 (decimal 1218)
+   defining Unicode char U+04D0 (decimal 1232)
+   defining Unicode char U+04D1 (decimal 1233)
+   defining Unicode char U+04D2 (decimal 1234)
+   defining Unicode char U+04D3 (decimal 1235)
+   defining Unicode char U+04D4 (decimal 1236)
+   defining Unicode char U+04D5 (decimal 1237)
+   defining Unicode char U+04D6 (decimal 1238)
+   defining Unicode char U+04D7 (decimal 1239)
+   defining Unicode char U+04D8 (decimal 1240)
+   defining Unicode char U+04D9 (decimal 1241)
+   defining Unicode char U+04DA (decimal 1242)
+   defining Unicode char U+04DB (decimal 1243)
+   defining Unicode char U+04DC (decimal 1244)
+   defining Unicode char U+04DD (decimal 1245)
+   defining Unicode char U+04DE (decimal 1246)
+   defining Unicode char U+04DF (decimal 1247)
+   defining Unicode char U+04E2 (decimal 1250)
+   defining Unicode char U+04E3 (decimal 1251)
+   defining Unicode char U+04E4 (decimal 1252)
+   defining Unicode char U+04E5 (decimal 1253)
+   defining Unicode char U+04E6 (decimal 1254)
+   defining Unicode char U+04E7 (decimal 1255)
+   defining Unicode char U+04E8 (decimal 1256)
+   defining Unicode char U+04E9 (decimal 1257)
+   defining Unicode char U+04EC (decimal 1260)
+   defining Unicode char U+04ED (decimal 1261)
+   defining Unicode char U+04EE (decimal 1262)
+   defining Unicode char U+04EF (decimal 1263)
+   defining Unicode char U+04F0 (decimal 1264)
+   defining Unicode char U+04F1 (decimal 1265)
+   defining Unicode char U+04F2 (decimal 1266)
+   defining Unicode char U+04F3 (decimal 1267)
+   defining Unicode char U+04F4 (decimal 1268)
+   defining Unicode char U+04F5 (decimal 1269)
+   defining Unicode char U+04F8 (decimal 1272)
+   defining Unicode char U+04F9 (decimal 1273)
+   defining Unicode char U+200C (decimal 8204)
+   defining Unicode char U+2013 (decimal 8211)
+   defining Unicode char U+2014 (decimal 8212)
+   defining Unicode char U+2018 (decimal 8216)
+   defining Unicode char U+2019 (decimal 8217)
+   defining Unicode char U+201C (decimal 8220)
+   defining Unicode char U+201D (decimal 8221)
+   defining Unicode char U+201E (decimal 8222)
+   defining Unicode char U+2030 (decimal 8240)
+   defining Unicode char U+2031 (decimal 8241)
+   defining Unicode char U+2116 (decimal 8470)
+   defining Unicode char U+2329 (decimal 9001)
+   defining Unicode char U+3008 (decimal 12296)
+   defining Unicode char U+232A (decimal 9002)
+   defining Unicode char U+3009 (decimal 12297)
+   defining Unicode char U+2423 (decimal 9251)
+   defining Unicode char U+27E8 (decimal 10216)
+   defining Unicode char U+27E9 (decimal 10217)
+   defining Unicode char U+FB00 (decimal 64256)
+   defining Unicode char U+FB01 (decimal 64257)
+   defining Unicode char U+FB02 (decimal 64258)
+   defining Unicode char U+FB03 (decimal 64259)
+   defining Unicode char U+FB04 (decimal 64260)
+   defining Unicode char U+FB05 (decimal 64261)
+   defining Unicode char U+FB06 (decimal 64262)
+)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5enc.def
+File: t5enc.def 2006/11/21 v1.4 Vietnamese T5 encoding
+Now handling font encoding T5 ...
+... processing UTF-8 mapping file for font encoding T5
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5enc.dfu
+File: t5enc.dfu 2006/08/19 v1.1 UTF8 support for Vietnamese
+   defining Unicode char U+00AB (decimal 171)
+   defining Unicode char U+00BB (decimal 187)
+   defining Unicode char U+00C0 (decimal 192)
+   defining Unicode char U+00C1 (decimal 193)
+   defining Unicode char U+00C2 (decimal 194)
+   defining Unicode char U+00C3 (decimal 195)
+   defining Unicode char U+00C8 (decimal 200)
+   defining Unicode char U+00C9 (decimal 201)
+   defining Unicode char U+00CA (decimal 202)
+   defining Unicode char U+00CC (decimal 204)
+   defining Unicode char U+00CD (decimal 205)
+   defining Unicode char U+00D2 (decimal 210)
+   defining Unicode char U+00D3 (decimal 211)
+   defining Unicode char U+00D4 (decimal 212)
+   defining Unicode char U+00D5 (decimal 213)
+   defining Unicode char U+00D9 (decimal 217)
+   defining Unicode char U+00DA (decimal 218)
+   defining Unicode char U+00DD (decimal 221)
+   defining Unicode char U+00E0 (decimal 224)
+   defining Unicode char U+00E1 (decimal 225)
+   defining Unicode char U+00E2 (decimal 226)
+   defining Unicode char U+00E3 (decimal 227)
+   defining Unicode char U+00E8 (decimal 232)
+   defining Unicode char U+00E9 (decimal 233)
+   defining Unicode char U+00EA (decimal 234)
+   defining Unicode char U+00EC (decimal 236)
+   defining Unicode char U+00ED (decimal 237)
+   defining Unicode char U+00F2 (decimal 242)
+   defining Unicode char U+00F3 (decimal 243)
+   defining Unicode char U+00F4 (decimal 244)
+   defining Unicode char U+00F5 (decimal 245)
+   defining Unicode char U+00F9 (decimal 249)
+   defining Unicode char U+00FA (decimal 250)
+   defining Unicode char U+00FD (decimal 253)
+   defining Unicode char U+0102 (decimal 258)
+   defining Unicode char U+0103 (decimal 259)
+   defining Unicode char U+0110 (decimal 272)
+   defining Unicode char U+0111 (decimal 273)
+   defining Unicode char U+0128 (decimal 296)
+   defining Unicode char U+0129 (decimal 297)
+   defining Unicode char U+0131 (decimal 305)
+   defining Unicode char U+0168 (decimal 360)
+   defining Unicode char U+0169 (decimal 361)
+   defining Unicode char U+01A0 (decimal 416)
+   defining Unicode char U+01A1 (decimal 417)
+   defining Unicode char U+01AF (decimal 431)
+   defining Unicode char U+01B0 (decimal 432)
+   defining Unicode char U+1EA0 (decimal 7840)
+   defining Unicode char U+1EA1 (decimal 7841)
+   defining Unicode char U+1EA2 (decimal 7842)
+   defining Unicode char U+1EA3 (decimal 7843)
+   defining Unicode char U+1EA4 (decimal 7844)
+   defining Unicode char U+1EA5 (decimal 7845)
+   defining Unicode char U+1EA6 (decimal 7846)
+   defining Unicode char U+1EA7 (decimal 7847)
+   defining Unicode char U+1EA8 (decimal 7848)
+   defining Unicode char U+1EA9 (decimal 7849)
+   defining Unicode char U+1EAA (decimal 7850)
+   defining Unicode char U+1EAB (decimal 7851)
+   defining Unicode char U+1EAC (decimal 7852)
+   defining Unicode char U+1EAD (decimal 7853)
+   defining Unicode char U+1EAE (decimal 7854)
+   defining Unicode char U+1EAF (decimal 7855)
+   defining Unicode char U+1EB0 (decimal 7856)
+   defining Unicode char U+1EB1 (decimal 7857)
+   defining Unicode char U+1EB2 (decimal 7858)
+   defining Unicode char U+1EB3 (decimal 7859)
+   defining Unicode char U+1EB4 (decimal 7860)
+   defining Unicode char U+1EB5 (decimal 7861)
+   defining Unicode char U+1EB6 (decimal 7862)
+   defining Unicode char U+1EB7 (decimal 7863)
+   defining Unicode char U+1EB8 (decimal 7864)
+   defining Unicode char U+1EB9 (decimal 7865)
+   defining Unicode char U+1EBA (decimal 7866)
+   defining Unicode char U+1EBB (decimal 7867)
+   defining Unicode char U+1EBC (decimal 7868)
+   defining Unicode char U+1EBD (decimal 7869)
+   defining Unicode char U+1EBE (decimal 7870)
+   defining Unicode char U+1EBF (decimal 7871)
+   defining Unicode char U+1EC0 (decimal 7872)
+   defining Unicode char U+1EC1 (decimal 7873)
+   defining Unicode char U+1EC2 (decimal 7874)
+   defining Unicode char U+1EC3 (decimal 7875)
+   defining Unicode char U+1EC4 (decimal 7876)
+   defining Unicode char U+1EC5 (decimal 7877)
+   defining Unicode char U+1EC6 (decimal 7878)
+   defining Unicode char U+1EC7 (decimal 7879)
+   defining Unicode char U+1EC8 (decimal 7880)
+   defining Unicode char U+1EC9 (decimal 7881)
+   defining Unicode char U+1ECA (decimal 7882)
+   defining Unicode char U+1ECB (decimal 7883)
+   defining Unicode char U+1ECC (decimal 7884)
+   defining Unicode char U+1ECD (decimal 7885)
+   defining Unicode char U+1ECE (decimal 7886)
+   defining Unicode char U+1ECF (decimal 7887)
+   defining Unicode char U+1ED0 (decimal 7888)
+   defining Unicode char U+1ED1 (decimal 7889)
+   defining Unicode char U+1ED2 (decimal 7890)
+   defining Unicode char U+1ED3 (decimal 7891)
+   defining Unicode char U+1ED4 (decimal 7892)
+   defining Unicode char U+1ED5 (decimal 7893)
+   defining Unicode char U+1ED6 (decimal 7894)
+   defining Unicode char U+1ED7 (decimal 7895)
+   defining Unicode char U+1ED8 (decimal 7896)
+   defining Unicode char U+1ED9 (decimal 7897)
+   defining Unicode char U+1EDA (decimal 7898)
+   defining Unicode char U+1EDB (decimal 7899)
+   defining Unicode char U+1EDC (decimal 7900)
+   defining Unicode char U+1EDD (decimal 7901)
+   defining Unicode char U+1EDE (decimal 7902)
+   defining Unicode char U+1EDF (decimal 7903)
+   defining Unicode char U+1EE0 (decimal 7904)
+   defining Unicode char U+1EE1 (decimal 7905)
+   defining Unicode char U+1EE2 (decimal 7906)
+   defining Unicode char U+1EE3 (decimal 7907)
+   defining Unicode char U+1EE4 (decimal 7908)
+   defining Unicode char U+1EE5 (decimal 7909)
+   defining Unicode char U+1EE6 (decimal 7910)
+   defining Unicode char U+1EE7 (decimal 7911)
+   defining Unicode char U+1EE8 (decimal 7912)
+   defining Unicode char U+1EE9 (decimal 7913)
+   defining Unicode char U+1EEA (decimal 7914)
+   defining Unicode char U+1EEB (decimal 7915)
+   defining Unicode char U+1EEC (decimal 7916)
+   defining Unicode char U+1EED (decimal 7917)
+   defining Unicode char U+1EEE (decimal 7918)
+   defining Unicode char U+1EEF (decimal 7919)
+   defining Unicode char U+1EF0 (decimal 7920)
+   defining Unicode char U+1EF1 (decimal 7921)
+   defining Unicode char U+1EF2 (decimal 7922)
+   defining Unicode char U+1EF3 (decimal 7923)
+   defining Unicode char U+1EF4 (decimal 7924)
+   defining Unicode char U+1EF5 (decimal 7925)
+   defining Unicode char U+1EF6 (decimal 7926)
+   defining Unicode char U+1EF7 (decimal 7927)
+   defining Unicode char U+1EF8 (decimal 7928)
+   defining Unicode char U+1EF9 (decimal 7929)
+   defining Unicode char U+200C (decimal 8204)
+   defining Unicode char U+2013 (decimal 8211)
+   defining Unicode char U+2014 (decimal 8212)
+   defining Unicode char U+2018 (decimal 8216)
+   defining Unicode char U+2019 (decimal 8217)
+   defining Unicode char U+201A (decimal 8218)
+   defining Unicode char U+201C (decimal 8220)
+   defining Unicode char U+201D (decimal 8221)
+   defining Unicode char U+201E (decimal 8222)
+   defining Unicode char U+2030 (decimal 8240)
+   defining Unicode char U+2031 (decimal 8241)
+   defining Unicode char U+2039 (decimal 8249)
+   defining Unicode char U+203A (decimal 8250)
+   defining Unicode char U+2423 (decimal 9251)
+))
+LaTeX Font Info:    Trying to load font information for T5+cmr on input line 116.
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5cmr.fd
+File: t5cmr.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/base\inputenc.sty
+Package: inputenc 2024/02/08 v1.3d Input encoding file
+\inpenc@prehook=\toks20
+\inpenc@posthook=\toks21
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsmath.sty
+Package: amsmath 2025/07/09 v2.17z AMS math features
+\@mathmargin=\skip67
+
+For additional information on amsmath, use the `?' option.
+(C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amstext.sty
+Package: amstext 2024/11/17 v2.01 AMS text
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsgen.sty
+File: amsgen.sty 1999/11/30 v2.0 generic functions
+\@emptytoks=\toks22
+\ex@=\dimen151
+)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsbsy.sty
+Package: amsbsy 1999/11/29 v1.2d Bold Symbols
+\pmbraise@=\dimen152
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/amsmath\amsopn.sty
+Package: amsopn 2022/04/08 v2.04 operator names
+)
+\inf@bad=\count283
+LaTeX Info: Redefining \frac on input line 233.
+\uproot@=\count284
+\leftroot@=\count285
+LaTeX Info: Redefining \overline on input line 398.
+LaTeX Info: Redefining \colon on input line 409.
+\classnum@=\count286
+\DOTSCASE@=\count287
+LaTeX Info: Redefining \ldots on input line 495.
+LaTeX Info: Redefining \dots on input line 498.
+LaTeX Info: Redefining \cdots on input line 619.
+\Mathstrutbox@=\box55
+\strutbox@=\box56
+LaTeX Info: Redefining \big on input line 721.
+LaTeX Info: Redefining \Big on input line 722.
+LaTeX Info: Redefining \bigg on input line 723.
+LaTeX Info: Redefining \Bigg on input line 724.
+\big@size=\dimen153
+LaTeX Font Info:    Redeclaring font encoding OML on input line 742.
+LaTeX Font Info:    Redeclaring font encoding OMS on input line 743.
+\macc@depth=\count288
+LaTeX Info: Redefining \bmod on input line 904.
+LaTeX Info: Redefining \pmod on input line 909.
+LaTeX Info: Redefining \smash on input line 939.
+LaTeX Info: Redefining \relbar on input line 969.
+LaTeX Info: Redefining \Relbar on input line 970.
+\c@MaxMatrixCols=\count289
+\dotsspace@=\muskip17
+\c@parentequation=\count290
+\dspbrk@lvl=\count291
+\tag@help=\toks23
+\row@=\count292
+\column@=\count293
+\maxfields@=\count294
+\andhelp@=\toks24
+\eqnshift@=\dimen154
+\alignsep@=\dimen155
+\tagshift@=\dimen156
+\tagwidth@=\dimen157
+\totwidth@=\dimen158
+\lineht@=\dimen159
+\@envbody=\toks25
+\multlinegap=\skip68
+\multlinetaggap=\skip69
+\mathdisplay@stack=\toks26
+LaTeX Info: Redefining \[ on input line 2950.
+LaTeX Info: Redefining \] on input line 2951.
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpage.sty
+Package: lastpage 2025/08/14 v2.1h lastpage: 2.09 or 2e? (HMM)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpage2e.sty
+Package: lastpage2e 2025/08/14 v2.1h Decide which 2e lastpage version to use (HMM)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/lastpage\lastpagemodern.sty
+Package: lastpagemodern 2025-08-14 v2.1h Refers to last page's name (HMM; JPG)
+\c@lastpagecount=\count295
+) 
+)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/algorithm2e\algorithm2e.sty
+Package: algorithm2e 2017/07/18 v5.2 algorithms environments
+\c@AlgoLine=\count296
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/base\ifthen.sty
+Package: ifthen 2024/03/16 v1.1e Standard LaTeX ifthen package (DPC)
+)
+\algocf@hangindent=\skip70
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/ifoddpage\ifoddpage.sty
+Package: ifoddpage 2022/10/18 v1.2 Conditionals for odd/even page detection
+\c@checkoddpage=\count297
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/tools\xspace.sty
+Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/relsize\relsize.sty
+Package: relsize 2013/03/29 ver 4.1
+)
+\skiptotal=\skip71
+\skiplinenumber=\skip72
+\skiprule=\skip73
+\skiphlne=\skip74
+\skiptext=\skip75
+\skiplength=\skip76
+\algomargin=\skip77
+\skipalgocfslide=\skip78
+\algowidth=\dimen160
+\inoutsize=\dimen161
+\inoutindent=\dimen162
+\interspacetitleruled=\dimen163
+\interspacealgoruled=\dimen164
+\interspacetitleboxruled=\dimen165
+\algocf@ruledwidth=\skip79
+\algocf@inoutbox=\box57
+\algocf@inputbox=\box58
+\AlCapSkip=\skip80
+\AlCapHSkip=\skip81
+\algoskipindent=\skip82
+\algocf@nlbox=\box59
+\algocf@hangingbox=\box60
+\algocf@untilbox=\box61
+\algocf@skipuntil=\skip83
+\algocf@capbox=\box62
+\algocf@lcaptionbox=\skip84
+\algoheightruledefault=\skip85
+\algoheightrule=\skip86
+\algotitleheightruledefault=\skip87
+\algotitleheightrule=\skip88
+\c@algocfline=\count298
+\c@algocfproc=\count299
+\c@algocf=\count300
+\algocf@algoframe=\box63
+\algocf@algobox=\box64
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/tools\enumerate.sty
+Package: enumerate 2023/07/04 v3.00 enumerate extensions (DPC)
+\@enLab=\toks27
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphicx.sty
+Package: graphicx 2024/12/31 v1.2e Enhanced LaTeX Graphics (DPC,SPQR)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/graphics\keyval.sty
+Package: keyval 2022/05/29 v1.15 key=value parser (DPC)
+\KV@toks@=\toks28
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/graphics\graphics.sty
+Package: graphics 2024/08/06 v1.4g Standard LaTeX Graphics (DPC,SPQR)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/graphics\trig.sty
+Package: trig 2023/12/02 v1.11 sin cos tan (DPC)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\graphics.cfg
+File: graphics.cfg 2016/06/04 v1.11 sample graphics configuration
+)
+Package graphics Info: Driver file: pdftex.def on input line 106.
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/graphics-def\pdftex.def
+File: pdftex.def 2025/09/29 v1.2d Graphics/color driver for pdftex
+))
+\Gin@req@height=\dimen166
+\Gin@req@width=\dimen167
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/tools\tabularx.sty
+Package: tabularx 2023/12/11 v2.12a `tabularx' package (DPC)
+\TX@col@width=\dimen168
+\TX@old@table=\dimen169
+\TX@old@col=\dimen170
+\TX@target=\dimen171
+\TX@delta=\dimen172
+\TX@cols=\count301
+\TX@ftn=\toks29
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption.sty
+Package: caption 2023/08/05 v3.6o Customizing captions (AR)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/caption\caption3.sty
+Package: caption3 2023/07/31 v2.4d caption3 kernel (AR)
+\caption@tempdima=\dimen173
+\captionmargin=\dimen174
+\caption@leftmargin=\dimen175
+\caption@rightmargin=\dimen176
+\caption@width=\dimen177
+\caption@indent=\dimen178
+\caption@parindent=\dimen179
+\caption@hangindent=\dimen180
+Package caption Info: Standard document class detected.
+)
+\c@caption@flags=\count302
+\c@continuedfloat=\count303
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/multirow\multirow.sty
+Package: multirow 2024/11/12 v2.9 Span multiple rows of a table
+\multirow@colwidth=\skip89
+\multirow@cntb=\count304
+\multirow@dima=\skip90
+\bigstrutjot=\dimen181
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/tools\multicol.sty
+Package: multicol 2025/10/21 v2.0b multicolumn formatting (FMi)
+\c@tracingmulticols=\count305
+\mult@box=\box65
+\multicol@leftmargin=\dimen182
+\c@unbalance=\count306
+\c@collectmore=\count307
+\doublecol@number=\count308
+\multicoltolerance=\count309
+\multicolpretolerance=\count310
+\full@width=\dimen183
+\page@free=\dimen184
+\premulticols=\dimen185
+\postmulticols=\dimen186
+\multicolsep=\skip91
+\multicolbaselineskip=\skip92
+\partial@page=\box66
+\last@line=\box67
+\mc@boxedresult=\box68
+\maxbalancingoverflow=\dimen187
+\mult@rightbox=\box69
+\mult@grightbox=\box70
+\mult@firstbox=\box71
+\mult@gfirstbox=\box72
+\@tempa=\box73
+\@tempa=\box74
+\@tempa=\box75
+\@tempa=\box76
+\@tempa=\box77
+\@tempa=\box78
+\@tempa=\box79
+\@tempa=\box80
+\@tempa=\box81
+\@tempa=\box82
+\@tempa=\box83
+\@tempa=\box84
+\@tempa=\box85
+\@tempa=\box86
+\@tempa=\box87
+\@tempa=\box88
+\@tempa=\box89
+\@tempa=\box90
+\@tempa=\box91
+\@tempa=\box92
+\@tempa=\box93
+\@tempa=\box94
+\@tempa=\box95
+\@tempa=\box96
+\@tempa=\box97
+\@tempa=\box98
+\@tempa=\box99
+\@tempa=\box100
+\@tempa=\box101
+\@tempa=\box102
+\@tempa=\box103
+\@tempa=\box104
+\@tempa=\box105
+\@tempa=\box106
+\@tempa=\box107
+\@tempa=\box108
+\c@minrows=\count311
+\c@columnbadness=\count312
+\c@finalcolumnbadness=\count313
+\last@try=\dimen188
+\multicolovershoot=\dimen189
+\multicolundershoot=\dimen190
+\mult@nat@firstbox=\box109
+\colbreak@box=\box110
+\mc@col@check@num=\count314
+\g__mc_curr_col_int=\count315
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/graphics\rotating.sty
+Package: rotating 2025/01/14 v2.16e rotated objects in LaTeX
+\c@r@tfl@t=\count316
+\rotFPtop=\skip93
+\rotFPbot=\skip94
+\rot@float@box=\box111
+\rot@mess@toks=\toks30
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.sty
+Package: geometry 2026/03/07 v6.0 Page Geometry
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/iftex\ifvtex.sty
+Package: ifvtex 2019/10/25 v1.7 ifvtex legacy package. Use iftex instead.
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/iftex\iftex.sty
+Package: iftex 2024/12/12 v1.0g TeX engine tests
+))
+\Gm@cnth=\count317
+\Gm@cntv=\count318
+\c@Gm@tempcnt=\count319
+\Gm@bindingoffset=\dimen191
+\Gm@wd@mp=\dimen192
+\Gm@odd@mp=\dimen193
+\Gm@even@mp=\dimen194
+\Gm@layoutwidth=\dimen195
+\Gm@layoutheight=\dimen196
+\Gm@layouthoffset=\dimen197
+\Gm@layoutvoffset=\dimen198
+\Gm@dimlist=\toks31
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/geometry\geometry.cfg)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/setspace\setspace.sty
+Package: setspace 2022/12/04 v6.7b set line spacing
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/pgf/frontendlayer\tikz.sty (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgf.sty (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfrcs.sty (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-common.tex
+\pgfutil@everybye=\toks32
+\pgfutil@tempdima=\dimen199
+\pgfutil@tempdimb=\dimen256
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfutil-latex.def
+\pgfutil@abb=\box112
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfrcs.code.tex (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf\pgf.revision.tex)
+Package: pgfrcs 2025-08-29 v3.1.11a (3.1.11a)
+))
+Package: pgf 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/pgf/basiclayer\pgfcore.sty (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/pgf/systemlayer\pgfsys.sty (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys.code.tex
+Package: pgfsys 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex
+\pgfkeys@pathtoks=\toks33
+\pgfkeys@temptoks=\toks34
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeyslibraryfiltered.code.tex
+\pgfkeys@tmptoks=\toks35
+))
+\pgf@x=\dimen257
+\pgf@y=\dimen258
+\pgf@xa=\dimen259
+\pgf@ya=\dimen260
+\pgf@xb=\dimen261
+\pgf@yb=\dimen262
+\pgf@xc=\dimen263
+\pgf@yc=\dimen264
+\pgf@xd=\dimen265
+\pgf@yd=\dimen266
+\w@pgf@writea=\write3
+\r@pgf@reada=\read2
+\c@pgf@counta=\count320
+\c@pgf@countb=\count321
+\c@pgf@countc=\count322
+\c@pgf@countd=\count323
+\t@pgf@toka=\toks36
+\t@pgf@tokb=\toks37
+\t@pgf@tokc=\toks38
+\pgf@sys@id@count=\count324
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgf.cfg
+File: pgf.cfg 2025-08-29 v3.1.11a (3.1.11a)
+)
+Driver file for pgf: pgfsys-pdftex.def
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-pdftex.def
+File: pgfsys-pdftex.def 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsys-common-pdf.def
+File: pgfsys-common-pdf.def 2025-08-29 v3.1.11a (3.1.11a)
+))) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsyssoftpath.code.tex
+File: pgfsyssoftpath.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfsyssoftpath@smallbuffer@items=\count325
+\pgfsyssoftpath@bigbuffer@items=\count326
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/systemlayer\pgfsysprotocol.code.tex
+File: pgfsysprotocol.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/xcolor\xcolor.sty
+Package: xcolor 2024/09/29 v3.02 LaTeX color extensions (UK)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/graphics-cfg\color.cfg
+File: color.cfg 2016/01/02 v1.6 sample color configuration
+)
+Package xcolor Info: Driver file: pdftex.def on input line 274.
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/graphics\mathcolor.ltx)
+Package xcolor Info: Model `cmy' substituted by `cmy0' on input line 1349.
+Package xcolor Info: Model `hsb' substituted by `rgb' on input line 1353.
+Package xcolor Info: Model `RGB' extended on input line 1365.
+Package xcolor Info: Model `HTML' substituted by `rgb' on input line 1367.
+Package xcolor Info: Model `Hsb' substituted by `hsb' on input line 1368.
+Package xcolor Info: Model `tHsb' substituted by `hsb' on input line 1369.
+Package xcolor Info: Model `HSB' substituted by `hsb' on input line 1370.
+Package xcolor Info: Model `Gray' substituted by `gray' on input line 1371.
+Package xcolor Info: Model `wave' substituted by `hsb' on input line 1372.
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcore.code.tex
+Package: pgfcore 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathutil.code.tex) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathparser.code.tex
+\pgfmath@dimen=\dimen267
+\pgfmath@count=\count327
+\pgfmath@box=\box113
+\pgfmath@toks=\toks39
+\pgfmath@stack@operand=\toks40
+\pgfmath@stack@operation=\toks41
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.code.tex) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.basic.code.tex) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.trigonometric.code.tex) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.random.code.tex) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.comparison.code.tex) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.base.code.tex) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.round.code.tex) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.misc.code.tex) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfunctions.integerarithmetics.code.tex) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathcalc.code.tex) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmathfloat.code.tex
+\c@pgfmathroundto@lastzeros=\count328
+)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfint.code.tex) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepoints.code.tex
+File: pgfcorepoints.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@picminx=\dimen268
+\pgf@picmaxx=\dimen269
+\pgf@picminy=\dimen270
+\pgf@picmaxy=\dimen271
+\pgf@pathminx=\dimen272
+\pgf@pathmaxx=\dimen273
+\pgf@pathminy=\dimen274
+\pgf@pathmaxy=\dimen275
+\pgf@xx=\dimen276
+\pgf@xy=\dimen277
+\pgf@yx=\dimen278
+\pgf@yy=\dimen279
+\pgf@zx=\dimen280
+\pgf@zy=\dimen281
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathconstruct.code.tex
+File: pgfcorepathconstruct.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@path@lastx=\dimen282
+\pgf@path@lasty=\dimen283
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathusage.code.tex
+File: pgfcorepathusage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@shorten@end@additional=\dimen284
+\pgf@shorten@start@additional=\dimen285
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorescopes.code.tex
+File: pgfcorescopes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfpic=\box114
+\pgf@hbox=\box115
+\pgf@layerbox@main=\box116
+\pgf@picture@serial@count=\count329
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoregraphicstate.code.tex
+File: pgfcoregraphicstate.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgflinewidth=\dimen286
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransformations.code.tex
+File: pgfcoretransformations.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@pt@x=\dimen287
+\pgf@pt@y=\dimen288
+\pgf@pt@temp=\dimen289
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorequick.code.tex
+File: pgfcorequick.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreobjects.code.tex
+File: pgfcoreobjects.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepathprocessing.code.tex
+File: pgfcorepathprocessing.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorearrows.code.tex
+File: pgfcorearrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowsep=\dimen290
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreshade.code.tex
+File: pgfcoreshade.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@max=\dimen291
+\pgf@sys@shading@range@num=\count330
+\pgf@shadingcount=\count331
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreimage.code.tex
+File: pgfcoreimage.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoreexternal.code.tex
+File: pgfcoreexternal.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfexternal@startupbox=\box117
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorelayers.code.tex
+File: pgfcorelayers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcoretransparency.code.tex
+File: pgfcoretransparency.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorepatterns.code.tex
+File: pgfcorepatterns.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/basiclayer\pgfcorerdf.code.tex
+File: pgfcorerdf.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduleshapes.code.tex
+File: pgfmoduleshapes.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodeparttextbox=\box118
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmoduleplot.code.tex
+File: pgfmoduleplot.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-0-65.sty
+Package: pgfcomp-version-0-65 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@nodesepstart=\dimen292
+\pgf@nodesepend=\dimen293
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/pgf/compatibility\pgfcomp-version-1-18.sty
+Package: pgfcomp-version-1-18 2025-08-29 v3.1.11a (3.1.11a)
+)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgffor.sty (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/pgf/utilities\pgfkeys.sty (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgfkeys.code.tex)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/pgf/math\pgfmath.sty (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/math\pgfmath.code.tex)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/utilities\pgffor.code.tex
+Package: pgffor 2025-08-29 v3.1.11a (3.1.11a)
+\pgffor@iter=\dimen294
+\pgffor@skip=\dimen295
+\pgffor@stack=\toks42
+\pgffor@toks=\toks43
+)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz\tikz.code.tex
+Package: tikz 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryplothandlers.code.tex
+File: pgflibraryplothandlers.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@plot@mark@count=\count332
+\pgfplotmarksize=\dimen296
+)
+\tikz@lastx=\dimen297
+\tikz@lasty=\dimen298
+\tikz@lastxsaved=\dimen299
+\tikz@lastysaved=\dimen300
+\tikz@lastmovetox=\dimen301
+\tikz@lastmovetoy=\dimen302
+\tikzleveldistance=\dimen303
+\tikzsiblingdistance=\dimen304
+\tikz@figbox=\box119
+\tikz@figbox@bg=\box120
+\tikz@tempbox=\box121
+\tikz@tempbox@bg=\box122
+\tikztreelevel=\count333
+\tikznumberofchildren=\count334
+\tikznumberofcurrentchild=\count335
+\tikz@fig@count=\count336
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/modules\pgfmodulematrix.code.tex
+File: pgfmodulematrix.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfmatrixcurrentrow=\count337
+\pgfmatrixcurrentcolumn=\count338
+\pgf@matrix@numberofcolumns=\count339
+)
+\tikz@expandcount=\count340
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarytopaths.code.tex
+File: tikzlibrarytopaths.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+))) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryarrows.code.tex
+File: tikzlibraryarrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryarrows.code.tex
+File: pgflibraryarrows.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\arrowsize=\dimen305
+)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarybackgrounds.code.tex
+File: tikzlibrarybackgrounds.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgf@layerbox@background=\box123
+\pgf@layerboxsaved@background=\box124
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.sty
+\lst@mode=\count341
+\lst@gtempboxa=\box125
+\lst@token=\toks44
+\lst@length=\count342
+\lst@currlwidth=\dimen306
+\lst@column=\count343
+\lst@pos=\count344
+\lst@lostspace=\dimen307
+\lst@width=\dimen308
+\lst@newlines=\count345
+\lst@lineno=\count346
+\lst@maxwidth=\dimen309
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstpatch.sty
+File: lstpatch.sty 2025/11/14 1.11b (Carsten Heinz)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstmisc.sty
+File: lstmisc.sty 2025/11/14 1.11b (Carsten Heinz)
+\c@lstnumber=\count347
+\lst@skipnumbers=\count348
+\lst@framebox=\box126
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/listings\listings.cfg
+File: listings.cfg 2025/11/14 1.11b listings configuration
+))
+Package: listings 2025/11/14 1.11b (Carsten Heinz)
+
+==> First Aid for listings.sty no longer applied!
+    Expected:
+        2024/09/23 1.10c (Carsten Heinz)
+    but found:
+        2025/11/14 1.11b (Carsten Heinz)
+    so I'm assuming it got fixed.
+(C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hyperref.sty
+Package: hyperref 2025-07-12 v7.01o Hypertext links for LaTeX
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/kvsetkeys\kvsetkeys.sty
+Package: kvsetkeys 2022-10-05 v1.19 Key value parser (HO)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/kvdefinekeys\kvdefinekeys.sty
+Package: kvdefinekeys 2019-12-19 v1.6 Define keys (HO)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pdfescape\pdfescape.sty
+Package: pdfescape 2019/12/09 v1.15 Implements pdfTeX's escape features (HO)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/ltxcmds\ltxcmds.sty
+Package: ltxcmds 2023-12-04 v1.26 LaTeX kernel commands for general use (HO)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pdftexcmds\pdftexcmds.sty
+Package: pdftexcmds 2020-06-27 v0.33 Utility functions of pdfTeX for LuaTeX (HO)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/infwarerr\infwarerr.sty
+Package: infwarerr 2019/12/03 v1.5 Providing info/warning/error messages (HO)
+)
+Package pdftexcmds Info: \pdf@primitive is available.
+Package pdftexcmds Info: \pdf@ifprimitive is available.
+Package pdftexcmds Info: \pdfdraftmode found.
+)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/hycolor\hycolor.sty
+Package: hycolor 2020-01-27 v1.10 Color options for hyperref/bookmark (HO)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\nameref.sty
+Package: nameref 2025-06-21 v2.57 Cross-referencing by name of section
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/refcount\refcount.sty
+Package: refcount 2019/12/15 v3.6 Data extraction from label references (HO)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/gettitlestring\gettitlestring.sty
+Package: gettitlestring 2019/12/15 v1.6 Cleanup title references (HO)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/kvoptions\kvoptions.sty
+Package: kvoptions 2022-06-15 v3.15 Key value format for package options (HO)
+))
+\c@section@level=\count349
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/etoolbox\etoolbox.sty
+Package: etoolbox 2025/10/02 v2.5m e-TeX tools for LaTeX (JAW)
+\etb@tempcnta=\count350
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/stringenc\stringenc.sty
+Package: stringenc 2019/11/29 v1.12 Convert strings between diff. encodings (HO)
+)
+\@linkdim=\dimen310
+\Hy@linkcounter=\count351
+\Hy@pagecounter=\count352
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\pd1enc.def
+File: pd1enc.def 2025-07-12 v7.01o Hyperref: PDFDocEncoding definition (HO)
+Now handling font encoding PD1 ...
+... no UTF-8 mapping file for font encoding PD1
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/intcalc\intcalc.sty
+Package: intcalc 2019/12/15 v1.3 Expandable calculations with integers (HO)
+)
+\Hy@SavedSpaceFactor=\count353
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\puenc.def
+File: puenc.def 2025-07-12 v7.01o Hyperref: PDF Unicode definition (HO)
+Now handling font encoding PU ...
+... no UTF-8 mapping file for font encoding PU
+)
+Package hyperref Info: Hyper figures OFF on input line 4195.
+Package hyperref Info: Link nesting OFF on input line 4200.
+Package hyperref Info: Hyper index ON on input line 4203.
+Package hyperref Info: Plain pages OFF on input line 4210.
+Package hyperref Info: Backreferencing OFF on input line 4215.
+Package hyperref Info: Implicit mode ON; LaTeX internals redefined.
+Package hyperref Info: Bookmarks ON on input line 4462.
+\c@Hy@tempcnt=\count354
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/url\url.sty
+\Urlmuskip=\muskip18
+Package: url 2013/09/16  ver 3.4  Verb mode for urls, etc.
+)
+LaTeX Info: Redefining \url on input line 4801.
+\XeTeXLinkMargin=\dimen311
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/bitset\bitset.sty
+Package: bitset 2019/12/09 v1.3 Handle bit-vector datatype (HO)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/bigintcalc\bigintcalc.sty
+Package: bigintcalc 2019/12/15 v1.5 Expandable calculations on big integers (HO)
+))
+\Fld@menulength=\count355
+\Field@Width=\dimen312
+\Fld@charsize=\dimen313
+Package hyperref Info: Hyper figures OFF on input line 6078.
+Package hyperref Info: Link nesting OFF on input line 6083.
+Package hyperref Info: Hyper index ON on input line 6086.
+Package hyperref Info: backreferencing OFF on input line 6093.
+Package hyperref Info: Link coloring OFF on input line 6098.
+Package hyperref Info: Link coloring with OCG OFF on input line 6103.
+Package hyperref Info: PDF/A mode OFF on input line 6108.
+\Hy@abspage=\count356
+\c@Item=\count357
+\c@Hfootnote=\count358
+)
+Package hyperref Info: Driver (autodetected): hpdftex.
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/hyperref\hpdftex.def
+File: hpdftex.def 2025-07-12 v7.01o Hyperref driver for pdfTeX
+\Fld@listcount=\count359
+\c@bookmark@seq@number=\count360
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/rerunfilecheck\rerunfilecheck.sty
+Package: rerunfilecheck 2025-06-21 v1.11 Rerun checks for auxiliary files (HO)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/uniquecounter\uniquecounter.sty
+Package: uniquecounter 2019/12/15 v1.4 Provide unlimited unique counter (HO)
+)
+Package uniquecounter Info: New unique counter `rerunfilecheck' on input line 284.
+)
+\Hy@SectionHShift=\skip95
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/caption\subcaption.sty
+Package: subcaption 2023/07/28 v1.6b Sub-captions (AR)
+Package caption Info: New subtype `subfigure' on input line 238.
+\c@subfigure=\count361
+Package caption Info: New subtype `subtable' on input line 238.
+\c@subtable=\count362
+)
+Package hyperref Info: Option `colorlinks' set `true' on input line 37.
+\c@subsubsubsection=\count363
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/float\float.sty
+Package: float 2001/11/08 v1.3d Float enhancements (AL)
+\c@float@type=\count364
+\float@exts=\toks45
+\float@box=\box127
+\@float@everytoks=\toks46
+\@floatcapt=\box128
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/tools\longtable.sty
+Package: longtable 2025-10-13 v4.24 Multi-page Table package (DPC)
+\LTleft=\skip96
+\LTright=\skip97
+\LTpre=\skip98
+\LTpost=\skip99
+\LTchunksize=\count365
+\LTcapwidth=\dimen314
+\LT@head=\box129
+\LT@firsthead=\box130
+\LT@foot=\box131
+\LT@lastfoot=\box132
+\LT@gbox=\box133
+\LT@cols=\count366
+\LT@rows=\count367
+\c@LT@tables=\count368
+\c@LT@chunks=\count369
+\LT@p@ftn=\toks47
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/colortbl\colortbl.sty
+Package: colortbl 2026/05/01 v1.0l Color table columns (DPC)
+\everycr=\toks48
+\minrowclearance=\skip100
+\rownum=\count370
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/enumitem\enumitem.sty
+Package: enumitem 2025/02/06 v3.11 Customized lists
+\labelindent=\skip101
+\enit@outerparindent=\dimen315
+\enit@toks=\toks49
+\enit@inbox=\box134
+\enit@count@id=\count371
+\enitdp@description=\count372
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/needspace\needspace.sty
+Package: needspace 2025/03/13 v1.3e reserve vertical space
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/booktabs\booktabs.sty
+Package: booktabs 2020/01/12 v1.61803398 Publication quality tables
+\heavyrulewidth=\dimen316
+\lightrulewidth=\dimen317
+\cmidrulewidth=\dimen318
+\belowrulesep=\dimen319
+\belowbottomsep=\dimen320
+\aboverulesep=\dimen321
+\abovetopsep=\dimen322
+\cmidrulesep=\dimen323
+\cmidrulekern=\dimen324
+\defaultaddspace=\dimen325
+\@cmidla=\count373
+\@cmidlb=\count374
+\@aboverulesep=\dimen326
+\@belowrulesep=\dimen327
+\@thisruleclass=\count375
+\@lastruleclass=\count376
+\@thisrulewidth=\dimen328
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/ragged2e\ragged2e.sty
+Package: ragged2e 2023/06/22 v3.6 ragged2e Package
+\CenteringLeftskip=\skip102
+\RaggedLeftLeftskip=\skip103
+\RaggedRightLeftskip=\skip104
+\CenteringRightskip=\skip105
+\RaggedLeftRightskip=\skip106
+\RaggedRightRightskip=\skip107
+\CenteringParfillskip=\skip108
+\RaggedLeftParfillskip=\skip109
+\RaggedRightParfillskip=\skip110
+\JustifyingParfillskip=\skip111
+\CenteringParindent=\skip112
+\RaggedLeftParindent=\skip113
+\RaggedRightParindent=\skip114
+\JustifyingParindent=\skip115
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarypositioning.code.tex
+File: tikzlibrarypositioning.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibrarycalc.code.tex
+File: tikzlibrarycalc.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryfit.code.tex
+File: tikzlibraryfit.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries\pgflibraryarrows.meta.code.tex
+File: pgflibraryarrows.meta.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfarrowinset=\dimen329
+\pgfarrowlength=\dimen330
+\pgfarrowwidth=\dimen331
+\pgfarrowlinewidth=\dimen332
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.geometric.code.tex
+File: tikzlibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.geometric.code.tex
+File: pgflibraryshapes.geometric.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/frontendlayer/tikz/libraries\tikzlibraryshapes.multipart.code.tex
+File: tikzlibraryshapes.multipart.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/generic/pgf/libraries/shapes\pgflibraryshapes.multipart.code.tex
+File: pgflibraryshapes.multipart.code.tex 2025-08-29 v3.1.11a (3.1.11a)
+\pgfnodepartlowerbox=\box135
+\pgfnodeparttwobox=\box136
+\pgfnodepartthreebox=\box137
+\pgfnodepartfourbox=\box138
+\pgfnodeparttwentybox=\box139
+\pgfnodepartnineteenbox=\box140
+\pgfnodeparteighteenbox=\box141
+\pgfnodepartseventeenbox=\box142
+\pgfnodepartsixteenbox=\box143
+\pgfnodepartfifteenbox=\box144
+\pgfnodepartfourteenbox=\box145
+\pgfnodepartthirteenbox=\box146
+\pgfnodeparttwelvebox=\box147
+\pgfnodepartelevenbox=\box148
+\pgfnodeparttenbox=\box149
+\pgfnodepartninebox=\box150
+\pgfnodeparteightbox=\box151
+\pgfnodepartsevenbox=\box152
+\pgfnodepartsixbox=\box153
+\pgfnodepartfivebox=\box154
+)) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/l3backend\l3backend-pdftex.def
+File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
+\l__color_backend_stack_int=\count377
+) (main.aux (Sections/Title.aux))
+\openout1 = `main.aux'.
+
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 164.
+LaTeX Font Info:    ... okay on input line 164.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 164.
+LaTeX Font Info:    ... okay on input line 164.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 164.
+LaTeX Font Info:    ... okay on input line 164.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 164.
+LaTeX Font Info:    ... okay on input line 164.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 164.
+LaTeX Font Info:    ... okay on input line 164.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 164.
+LaTeX Font Info:    ... okay on input line 164.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 164.
+LaTeX Font Info:    ... okay on input line 164.
+LaTeX Font Info:    Checking defaults for T2A/cmr/m/n on input line 164.
+LaTeX Font Info:    Trying to load font information for T2A+cmr on input line 164.
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/cyrillic\t2acmr.fd
+File: t2acmr.fd 2001/08/11 v1.0a Computer Modern Cyrillic font definitions
+)
+LaTeX Font Info:    ... okay on input line 164.
+LaTeX Font Info:    Checking defaults for T5/cmr/m/n on input line 164.
+LaTeX Font Info:    ... okay on input line 164.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 164.
+LaTeX Font Info:    ... okay on input line 164.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 164.
+LaTeX Font Info:    ... okay on input line 164.
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/context/base/mkii\supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+\scratchcounter=\count378
+\scratchdimen=\dimen333
+\scratchbox=\box155
+\nofMPsegments=\count379
+\nofMParguments=\count380
+\everyMPshowfont=\toks50
+\MPscratchCnt=\count381
+\MPscratchDim=\dimen334
+\MPnumerator=\count382
+\makeMPintoPDFobject=\count383
+\everyMPtoPDFconversion=\toks51
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/epstopdf-pkg\epstopdf-base.sty
+Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
+Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/00miktex\epstopdf-sys.cfg
+File: epstopdf-sys.cfg 2021/03/18 v2.0 Configuration of epstopdf for MiKTeX
+))
+Package caption Info: Begin \AtBeginDocument code.
+Package caption Info: float package is loaded.
+Package caption Info: hyperref package is loaded.
+Package caption Info: listings package is loaded.
+Package caption Info: longtable package is loaded.
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/caption\ltcaption.sty
+Package: ltcaption 2021/01/08 v1.4c longtable captions (AR)
+)
+Package caption Info: rotating package is loaded.
+Package caption Info: End \AtBeginDocument code.
+
+*geometry* driver: auto-detecting
+*geometry* detected driver: pdftex
+*geometry* verbose mode - [ preamble ] result:
+* driver: pdftex
+* paper: a4paper
+* layout: <same size as paper>
+* layoutoffset:(h,v)=(0.0pt,0.0pt)
+* modes: 
+* h-part:(L,W,R)=(89.62709pt, 418.25368pt, 89.6271pt)
+* v-part:(T,H,B)=(101.40665pt, 591.5302pt, 152.11pt)
+* \paperwidth=597.50787pt
+* \paperheight=845.04684pt
+* \textwidth=418.25368pt
+* \textheight=591.5302pt
+* \oddsidemargin=17.3571pt
+* \evensidemargin=17.3571pt
+* \topmargin=-7.86334pt
+* \headheight=40.0pt
+* \headsep=25.0pt
+* \topskip=10.0pt
+* \footskip=30.0pt
+* \marginparwidth=54.2025pt
+* \marginparsep=11.0pt
+* \columnsep=10.0pt
+* \skip\footins=9.0pt plus 4.0pt minus 2.0pt
+* \hoffset=0.0pt
+* \voffset=0.0pt
+* \mag=1000
+* \@twocolumnfalse
+* \@twosidefalse
+* \@mparswitchfalse
+* \@reversemarginfalse
+* (1in=72.27pt=25.4mm, 1cm=28.453pt)
+
+\c@lstlisting=\count384
+Package hyperref Info: Link coloring ON on input line 164.
+(main.out) (main.out)
+\@outlinefile=\write4
+\openout4 = `main.out'.
+
+\openout2 = `Sections/Title.aux'.
+
+ (Sections/Title.tex
+<Images/bachkhoa_logo.png, id=502, 431.4519pt x 431.4519pt>
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 10.
+(pdftex.def)             Requested size: 113.81102pt x 113.80753pt.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 15.
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsa.fd
+File: umsa.fd 2013/01/14 v3.01 AMS symbols A
+)
+LaTeX Font Info:    Trying to load font information for U+msb on input line 15.
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/amsfonts\umsb.fd
+File: umsb.fd 2013/01/14 v3.01 AMS symbols B
+)
+LaTeX Font Info:    Trying to load font information for U+lasy on input line 15.
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/base\ulasy.fd
+File: ulasy.fd 1998/08/17 v2.2e LaTeX symbol font definitions
+) [1
+
+
+{C:/Users/minhnguyen/AppData/Local/MiKTeX/fonts/map/pdftex/pdftex.map} <./Images/bachkhoa_logo.png>]) (Sections/00_thanh_vien.tex
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 12.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+LaTeX Font Info:    Trying to load font information for T5+cmtt on input line 12.
+ (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/vntex\t5cmtt.fd
+File: t5cmtt.fd 1999/05/25 v2.5h Standard LaTeX font definitions
+)
+LaTeX Font Info:    Font shape `T5/cmtt/bx/n' in size <10> not available
+(Font)              Font shape `T5/cmtt/m/n' tried instead on input line 12.
+
+pdfTeX warning (ext4): destination with the same identifier (name{page.1}) has been already used, duplicate ignored
+<to be read again> 
+                   \relax 
+l.12 \newpage
+              [1
+
+
+]) (Sections/00_tom_tat.tex
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 12.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [2]) (main.toc
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 45.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [3]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 89.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [4])
+\tf@toc=\write5
+\openout5 = `main.toc'.
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 172.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [5] (main.lof)
+\tf@lof=\write6
+\openout6 = `main.lof'.
+
+ (main.lot
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 12.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [6]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 59.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [7])
+\tf@lot=\write7
+\openout7 = `main.lot'.
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 175.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [8] (Sections/00_viet_tat.tex
+Sections/00_viet_tat.tex:52: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 52.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [9]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 53.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [10]) (Sections/ch1_gioi_thieu.tex
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 29.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [11]
+<Images/nhac.png, id=905, 1084.05pt x 2409.0pt>
+File: Images/nhac.png Graphic file (type png)
+<use Images/nhac.png>
+Package pdftex.def Info: Images/nhac.png  used on input line 36.
+(pdftex.def)             Requested size: 112.93027pt x 250.94914pt.
+<Images/phim.png, id=906, 1084.05pt x 2409.0pt>
+File: Images/phim.png Graphic file (type png)
+<use Images/phim.png>
+Package pdftex.def Info: Images/phim.png  used on input line 42.
+(pdftex.def)             Requested size: 112.93027pt x 250.94914pt.
+<Images/tin_tuc.png, id=907, 1084.05pt x 2409.0pt>
+File: Images/tin_tuc.png Graphic file (type png)
+<use Images/tin_tuc.png>
+Package pdftex.def Info: Images/tin_tuc.png  used on input line 48.
+(pdftex.def)             Requested size: 112.93027pt x 250.94914pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 75.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [12 <./Images/nhac.png> <./Images/phim.png> <./Images/tin_tuc.png>]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 100.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [13]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 138.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [14])
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 181.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [15]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 181.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [16] (Sections/ch2_khao_sat.tex
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 38.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [17
+
+]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 59.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [18]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 85.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [19])
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 183.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [20] (Sections/ch3_yeu_cau.tex
+Overfull \hbox (2.65071pt too wide) in alignment at lines 41--45
+ [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (2.65071pt too wide) in alignment at lines 45--48
+ [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (2.65071pt too wide) in alignment at lines 48--77
+ [] [] [] [] [] 
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 77.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[21
+
+]
+Sections/ch3_yeu_cau.tex:77: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 77.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [22]
+Sections/ch3_yeu_cau.tex:77: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 77.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [23]
+Overfull \hbox (1.6321pt too wide) in alignment at lines 84--88
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (1.6321pt too wide) in alignment at lines 88--91
+ [] [] [] [] 
+ []
+
+
+Overfull \hbox (1.6321pt too wide) in alignment at lines 91--103
+ [] [] [] [] 
+ []
+
+Sections/ch3_yeu_cau.tex:103: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 103.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [24]
+Overfull \hbox (0.61345pt too wide) in paragraph at lines 120--129
+ [][] 
+ []
+
+
+Overfull \hbox (2.65114pt too wide) in alignment at lines 135--139
+ [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (2.65114pt too wide) in alignment at lines 139--142
+ [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (2.65114pt too wide) in alignment at lines 142--162
+ [] [] [] [] [] 
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 162.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[25]
+<Images/usecase_tong_quat.png, id=1056, 608.2725pt x 1757.56625pt>
+File: Images/usecase_tong_quat.png Graphic file (type png)
+<use Images/usecase_tong_quat.png>
+Package pdftex.def Info: Images/usecase_tong_quat.png  used on input line 168.
+(pdftex.def)             Requested size: 188.21288pt x 543.82082pt.
+<Images/usecase_nhac.png, id=1057, 849.1725pt x 886.31125pt>
+File: Images/usecase_nhac.png Graphic file (type png)
+<use Images/usecase_nhac.png>
+Package pdftex.def Info: Images/usecase_nhac.png  used on input line 169.
+(pdftex.def)             Requested size: 334.60422pt x 349.24385pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 169.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [26]
+<Images/usecase_phim.png, id=1063, 977.6525pt x 922.44624pt>
+File: Images/usecase_phim.png Graphic file (type png)
+<use Images/usecase_phim.png>
+Package pdftex.def Info: Images/usecase_phim.png  used on input line 170.
+(pdftex.def)             Requested size: 334.60422pt x 315.71072pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 170.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [27 <./Images/usecase_tong_quat.png (PNG copy)>]
+<Images/usecase_tin_ai.png, id=1069, 1075.01625pt x 1026.83624pt>
+File: Images/usecase_tin_ai.png Graphic file (type png)
+<use Images/usecase_tin_ai.png>
+Package pdftex.def Info: Images/usecase_tin_ai.png  used on input line 171.
+(pdftex.def)             Requested size: 334.60422pt x 319.60074pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 171.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [28 <./Images/usecase_nhac.png (PNG copy)>]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 172.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [29 <./Images/usecase_phim.png (PNG copy)>]
+Underfull \hbox (badness 10000) in paragraph at lines 194--195
+[]\T5/cmr/m/n/9 H» thèng hi»n mini player (£nh b¼a, t¶n b i, nót ph¡t/t¤m døng) ngay
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 197--198
+[]\T5/cmr/m/n/9 Ng÷íi dòng ch¤m nót t¤m døng tr¶n mini player; nh¤c døng m  khæng
+ []
+
+Sections/ch3_yeu_cau.tex:204: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 204.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [30 <./Images/usecase_tin_ai.png (PNG copy)>]
+Underfull \hbox (badness 10000) in paragraph at lines 224--225
+[]\T5/cmr/m/n/9 H» thèng t¼m trong danh möc phim v  tin ^^_¢ l÷u tr¶n m¡y, ^^_çng thíi t¼m
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 225--226
+[]\T5/cmr/m/n/9 H» thèng hi»n k¸t qu£ theo nhâm Nh¤c, Phim, Tin tùc, méi k¸t qu£ câ
+ []
+
+Sections/ch3_yeu_cau.tex:260: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 260.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [31]
+Underfull \hbox (badness 10000) in paragraph at lines 279--280
+[]\T5/cmr/m/n/9 H» thèng kiºm tra phim ^^_¢ t£i v· ch÷a; n¸u câ th¼ ph¡t t»p tr¶n m¡y,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 307--308
+[]\T5/cmr/m/n/9 H» thèng giao vi»c t£i cho Work-Man-ager ^^_º t£i ti¸p kº c£ khi ng÷íi dòng
+ []
+
+Sections/ch3_yeu_cau.tex:315: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 315.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [32]
+Underfull \hbox (badness 10000) in paragraph at lines 337--338
+[]\T5/cmr/m/n/9 Ng÷íi dòng chån chõ ^^_· (Thíi sü, Cæng ngh», Gi£i tr½, Thº thao, Kinh
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 338--339
+[]\T5/cmr/m/n/9 H» thèng hi»n ti¶u ^^_·, £nh, ^^_o¤n mð ^^_¦u, nguçn b¡o v  nót ``^^^åc b i
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 364--365
+[]\T5/cmr/m/n/9 H» thèng ghi b i (ti¶u ^^_·, £nh, ^^_o¤n mð ^^_¦u, nguçn, link gèc) v o t»p
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 364--365
+\T5/cmr/m/n/9 l÷u tr¶n m¡y theo c¡ch ghi t»p t¤m rçi ^^_êi t¶n, ^^_º t»p khæng häng n¸u
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 366--367
+[]\T5/cmr/m/n/9 Sau ^^_â, kº c£ khi khæng câ m¤ng, ng÷íi dòng mð chip ``^^^¢ l÷u'' v  ^^_åc
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 372.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[33]
+Underfull \hbox (badness 10000) in paragraph at lines 390--391
+[]\T5/cmr/m/n/9 H» thèng kiºm tra ^^_¢ câ b£n tâm t­t AI cõa b i n y tr¶n m¡y ch÷a; n¸u
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 391--392
+[]\T5/cmr/m/n/9 N¸u ch÷a câ, h» thèng hi»n ``^^^ang tâm t­t 3 þ ch½nh...'' v  gûi ti¶u ^^_· v 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 417--418
+[]\T5/cmr/m/n/9 Ng÷íi dòng nhªp t¶n mi·n (v½ dö \T5/cmtt/m/n/9 tinhte.vn\T5/cmr/m/n/9 ) ho°c ^^_÷íng d¨n RSS, ch¤m
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 418--419
+[]\T5/cmr/m/n/9 H» thèng chu©n ho¡ ^^_àa ch¿ v  nhí \T5/cmtt/m/n/9 wave-api \T5/cmr/m/n/9 (\T5/cmtt/m/n/9 GET /api/news/discover\T5/cmr/m/n/9 )
+ []
+
+
+Underfull \hbox (badness 1642) in paragraph at lines 425--425
+[]|\T5/cmr/m/n/9 EX1 -- \T5/cmtt/m/n/9 wave-api \T5/cmr/m/n/9 bà ch°n ho°c léi: app tü t£i trang, ^^_åc th´ \T5/cmtt/m/n/9 <link 
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 427.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[34]
+<Images/hd_tom_tat_ai.png, id=1149, 1644.1425pt x 2160.07pt>
+File: Images/hd_tom_tat_ai.png Graphic file (type png)
+<use Images/hd_tom_tat_ai.png>
+Package pdftex.def Info: Images/hd_tom_tat_ai.png  used on input line 432.
+(pdftex.def)             Requested size: 313.69025pt x 412.09853pt.
+<Images/tt_doc_tin.png, id=1150, 2181.14874pt x 1863.96375pt>
+File: Images/tt_doc_tin.png Graphic file (type png)
+<use Images/tt_doc_tin.png>
+Package pdftex.def Info: Images/tt_doc_tin.png  used on input line 433.
+(pdftex.def)             Requested size: 376.42575pt x 321.6763pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 433.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [35]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 434.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [36 <./Images/hd_tom_tat_ai.png (PNG copy)>]
+<Images/tt_tai_phim.png, id=1169, 1572.87625pt x 991.705pt>
+File: Images/tt_tai_phim.png Graphic file (type png)
+<use Images/tt_tai_phim.png>
+Package pdftex.def Info: Images/tt_tai_phim.png  used on input line 435.
+(pdftex.def)             Requested size: 397.3397pt x 250.52838pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 436.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [37 <./Images/tt_doc_tin.png (PNG copy)>]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 462.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [38 <./Images/tt_tai_phim.png (PNG copy)>])
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 185.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [39] (Sections/ch4_thiet_ke_he_thong.tex
+Underfull \hbox (badness 1342) in paragraph at lines 58--59
+[]\T5/cmr/m/it/10 Nëi dung: \T5/cmtt/m/n/10 GET /api/movies\T5/cmr/m/n/10 , \T5/cmtt/m/n/10 GET /api/news\T5/cmr/m/n/10 ; \T5/cmtt/m/n/10 GET /api/news/discover \T5/cmr/m/n/10 (t¼m
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 61.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[40
+
+]
+Underfull \hbox (badness 2865) in paragraph at lines 91--91
+[]|\T5/cmtt/m/n/9 WaveApiClient\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 1688) in paragraph at lines 91--91
+\T5/cmr/m/n/9 t¡ch ^^_o¤n ¥m thanh b¬ng 
+ []
+
+
+Underfull \hbox (badness 1436) in paragraph at lines 91--91
+[]|\T5/cmr/m/n/9 Media3 Ex-o-Player, 
+ []
+
+
+Underfull \hbox (badness 2253) in paragraph at lines 112--112
+[]|\T5/cmtt/m/n/9 WaveMovieStore\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 2865) in paragraph at lines 112--112
+\T5/cmtt/m/n/9 WaveNewsStore\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 3579) in paragraph at lines 112--112
+[]|\T5/cmtt/m/n/9 RssXmlParser\T5/cmr/m/n/9 , 
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 113.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[41]
+Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on input line 118.
+LaTeX Font Info:    Font shape `T5/cmtt/bx/n' in size <8> not available
+(Font)              Font shape `T5/cmtt/m/n' tried instead on input line 119.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 134.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [42]
+Underfull \hbox (badness 1383) in paragraph at lines 163--163
+[]|\T5/cmtt/m/n/9 WaveHomeScreen.kt\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 2368) in paragraph at lines 164--164
+[]|\T5/cmtt/m/n/9 MoviesScreen.kt\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 3735) in paragraph at lines 165--165
+[]|\T5/cmtt/m/n/9 NewsScreen.kt\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 1831) in paragraph at lines 166--166
+\T5/cmtt/m/n/9 ProfileScreen.kt\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 1383) in paragraph at lines 167--167
+\T5/cmtt/m/n/9 WaveMovieStore.kt\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 1831) in paragraph at lines 168--168
+\T5/cmtt/m/n/9 WaveNewsStore.kt\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 2368) in paragraph at lines 168--168
+\T5/cmtt/m/n/9 RssXmlParser.kt\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 1946) in paragraph at lines 169--169
+[]|\T5/cmr/m/n/9 T¡ch ^^_o¤n ¥m thanh $\OMS/cmsy/m/n/9 ^^T \OT1/cmr/m/n/9 3[]2$ \T5/cmr/m/n/9 MB 
+ []
+
+
+Underfull \hbox (badness 5563) in paragraph at lines 174--174
+\T5/cmtt/m/n/9 rssFeeds.ts\T5/cmr/m/n/9 , 
+ []
+
+Sections/ch4_thiet_ke_he_thong.tex:176: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 176.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [43]
+Overfull \hbox (1.63208pt too wide) in paragraph at lines 186--202
+ [][] 
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 203.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[44]
+<Images/so_do_lop.png, id=1249, 2516.40125pt x 1446.40375pt>
+File: Images/so_do_lop.png Graphic file (type png)
+<use Images/so_do_lop.png>
+Package pdftex.def Info: Images/so_do_lop.png  used on input line 205.
+(pdftex.def)             Requested size: 355.51817pt x 204.34904pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 216.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [45 <./Images/so_do_lop.png (PNG copy)>]
+LaTeX Font Info:    Font shape `T5/cmtt/bx/n' in size <9> not available
+(Font)              Font shape `T5/cmtt/m/n' tried instead on input line 227.
+
+Underfull \hbox (badness 2343) in paragraph at lines 231--231
+[]|\T5/cmr/m/n/9 Giîi h¤n dung l÷ñng t»p 
+ []
+
+
+Underfull \hbox (badness 1810) in paragraph at lines 236--237
+[]\T5/cmr/bx/n/10 H nh vi ban-ner ``^^^ang of-fline'' hi»n t¤i: \T5/cmtt/m/n/10 NetworkMonitor \T5/cmr/m/n/10 theo dãi m¤ng qua
+ []
+
+
+Overfull \hbox (0.61346pt too wide) in alignment at lines 243--247
+ [] [] [] 
+ []
+
+
+Overfull \hbox (0.61346pt too wide) in alignment at lines 247--250
+ [] [] [] 
+ []
+
+
+Underfull \hbox (badness 1297) in paragraph at lines 259--259
+[]|\T5/cmr/m/n/9 Tab Th÷ vi»n > Tr¶n m¡y hi»n th´ ``Truy cªp 
+ []
+
+
+Underfull \hbox (badness 1688) in paragraph at lines 259--259
+\T5/cmr/m/n/9 l¤i quy·n (\T5/cmtt/m/n/9 READ_MEDIA_AUDIO \T5/cmr/m/n/9 tø An-droid 13, 
+ []
+
+
+Overfull \hbox (0.61346pt too wide) in alignment at lines 250--269
+ [] [] [] 
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 269.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[46]
+Sections/ch4_thiet_ke_he_thong.tex:269: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 269.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [47]
+Underfull \hbox (badness 6428) in paragraph at lines 298--298
+[]|\T5/cmr/m/n/9 T½nh to¡n thu¦n cöc bë trong 
+ []
+
+
+Underfull \hbox (badness 1584) in paragraph at lines 314--314
+[]|\T5/cmr/m/n/9 Lîp \T5/cmtt/m/n/9 ssrf.ts \T5/cmr/m/n/9 ch¿ cho ph²p 
+ []
+
+
+Underfull \hbox (badness 1661) in paragraph at lines 314--314
+[]|\T5/cmr/m/n/9 Giîi h¤n t¦n su§t theo IP 
+ []
+
+
+Underfull \hbox (badness 1127) in paragraph at lines 314--314
+[]|\T5/cmr/m/n/9 Kiºm tra ^^_ành d¤ng m¢ b i 
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 315.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[48]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 320.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [49]
+Overfull \hbox (0.61346pt too wide) in alignment at lines 329--333
+ [] [] [] 
+ []
+
+
+Overfull \hbox (0.61346pt too wide) in alignment at lines 333--336
+ [] [] [] 
+ []
+
+
+Overfull \hbox (0.61346pt too wide) in alignment at lines 336--348
+ [] [] [] 
+ []
+
+Sections/ch4_thiet_ke_he_thong.tex:348: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 348.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [50])
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 187.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [51] (Sections/ch4b_thuat_toan.tex
+Underfull \hbox (badness 2894) in paragraph at lines 4--5
+\T5/cmr/m/n/10 Ch÷ìng n y tr¼nh b y c¡c thuªt to¡n v  cì ch¸ xû lþ ch½nh m  nhâm tü vi¸t
+ []
+
+
+Underfull \hbox (badness 4254) in paragraph at lines 4--5
+\T5/cmr/m/n/10 cho Wave. C¡c h¬ng sè v  trång sè d÷îi ^^_¥y ^^_÷ñc ^^_èi chi¸u trüc ti¸p vîi
+ []
+
+
+Underfull \hbox (badness 4899) in paragraph at lines 4--5
+\T5/cmr/m/n/10 m¢ nguçn b£n v1.2.1 (\T5/cmtt/m/n/10 WaveUnifiedSearchEngine.kt\T5/cmr/m/n/10 , \T5/cmtt/m/n/10 WaveRecommendationEngine.kt\T5/cmr/m/n/10 ,
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 41--42
+[]\T5/cmr/bx/n/10 Remux khæng gi£i m¢ l¤i (Zero-Transcode Re-mux-ing): \T5/cmr/m/n/10 Trong
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 46.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[52
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 52--54
+\T5/cmr/m/n/10 Méi khi ng÷íi dòng mð mët b i b¡o trong \T5/cmtt/m/n/10 ArticleDetailScreen.kt\T5/cmr/m/n/10 , h m
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 57--58
+[]\T5/cmr/m/n/10 N¸u m§t m¤ng, h¸t h¤n ng¤ch ho°c g°p léi m¤ng, ùng döng ch¤y
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 66.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[53]
+LaTeX Font Info:    Font shape `T5/cmtt/bx/n' in size <12> not available
+(Font)              Font shape `T5/cmtt/m/n' tried instead on input line 81.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 90.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [54])
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 189.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [55] (Sections/ch5_giao_dien.tex
+<Images/logo.png, id=1342, 1644.1425pt x 521.95pt>
+File: Images/logo.png Graphic file (type png)
+<use Images/logo.png>
+Package pdftex.def Info: Images/logo.png  used on input line 12.
+(pdftex.def)             Requested size: 188.21288pt x 59.74821pt.
+<Images/bc/ic_launcher_foreground.png, id=1344, 325.215pt x 325.215pt>
+File: Images/bc/ic_launcher_foreground.png Graphic file (type png)
+<use Images/bc/ic_launcher_foreground.png>
+Package pdftex.def Info: Images/bc/ic_launcher_foreground.png  used on input line 21.
+(pdftex.def)             Requested size: 42.67642pt x 42.67912pt.
+
+Overfull \hbox (2.45134pt too wide) in paragraph at lines 41--41
+[]|\T5/cmr/m/n/10 #CDEFEA|  
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 46.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[56
+
+ <./Images/logo.png> <./Images/bc/ic_launcher_foreground.png>]
+Overfull \hbox (3.81389pt too wide) in paragraph at lines 64--64
+[]|\T5/cmr/m/n/9 Regular/Medium|  
+ []
+
+
+Overfull \hbox (0.61304pt too wide) in alignment at lines 70--74
+ [] [] [] 
+ []
+
+
+Overfull \hbox (0.61304pt too wide) in alignment at lines 74--77
+ [] [] [] 
+ []
+
+
+Overfull \hbox (0.61304pt too wide) in alignment at lines 77--84
+ [] [] [] 
+ []
+
+Sections/ch5_giao_dien.tex:84: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 84.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [57]
+<Images/dieu_huong.png, id=1369, 1972.36874pt x 872.25874pt>
+File: Images/dieu_huong.png Graphic file (type png)
+<use Images/dieu_huong.png>
+Package pdftex.def Info: Images/dieu_huong.png  used on input line 89.
+(pdftex.def)             Requested size: 355.51817pt x 157.21275pt.
+<Images/man_hinh_chinh.png, id=1370, 1084.05pt x 2409.0pt>
+File: Images/man_hinh_chinh.png Graphic file (type png)
+<use Images/man_hinh_chinh.png>
+Package pdftex.def Info: Images/man_hinh_chinh.png  used on input line 95.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 96.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [58 <./Images/dieu_huong.png (PNG copy)>]
+File: Images/nhac.png Graphic file (type png)
+<use Images/nhac.png>
+Package pdftex.def Info: Images/nhac.png  used on input line 101.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+<Images/dang_phat.png, id=1376, 1084.05pt x 2409.0pt>
+File: Images/dang_phat.png Graphic file (type png)
+<use Images/dang_phat.png>
+Package pdftex.def Info: Images/dang_phat.png  used on input line 102.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 102.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [59 <./Images/man_hinh_chinh.png>]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 103.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [60]
+<Images/loi_bai_hat_whisper.png, id=1389, 1084.05pt x 2409.0pt>
+File: Images/loi_bai_hat_whisper.png Graphic file (type png)
+<use Images/loi_bai_hat_whisper.png>
+Package pdftex.def Info: Images/loi_bai_hat_whisper.png  used on input line 105.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 106.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [61 <./Images/dang_phat.png>]
+File: Images/phim.png Graphic file (type png)
+<use Images/phim.png>
+Package pdftex.def Info: Images/phim.png  used on input line 111.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+<Images/chi_tiet_phim.png, id=1398, 1084.05pt x 2409.0pt>
+File: Images/chi_tiet_phim.png Graphic file (type png)
+<use Images/chi_tiet_phim.png>
+Package pdftex.def Info: Images/chi_tiet_phim.png  used on input line 112.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 112.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [62 <./Images/loi_bai_hat_whisper.png>]
+<Images/trinh_phat_phim.png, id=1405, 2409.0pt x 1084.05pt>
+File: Images/trinh_phat_phim.png Graphic file (type png)
+<use Images/trinh_phat_phim.png>
+Package pdftex.def Info: Images/trinh_phat_phim.png  used on input line 113.
+(pdftex.def)             Requested size: 250.95476pt x 112.92711pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 113.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [63]
+<Images/phu_de_whisper.png, id=1411, 1084.05pt x 2409.0pt>
+File: Images/phu_de_whisper.png Graphic file (type png)
+<use Images/phu_de_whisper.png>
+Package pdftex.def Info: Images/phu_de_whisper.png  used on input line 116.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 117.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [64 <./Images/chi_tiet_phim.png> <./Images/trinh_phat_phim.png>]
+File: Images/tin_tuc.png Graphic file (type png)
+<use Images/tin_tuc.png>
+Package pdftex.def Info: Images/tin_tuc.png  used on input line 122.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+<Images/tom_tat_ai.png, id=1420, 1084.05pt x 2409.0pt>
+File: Images/tom_tat_ai.png Graphic file (type png)
+<use Images/tom_tat_ai.png>
+Package pdftex.def Info: Images/tom_tat_ai.png  used on input line 123.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 123.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [65 <./Images/phu_de_whisper.png>]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 124.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [66]
+<Images/nguon_bao.png, id=1433, 1084.05pt x 2409.0pt>
+File: Images/nguon_bao.png Graphic file (type png)
+<use Images/nguon_bao.png>
+Package pdftex.def Info: Images/nguon_bao.png  used on input line 128.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 129.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [67 <./Images/tom_tat_ai.png>]
+<Images/tim_kiem.png, id=1441, 1084.05pt x 2409.0pt>
+File: Images/tim_kiem.png Graphic file (type png)
+<use Images/tim_kiem.png>
+Package pdftex.def Info: Images/tim_kiem.png  used on input line 132.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 133.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [68 <./Images/nguon_bao.png>]
+<Images/ca_nhan.png, id=1448, 1084.05pt x 2409.0pt>
+File: Images/ca_nhan.png Graphic file (type png)
+<use Images/ca_nhan.png>
+Package pdftex.def Info: Images/ca_nhan.png  used on input line 138.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 139.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [69 <./Images/tim_kiem.png>]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 161.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [70 <./Images/ca_nhan.png>]
+<Images/offline.png, id=1463, 1084.05pt x 2409.0pt>
+File: Images/offline.png Graphic file (type png)
+<use Images/offline.png>
+Package pdftex.def Info: Images/offline.png  used on input line 163.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+<Images/giao_dien_toi.png, id=1464, 1084.05pt x 2409.0pt>
+File: Images/giao_dien_toi.png Graphic file (type png)
+<use Images/giao_dien_toi.png>
+Package pdftex.def Info: Images/giao_dien_toi.png  used on input line 167.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 168.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [71 <./Images/offline.png>]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 182.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [72 <./Images/giao_dien_toi.png>])
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 191.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [73] (Sections/ch6_cong_nghe.tex
+Overfull \hbox (0.61345pt too wide) in alignment at lines 7--11
+ [] [] [] 
+ []
+
+
+Overfull \hbox (0.61345pt too wide) in alignment at lines 11--14
+ [] [] [] 
+ []
+
+
+Underfull \hbox (badness 3568) in paragraph at lines 20--20
+[]|\T5/cmr/m/n/9 T»p JSON 
+ []
+
+
+Overfull \hbox (0.61345pt too wide) in alignment at lines 14--30
+ [] [] [] 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 55--55
+[]|\T5/cmtt/m/n/9 material3:1.5.0-beta02\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 55--55
+\T5/cmtt/m/n/9 navigation-compose:2.9.8\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 55--55
+[]|\T5/cmr/m/n/9 OkHttp \T5/cmtt/m/n/9 4.12.0\T5/cmr/m/n/9 , Ktor \T5/cmtt/m/n/9 3.5.2\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 5091) in paragraph at lines 55--55
+[]|\T5/cmtt/m/n/9 datastore-preferences:1.1.7\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 1596) in paragraph at lines 55--55
+[]|\T5/cmr/m/n/9 NDK \T5/cmtt/m/n/9 27.0.12077973\T5/cmr/m/n/9 , CMake \T5/cmtt/m/n/9 3.22.1\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 55--55
+[]|\T5/cmr/m/n/9 JUnit \T5/cmtt/m/n/9 4.13.2\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 1024) in paragraph at lines 35--56
+\T5/cmr/m/n/10 B£ng [][]7.2[][] ghi phi¶n b£n khai b¡o trong \T5/cmtt/m/n/10 build.gradle.kts\T5/cmr/m/n/10 , \T5/cmtt/m/n/10 app/build.gradle.kts \T5/cmr/m/n/10 v 
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 57.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[74
+
+]
+Sections/ch6_cong_nghe.tex:77: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 77.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [75]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 124.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [76]
+Underfull \hbox (badness 10000) in paragraph at lines 141--141
+[]|\T5/cmr/m/n/9 Chuyºn nguçn Man-i-fest sang 
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 167.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[77])
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 193.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [78] (Sections/ch7_kiem_thu.tex
+Underfull \hbox (badness 1895) in paragraph at lines 34--34
+[]|\T5/cmtt/m/n/9 WaveCustomNews 
+ []
+
+
+Overfull \hbox (1.6321pt too wide) in paragraph at lines 25--39
+ [][] 
+ []
+
+<Images/ket_qua_unit_test_v120.png, id=1558, 2409.0pt x 1806.75pt>
+File: Images/ket_qua_unit_test_v120.png Graphic file (type png)
+<use Images/ket_qua_unit_test_v120.png>
+Package pdftex.def Info: Images/ket_qua_unit_test_v120.png  used on input line 40.
+(pdftex.def)             Requested size: 334.60422pt x 250.93076pt.
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 40.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[79
+
+]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 42.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [80]
+Underfull \hbox (badness 3417) in paragraph at lines 61--61
+[]|\T5/cmtt/m/n/9 NavTabsTest \T5/cmr/m/n/9 (5), \T5/cmtt/m/n/9 WaveSettingsTest \T5/cmr/m/n/9 (2), 
+ []
+
+
+Underfull \hbox (badness 4479) in paragraph at lines 72--72
+[]|\T5/cmtt/m/n/9 TrackMatcherTest\T5/cmr/m/n/9 , \T5/cmtt/m/n/9 MultiServiceTest\T5/cmr/m/n/9 , 
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 74--74
+[]|\T5/cmtt/m/n/9 BitPerfectAudioSinkTest \T5/cmr/m/n/9 (26), 
+ []
+
+Sections/ch7_kiem_thu.tex:79: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 79.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [81 <./Images/ket_qua_unit_test_v120.png (PNG copy)>]
+Overfull \hbox (3.31853pt too wide) in paragraph at lines 95--95
+[]|\T5/cmtt/m/n/9 scripts/check-ui-tokens.sh|  
+ []
+
+
+Underfull \hbox (badness 3657) in paragraph at lines 95--95
+[]|\T5/cmr/m/n/9 Android Lint 
+ []
+
+
+Underfull \hbox (badness 3849) in paragraph at lines 95--95
+[]|\T5/cmtt/m/n/9 node --test 
+ []
+
+
+Underfull \hbox (badness 2828) in paragraph at lines 110--110
+[]|\T5/cmr/m/n/9 M¡y £o 
+ []
+
+
+Overfull \hbox (2.65073pt too wide) in paragraph at lines 104--113
+ [][] 
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 114.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[82]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 139.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [83]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 143.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [84]
+Overfull \hbox (2.65117pt too wide) in alignment at lines 167--171
+ [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (2.65117pt too wide) in alignment at lines 171--174
+ [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (2.65117pt too wide) in alignment at lines 174--207
+ [] [] [] [] [] 
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 207.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[85]
+Sections/ch7_kiem_thu.tex:207: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 207.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [86]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 215.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [87]
+Underfull \hbox (badness 10000) in paragraph at lines 220--221
+[]\T5/cmr/bx/n/10 TC-09: \T5/cmr/m/n/10 build mët b£n c i song song vîi \T5/cmtt/m/n/10 -PWAVE_API_BASE_URL=
+ []
+
+
+Underfull \hbox (badness 1584) in paragraph at lines 220--221
+\T5/cmtt/m/n/10 https://khong-ton-tai.invalid\T5/cmr/m/n/10 , khæng sûa t»p n o cõa m¢ nguçn. App mð
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 223.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[88]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 231.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [89]
+<Images/kt_tin_tuc_offline.png, id=1628, 1084.05pt x 2409.0pt>
+File: Images/kt_tin_tuc_offline.png Graphic file (type png)
+<use Images/kt_tin_tuc_offline.png>
+Package pdftex.def Info: Images/kt_tin_tuc_offline.png  used on input line 239.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+<Images/kt_tom_tat_offline.png, id=1629, 1084.05pt x 2409.0pt>
+File: Images/kt_tom_tat_offline.png Graphic file (type png)
+<use Images/kt_tom_tat_offline.png>
+Package pdftex.def Info: Images/kt_tom_tat_offline.png  used on input line 243.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+<Images/kt_phim_gian_doan.png, id=1630, 1084.05pt x 2409.0pt>
+File: Images/kt_phim_gian_doan.png Graphic file (type png)
+<use Images/kt_phim_gian_doan.png>
+Package pdftex.def Info: Images/kt_phim_gian_doan.png  used on input line 247.
+(pdftex.def)             Requested size: 125.47737pt x 278.81195pt.
+
+Underfull \hbox (badness 3029) in paragraph at lines 264--264
+[]|\T5/cmr/m/n/9 Câ thº do 
+ []
+
+
+Underfull \hbox (badness 1502) in paragraph at lines 267--267
+\T5/cmtt/m/n/9 onLost \T5/cmr/m/n/9 trong 
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 277.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[90 <./Images/kt_tin_tuc_offline.png> <./Images/kt_tom_tat_offline.png> <./Images/kt_phim_gian_doan.png>]
+Sections/ch7_kiem_thu.tex:277: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 277.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [91]
+Sections/ch7_kiem_thu.tex:277: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 277.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [92]
+Underfull \hbox (badness 10000) in paragraph at lines 296--296
+[]|\T5/cmr/m/n/9 Th¶m t¡c vö Gra-dle 
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 321.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[93]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 357.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [94]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 369.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [95])
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 195.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [96] (Sections/ch8_quan_ly.tex
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 47.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [97
+
+]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 87.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [98]
+Overfull \hbox (0.61346pt too wide) in paragraph at lines 114--128
+ [][] 
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 129.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[99]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 137.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [100])
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 197.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [101] (Sections/ch9_ket_luan.tex
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 24.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [102
+
+]
+Underfull \hbox (badness 1365) in paragraph at lines 42--42
+[]|\T5/cmtt/m/n/9 wave-api\T5/cmr/m/n/9 , 
+ []
+
+
+Overfull \hbox (2.65114pt too wide) in paragraph at lines 36--56
+ [][] 
+ []
+
+)
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 199.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [103]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 199.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [104]
+Overfull \vbox (1.18182pt too high) has occurred while \output is active []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 199.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [105] (Sections/tai_lieu_tham_khao.tex
+Underfull \hbox (badness 10000) in paragraph at lines 11--12
+[]\T5/cmr/m/n/10 Google, \T5/cmr/m/it/10 Work-Man-ager\T5/cmr/m/n/10 , [][]$\T5/cmtt/m/n/10 https : / / developer . android . com / topic / libraries /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 12--13
+[]\T5/cmr/m/n/10 Google, \T5/cmr/m/it/10 Build an offline-first app\T5/cmr/m/n/10 , [][]$\T5/cmtt/m/n/10 https : / / developer . android . com / topic /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 13--14
+[]\T5/cmr/m/n/10 Google, \T5/cmr/m/it/10 Guide to app ar-chi-tec-ture\T5/cmr/m/n/10 , [][]$\T5/cmtt/m/n/10 https : / / developer . android . com / topic /
+ []
+
+
+Underfull \hbox (badness 4819) in paragraph at lines 25--26
+[]\T5/cmr/m/n/10 Android Au-thor-ity, \T5/cmr/m/it/10 An-droid dis-tri-bu-tion num-bers (Oc-to-ber 2026)\T5/cmr/m/n/10 , [][]$\T5/cmtt/m/n/10 https : / / www .
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 25--26
+\T5/cmtt/m/n/10 androidauthority . com / android-[]distribution-[]numbers-[]october-[]2026-[]3729798/$[][]\T5/cmr/m/n/10 ,
+ []
+
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 27.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+[106
+
+]
+Underfull \hbox (badness 10000) in paragraph at lines 31--32
+[]\T5/cmr/m/n/10 Cloudflare, \T5/cmr/m/it/10 whisper-large-v3-turbo -- Work-ers AI mod-els\T5/cmr/m/n/10 , [][]$\T5/cmtt/m/n/10 https : / / developers .
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 33--34
+[]\T5/cmr/m/n/10 RSS Ad-vi-sory Board, \T5/cmr/m/it/10 RSS 2.0 Spec-i-fi-ca-tion\T5/cmr/m/n/10 , [][]$\T5/cmtt/m/n/10 https : / / www . rssboard . org /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 35--36
+[]\T5/cmr/m/n/10 OWASP, \T5/cmr/m/it/10 Server Side Re-quest Forgery Pre-ven-tion Cheat Sheet\T5/cmr/m/n/10 , [][]$\T5/cmtt/m/n/10 https : / /
+ []
+
+
+Underfull \hbox (badness 10000) in paragraph at lines 35--36
+\T5/cmtt/m/n/10 cheatsheetseries . owasp . org / cheatsheets / Server _ Side _ Request _ Forgery _
+ []
+
+)
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 203.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [107] (Sections/pl_a_thuat_ngu.tex
+Sections/pl_a_thuat_ngu.tex:39: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 39.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [108
+
+]) (Sections/pl_b_truy_vet.tex
+Overfull \hbox (3.66978pt too wide) in alignment at lines 6--10
+ [] [] [] [] [] [] 
+ []
+
+
+Overfull \hbox (3.66978pt too wide) in alignment at lines 10--13
+ [] [] [] [] [] [] 
+ []
+
+
+Underfull \hbox (badness 4013) in paragraph at lines 17--17
+[]|\T5/cmr/m/n/9 TC-12, 
+ []
+
+
+Overfull \hbox (3.66978pt too wide) in alignment at lines 13--37
+ [] [] [] [] [] [] 
+ []
+
+Sections/pl_b_truy_vet.tex:37: ignored error: Infinite glue shrinkage found in box being split
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 37.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [109]) (Sections/pl_c_cai_dat.tex (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+) (C:\Users\minhnguyen\AppData\Local\Programs\MiKTeX\tex/latex/listings\lstlang1.sty
+File: lstlang1.sty 2025/11/14 1.11b listings language file
+)
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 33.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [110]) (Sections/pl_d_thu_nghiem.tex
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 26.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [111]) (Sections/pl_e_danh_muc.tex
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 36.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [112]) (Sections/pl_f_adr.tex
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 17.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [113]
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 50.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [114])
+File: Images/bachkhoa_logo.png Graphic file (type png)
+<use Images/bachkhoa_logo.png>
+Package pdftex.def Info: Images/bachkhoa_logo.png  used on input line 212.
+(pdftex.def)             Requested size: 22.75887pt x 22.75887pt.
+ [115] 
+enddocument/afterlastpage (AED): lastpage setting LastPage.
+(main.aux (Sections/Title.aux))
+ ***********
+LaTeX2e <2025-11-01>
+L3 programming layer <2025-12-24>
+ ***********
+Package rerunfilecheck Info: File `main.out' has not changed.
+(rerunfilecheck)             Checksum: 35DE94321BA021A55186AD35F1C12870;23289.
+ ) 
+Here is how much of TeX's memory you used:
+ 32051 strings out of 467871
+ 600554 string characters out of 5415956
+ 1551921 words of memory out of 5000000
+ 59776 multiletter control sequences out of 15000+600000
+ 651752 words of font info for 90 fonts, out of 8000000 for 9000
+ 1141 hyphenation exceptions out of 8191
+ 99i,26n,118p,2025b,2199s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ <C:\Users\minhnguyen\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm0900.pk> <C:\Users\minhnguyen\AppData\Local\MiKTeX\fonts/pk/ljfour/jknappen/ec/dpi600\tcrm1000.pk><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmex10.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi10.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi7.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmmi9.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr10.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr7.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmr9.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy10.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy7.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cmsy9.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/symbols/msbm10.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnbx10.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnbx12.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnbx8.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnbx9.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnbxti10.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnitt10.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr10.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr12.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr5.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr7.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr8.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnr9.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnti10.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vnti9.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vntt10.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vntt12.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vntt8.pfb><C:/Users/minhnguyen/AppData/Local/Programs/MiKTeX/fonts/type1/vntex/vnr/vntt9.pfb>
+Output written on main.pdf (116 pages, 29329652 bytes).
+PDF statistics:
+ 2146 PDF objects out of 2487 (max. 8388607)
+ 545 named destinations out of 1000 (max. 500000)
+ 1160 words of extra memory for PDF output out of 10000 (max. 10000000)
+

@@ -1,0 +1,122 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/9.5.0/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Configuration 'newPipeExtractorRaw' was resolved during configuration time.
+This is a build performance and scalability issue.
+See https://github.com/gradle/gradle/issues/2298
+Run with --info for a stacktrace.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:generateDebugBuildConfig
+> Task :app:generateDebugResources UP-TO-DATE
+> Task :app:packageDebugResources UP-TO-DATE
+> Task :app:stripNewPipeExtractorUtils UP-TO-DATE
+> Task :sharedUi:preBuild UP-TO-DATE
+> Task :sharedUi:preDebugBuild UP-TO-DATE
+> Task :sharedUi:processDebugNavigationResources UP-TO-DATE
+> Task :app:processDebugNavigationResources
+> Task :app:parseDebugLocalResources UP-TO-DATE
+> Task :app:generateDebugRFile UP-TO-DATE
+> Task :sharedUi:generateDebugResources UP-TO-DATE
+> Task :sharedUi:packageDebugResources UP-TO-DATE
+> Task :sharedUi:parseDebugLocalResources UP-TO-DATE
+> Task :sharedUi:generateDebugRFile UP-TO-DATE
+> Task :sharedUi:compileDebugKotlin UP-TO-DATE
+> Task :sharedUi:javaPreCompileDebug UP-TO-DATE
+> Task :sharedUi:compileDebugJavaWithJavac NO-SOURCE
+> Task :sharedUi:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :app:javaPreCompileDebug UP-TO-DATE
+> Task :sharedUi:writeDebugAarMetadata UP-TO-DATE
+> Task :app:checkDebugAarMetadata UP-TO-DATE
+> Task :app:mapDebugSourceSetPaths UP-TO-DATE
+> Task :app:compileDebugNavigationResources UP-TO-DATE
+> Task :app:mergeDebugResources UP-TO-DATE
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :sharedUi:extractDeepLinksDebug UP-TO-DATE
+> Task :sharedUi:processDebugManifest UP-TO-DATE
+> Task :app:processDebugMainManifest
+> Task :app:processDebugManifest
+> Task :sharedUi:mapDebugSourceSetPaths UP-TO-DATE
+> Task :sharedUi:compileDebugLibraryResources UP-TO-DATE
+> Task :app:preDebugUnitTestBuild UP-TO-DATE
+> Task :app:javaPreCompileDebugUnitTest UP-TO-DATE
+> Task :sharedUi:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :sharedUi:processDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :sharedUi:generateDebugAssets UP-TO-DATE
+> Task :sharedUi:mergeDebugAssets UP-TO-DATE
+> Task :app:mergeDebugAssets UP-TO-DATE
+> Task :app:compressDebugAssets UP-TO-DATE
+> Task :app:generateDebugGlobalSynthetics UP-TO-DATE
+> Task :app:checkDebugDuplicateClasses UP-TO-DATE
+> Task :app:desugarDebugFileDependencies UP-TO-DATE
+> Task :app:mergeExtDexDebug UP-TO-DATE
+> Task :sharedUi:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :app:configureCMakeDebug[arm64-v8a]
+> Task :app:mergeLibDexDebug UP-TO-DATE
+> Task :app:buildCMakeDebug[arm64-v8a]
+> Task :app:configureCMakeDebug[armeabi-v7a]
+> Task :app:processDebugManifestForPackage
+> Task :app:buildCMakeDebug[armeabi-v7a]
+> Task :app:configureCMakeDebug[x86]
+> Task :app:buildCMakeDebug[x86]
+> Task :app:configureCMakeDebug[x86_64]
+> Task :app:buildCMakeDebug[x86_64]
+> Task :app:mergeDebugJniLibFolders UP-TO-DATE
+> Task :sharedUi:mergeDebugJniLibFolders UP-TO-DATE
+> Task :sharedUi:mergeDebugNativeLibs NO-SOURCE
+> Task :sharedUi:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :app:mergeDebugNativeLibs UP-TO-DATE
+> Task :app:stripDebugDebugSymbols UP-TO-DATE
+> Task :app:validateSigningDebug UP-TO-DATE
+> Task :app:writeDebugAppMetadata UP-TO-DATE
+> Task :app:writeDebugSigningConfigVersions UP-TO-DATE
+> Task :app:processDebugResources
+
+> Task :app:compileDebugKotlin
+w: file:///D:/User_Files/Downloads/term_261/APP/Wave/wave/app/src/main/java/in/melo/data/addons/AddonClient.kt:161:57 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+w: file:///D:/User_Files/Downloads/term_261/APP/Wave/wave/app/src/main/java/in/melo/data/youtube/innertubex/potoken/PoTokenWebView.kt:394:77 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+w: file:///D:/User_Files/Downloads/term_261/APP/Wave/wave/app/src/main/java/in/melo/data/youtube/newpipe/NewPipeResolver.kt:304:106 Unnecessary safe call on a non-null receiver of type 'ResponseBody'.
+w: file:///D:/User_Files/Downloads/term_261/APP/Wave/wave/app/src/main/java/in/melo/playback/MeloPlaybackService.kt:458:22 'fun setEnableAudioTrackPlaybackParams(p0: Boolean): DefaultAudioSink.Builder' is deprecated. Deprecated in Java.
+w: file:///D:/User_Files/Downloads/term_261/APP/Wave/wave/app/src/main/java/in/melo/playback/MeloPlaybackService.kt:462:22 'fun setAudioTrackBufferSizeProvider(p0: DefaultAudioSink.AudioTrackBufferSizeProvider): DefaultAudioSink.Builder' is deprecated. Deprecated in Java.
+w: file:///D:/User_Files/Downloads/term_261/APP/Wave/wave/app/src/main/java/in/melo/playback/audio/PrecisionAudioSink.kt:211:22 'fun setPreferredBufferSizeOverride(p0: Int): AudioSink.AudioSinkConfig.Builder' is deprecated. Deprecated in Java.
+w: file:///D:/User_Files/Downloads/term_261/APP/Wave/wave/app/src/main/java/in/melo/playback/audio/PrecisionAudioSink.kt:211:69 'field preferredBufferSizeOverride: Int' is deprecated. Deprecated in Java.
+w: file:///D:/User_Files/Downloads/term_261/APP/Wave/wave/app/src/main/java/in/melo/playback/audio/PrecisionAudioSink.kt:239:34 'fun setPreferredBufferSizeOverride(p0: Int): AudioSink.AudioSinkConfig.Builder' is deprecated. Deprecated in Java.
+w: file:///D:/User_Files/Downloads/term_261/APP/Wave/wave/app/src/main/java/in/melo/playback/audio/PrecisionAudioSink.kt:239:81 'field preferredBufferSizeOverride: Int' is deprecated. Deprecated in Java.
+w: file:///D:/User_Files/Downloads/term_261/APP/Wave/wave/app/src/main/java/in/melo/presentation/screens/SettingsScreen.kt:773:83 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///D:/User_Files/Downloads/term_261/APP/Wave/wave/app/src/main/java/in/melo/presentation/screens/SettingsScreen.kt:841:86 This declaration needs opt-in. Its usage should be marked with '@coil.annotation.ExperimentalCoilApi' or '@OptIn(coil.annotation.ExperimentalCoilApi::class)'
+w: file:///D:/User_Files/Downloads/term_261/APP/Wave/wave/app/src/main/java/in/melo/update/AppUpdater.kt:123:38 Elvis operator (?:) always returns the left operand of non-nullable type 'ResponseBody'.
+w: file:///D:/User_Files/Downloads/term_261/APP/Wave/wave/app/src/main/java/in/melo/update/AppUpdater.kt:154:54 Elvis operator (?:) always returns the left operand of non-nullable type 'ResponseBody'.
+
+> Task :app:compileDebugJavaWithJavac
+> Task :app:processDebugJavaRes UP-TO-DATE
+> Task :app:mergeDebugJavaResource UP-TO-DATE
+> Task :app:dexBuilderDebug
+> Task :app:mergeProjectDexDebug
+> Task :app:bundleDebugClassesToCompileJar
+> Task :app:bundleDebugClassesToRuntimeJar
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+> Task :app:compileDebugUnitTestKotlin
+> Task :app:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :app:processDebugUnitTestJavaRes UP-TO-DATE
+gradlew.bat : WARNING: A terminally deprecated method in sun.misc.Unsafe has been called
+At C:\Users\minhnguyen\AppData\Local\Temp\claude\s\754725074593\scratchpad\gw.ps1:5 char:1
++ & .\gradlew.bat --no-daemon '-Dorg.gradle.java.installations.auto-det ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (WARNING: A term...has been called:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+WARNING: sun.misc.Unsafe::arrayBaseOffset has been called by com.google.protobuf.UnsafeUtil$MemoryAccessor (file:/D:/.g
+radle/caches/modules-2/files-2.1/com.google.protobuf/protobuf-javalite/4.32.1/f25eec6cf2ecab6e0c248a4a0c15dd6d918bfd43/
+protobuf-javalite-4.32.1.jar)
+WARNING: Please consider reporting this to the maintainers of class com.google.protobuf.UnsafeUtil$MemoryAccessor
+WARNING: sun.misc.Unsafe::arrayBaseOffset will be removed in a future release
+> Task :app:testDebugUnitTest
+
+BUILD SUCCESSFUL in 53s
+72 actionable tasks: 26 executed, 46 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.5.0/userguide/configuration_cache_enabling.html
+GW_EXIT=0 SECONDS=54

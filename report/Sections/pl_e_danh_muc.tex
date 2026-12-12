@@ -1,0 +1,54 @@
+\section{Danh mục phim nguồn mở và nguồn RSS mặc định}
+\label{app:danh-muc-nguon}
+% Phụ lục này lấy từ báo cáo bao-cao (Trương Minh Khuê); đã đối chiếu: 16 phim trong seed, 23 nguồn RSS theo 6 chủ đề.
+
+Bảng~\ref{tab:danh-muc-phim} liệt kê trọn bộ 16 phim giấy phép mở đóng gói sẵn trong \path{app/src/main/assets/wave_movies_seed.json}, và Bảng~\ref{tab:nguon-rss} liệt kê 23 nguồn RSS chính thống của bốn toà soạn mặc định trong \path{wave-api/src/rssFeeds.ts}.
+
+{\small
+\begin{longtable}{|L{3.8cm}|C{1.0cm}|C{1.5cm}|L{2.2cm}|L{3.6cm}|}
+  \caption{Danh mục 16 phim giấy phép mở trong \texttt{wave\_movies\_seed.json}}
+  \label{tab:danh-muc-phim} \\
+  \hline
+  \textbf{Tên phim} & \textbf{Năm} & \textbf{Dung lượng} & \textbf{Giấy phép} & \textbf{Đơn vị ghi công} \\
+  \hline
+  \endfirsthead
+  \hline
+  \textbf{Tên phim} & \textbf{Năm} & \textbf{Dung lượng} & \textbf{Giấy phép} & \textbf{Đơn vị ghi công} \\
+  \hline
+  \endhead
+  \endfoot
+  Big Buck Bunny & 2008 & 59 MB & CC BY 3.0 & Blender Foundation \\ \hline
+  Sintel & 2010 & 74 MB & CC BY 3.0 & Blender Foundation \\ \hline
+  Tears of Steel & 2012 & 73 MB & CC BY 3.0 & Blender Foundation \\ \hline
+  Elephants Dream & 2006 & 65 MB & CC BY 2.5 & Blender Foundation \\ \hline
+  Coffee Run & 2020 & 17 MB & CC BY 4.0 & Blender Studio \\ \hline
+  Spring & 2019 & 46 MB & CC BY 4.0 & Blender Studio \\ \hline
+  Cosmos Laundromat & 2015 & 210 MB & CC BY 4.0 & Blender Institute \\ \hline
+  Agent 327: Tiệm cắt tóc & 2017 & 45 MB & CC BY 4.0 & Blender Animation Studio \\ \hline
+  Sprite Fright & 2021 & 58 MB & CC BY 4.0 & Blender Studio \\ \hline
+  Charge & 2022 & 18 MB & CC BY 4.0 & Blender Studio \\ \hline
+  Charade & 1963 & 405 MB & Public Domain & Internet Archive \\ \hline
+  Đêm Của Những Xác Sống & 1968 & 570 MB & Public Domain & Internet Archive \\ \hline
+  His Girl Friday & 1940 & 549 MB & Public Domain & Internet Archive \\ \hline
+  The General & 1926 & 280 MB & Public Domain & Internet Archive \\ \hline
+  Steamboat Bill, Jr. & 1928 & 287 MB & Public Domain & Internet Archive \\ \hline
+  Plan 9 from Outer Space & 1957 & 433 MB & Public Domain & Internet Archive \\ \hline
+\end{longtable}
+}
+
+\begin{table}[H]
+  \centering
+  \caption{23 nguồn RSS công khai mặc định của bốn toà soạn Việt Nam (\texttt{rssFeeds.ts})}
+  \label{tab:nguon-rss}
+  \small\begin{tabularx}{\textwidth}{|L{2.3cm}|C{1.4cm}|Y|}
+    \hline
+    \textbf{Toà soạn} & \textbf{Số nguồn} & \textbf{Các chuyên mục RSS chính thống tích hợp} \\
+    \hline
+    VnExpress & 6 & Thời sự (\texttt{thoi-su.rss}), Công nghệ (\texttt{so-hoa.rss}), Giải trí, Thể thao, Kinh doanh, Khoa học. \\ \hline
+    Tuổi Trẻ & 6 & Thời sự (\texttt{thoi-su.rss}), Công nghệ (\texttt{nhip-song-so.rss}), Giải trí, Thể thao, Kinh doanh, Khoa học. \\ \hline
+    Thanh Niên & 5 & Thời sự (\texttt{thoi-su.rss}), Công nghệ, Giải trí, Thể thao, Kinh doanh (\texttt{kinh-te.rss}). \\ \hline
+    Dân Trí & 6 & Thời sự (\texttt{su-kien.rss}), Công nghệ, Giải trí, Thể thao, Kinh doanh, Khoa học. \\
+    \hline
+  \end{tabularx}
+\end{table}
+

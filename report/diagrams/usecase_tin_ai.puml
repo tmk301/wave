@@ -1,0 +1,46 @@
+@startuml usecase_tin_ai
+!include _wave_style.iuml
+left to right direction
+title Biểu đồ use case gói Tin tức và AI
+
+actor "Người dùng" as User
+actor "Máy chủ\nwave-api" as Api
+actor "Báo RSS" as Rss
+actor "Google Gemini" as Gem
+actor "Bộ lập lịch nền\n(WorkManager)" as Worker
+
+rectangle "Gói Tin tức và AI" {
+  usecase "UC-12 Đọc tin theo chủ đề" as UC12
+  usecase "Kéo để làm mới" as Refresh
+  usecase "Mở bài gốc" as Original
+  usecase "UC-13 Lưu bài đọc offline" as UC13
+  usecase "UC-14 Tóm tắt bài báo bằng AI" as UC14
+  usecase "Tóm tắt trích câu\ntrên máy (dự phòng)" as Fallback
+  usecase "UC-15 Tự đồng bộ khi có mạng" as UC15
+  usecase "UC-16 Xem gợi ý\n“Dành cho bạn”" as UC16
+  usecase "UC-03 Bật/tắt AI" as UC03
+  usecase "UC-17 Quản lý nguồn báo\n(thêm, sửa, bật/tắt, xoá)" as UC17
+  usecase "Tìm nguồn RSS/Atom/\nJSON Feed từ tên miền" as Discover
+}
+
+User --> UC12
+User --> UC13
+User --> UC16
+User --> UC03
+User --> UC17
+UC17 ..> Discover : <<include>>
+Discover --> Api
+
+Refresh .> UC12 : <<extend>>
+Original .> UC12 : <<extend>>
+UC13 .> UC12 : <<extend>>
+UC14 .> UC12 : <<extend>>
+Fallback .> UC14 : <<extend>>
+UC15 .> UC12 : <<extend>>
+
+UC12 --> Api
+UC12 --> Rss
+UC14 --> Api
+Api --> Gem
+Worker --> UC15
+@enduml

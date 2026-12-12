@@ -1,0 +1,46 @@
+@startuml usecase_nhac
+!include _wave_style.iuml
+left to right direction
+title Biểu đồ use case gói Nhạc
+
+actor "Người dùng" as User
+actor "Người dùng\ncó tài khoản" as Member
+actor "YouTube Music" as YTM
+actor "Spotify" as SP
+actor "Máy chủ wave-api\n(Whisper AI)" as Api
+Member -|> User
+
+rectangle "Gói Nhạc" {
+  usecase "UC-05 Phát nhạc" as UC05
+  usecase "Phát tệp nhạc trên máy" as Local
+  usecase "Phát bài YouTube Music" as Online
+  usecase "Khớp bài Spotify\nsang YouTube Music" as Match
+  usecase "UC-06 Quản lý playlist\nvà hàng đợi" as UC06
+  usecase "Trộn bài, lặp lại" as Shuffle
+  usecase "UC-07 Điều khiển phát nền\n(thông báo, màn hình khoá,\ntai nghe)" as UC07
+  usecase "Tạm dừng khi có cuộc gọi\nhoặc rút tai nghe" as Pause
+  usecase "UC-08 Liên kết tài khoản\nYouTube Music / Spotify" as UC08
+  usecase "UC-01 Điều khiển bằng\nmini player" as UC01
+  usecase "UC-19 Tạo lời bài hát\nbằng Whisper AI" as UC19
+}
+
+User --> UC05
+User --> UC06
+User --> UC07
+User --> UC01
+Member --> UC08
+User --> UC19
+UC19 --> Api
+
+Local .> UC05 : <<extend>>
+Online .> UC05 : <<extend>>
+Match .> Online : <<extend>>
+Shuffle .> UC06 : <<extend>>
+Pause .> UC07 : <<extend>>
+UC01 ..> UC05 : <<include>>
+
+Online --> YTM
+UC08 --> YTM
+UC08 --> SP
+Match --> SP
+@enduml

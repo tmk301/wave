@@ -1,0 +1,56 @@
+\section{Kết luận và hướng phát triển}
+\label{sec:ket-luan}
+
+\subsection{Kết quả đạt được}
+Nhóm đã xây dựng \appname{} \appversion{}, ứng dụng giải trí 3 trong 1 trên Android:
+\begin{itemize}
+  \item \textbf{Nhạc:} phát từ tệp trên máy, YouTube Music và Spotify; playlist, hàng đợi, phát nền.
+  \item \textbf{Phim:} kho phim giấy phép mở, xem trực tuyến, nhớ vị trí xem, tải về xem offline.
+  \item \textbf{Tin tức:} tin RSS từ 4 báo theo 6 chủ đề, lưu bài đọc offline; người dùng tự thêm nguồn báo (RSS, Atom, JSON Feed).
+  \item \textbf{AI:} tóm tắt bài báo 2--3 ý có nhãn, dự phòng offline; phụ đề phim và lời bài hát bằng Whisper AI; gợi ý ``Dành cho bạn''.
+  \item \textbf{Nền tảng:} kiến trúc offline-first, máy chủ trung gian giữ khoá API, nhận diện thương hiệu thống nhất, giao diện tiếng Việt.
+\end{itemize}
+Về số lượng: báo cáo đặt ra 23 yêu cầu chức năng và cả 23 đã có trong app ở \appversion{} (FR-08, FR-22, FR-23 mới làm xong ở v1.2.0); 11 yêu cầu phi chức năng; 19 use case (9 có đặc tả đầy đủ). App có 10 màn hình chính (Trang chủ, Nhạc, Đang phát, Phim, Chi tiết phim, Trình phát phim, Tin tức, Bài viết, Tìm kiếm, Cá nhân). Kiểm thử tự động trên \appversion{}: 509/509 ca đơn vị và 17/17 ca máy chủ đạt; lint 0 lỗi (v1.2.0: 501/501 và 15/15). Theo Chương~\ref{sec:kiem-thu}, tính cả lần chạy sau khi sửa lỗi, trong 28 ca kiểm thử thủ công có 24 ca đạt, 3 ca đạt một phần (TC-03, TC-26, TC-27), 0 ca không đạt và 1 ca hoãn (TC-11); 21/23 FR đạt và 2 FR đạt một phần (FR-08, FR-22); trong 11 NFR có 5 đạt, 3 đạt một phần và 3 chưa đạt. Thời gian khởi động nguội là 1,318 giây với bản release trên máy ảo, đạt mục tiêu 2 giây; bản debug mất 3,692 giây. Các số hiệu năng mới đo trên máy ảo. Đánh giá heuristic do nhóm tự làm tìm ra 9 vấn đề (2 vấn đề lớn, 6 nhỏ, 1 thẩm mỹ).
+
+\subsection{Giới hạn}\label{sec:gioi-han}
+Mỗi giới hạn dưới đây có hướng xử lý tương ứng trong Bảng~\ref{tab:lo-trinh}.
+\begin{enumerate}
+  \item \textbf{Nhạc trực tuyến cần mạng:} offline-first chỉ trọn vẹn với Phim, Tin tức và nhạc trên máy; nhạc YouTube Music chỉ phát offline được nếu đã có trong bộ đệm.
+  \item \textbf{Nguồn video cố định:} người dùng đã thêm được nguồn báo nhưng chưa thêm được nguồn video riêng.
+  \item \textbf{Âm thanh rời khỏi máy khi dùng Whisper:} phụ đề và tự tạo lời gửi đoạn âm thanh lên máy chủ; dù mặc định tắt và âm thanh không được lưu, đây vẫn là đánh đổi về riêng tư. Whisper còn sinh câu bịa: bản nhạc không lời ra ``Thank you.'' lặp lại, bài có lời bị thêm câu chào cuối video (TC-27). Bản v1.2.1 đã thêm bộ lọc; chạy lại thì câu chào cuối bài đã hết nhưng 2/3 bản không lời vẫn có lời bịa, vì bộ lọc theo danh sách không chặn được mọi câu bịa.
+  \item \textbf{Phụ thuộc dịch vụ bên ngoài:} AI phụ thuộc Gemini; nhạc phụ thuộc YouTube Music và Spotify, hai dịch vụ có thể thay đổi bất cứ lúc nào.
+  \item \textbf{Gợi ý còn đơn giản:} ``Dành cho bạn'' dựa trên luật (thể loại phim, chủ đề tin, nghe gần đây), chưa dùng mô hình học máy.
+  \item \textbf{Kiểm thử chưa đủ rộng:} chưa có kiểm thử giao diện tự động; số thiết bị và số người thử nghiệm còn ít. NFR-01, NFR-02, NFR-03 mới đo trên máy ảo, chưa đo trên máy thật. TC-11 (bài bị giới hạn vùng) phải hoãn vì nhóm không tìm được bài vừa hiện trong kết quả tìm kiếm vừa bị chặn khi phát. NFR-08 mới đạt một phần: CI có đủ bước nhưng chưa xem được kết quả lần chạy CI vì repo là repo riêng tư. Giới hạn 24 yêu cầu Whisper mỗi phút (câu báo ``Whisper AI đang bận'' trong TC-27) chưa được thử.
+  \item \textbf{Chưa có tài khoản \appname{}:} dữ liệu chỉ nằm trên một máy, đổi máy là mất lịch sử.
+  \item \textbf{Một số tình huống lỗi chưa báo rõ:} hết bộ nhớ khi tải phim chưa có thông báo riêng (tác vụ đứng ở ``Đang tải 0\%'' và cứ thử lại); ở chế độ Song ngữ, một số đoạn phụ đề chỉ có câu gốc (TC-26 trên v1.2.0; không tái hiện trên v1.2.1). Lỗi app không nhận ra mất mạng (không có banner ``Đang offline'') từng thấy ở lần chạy đầu và trên nhánh sửa lỗi, và lặp lại rõ trên v1.2.1: bật chế độ máy bay lúc app đang mở thì 8/11 lần app vẫn coi như còn mạng nên báo lỗi chung (TC-03, TC-26), trong đó 4 lần ghi nhận không có banner; mở lại app thì báo đúng. Vì lỗi này, NFR-04 chỉ đạt một phần. Nguyên nhân có thể nằm ở \code{NetworkMonitor.kt}; lỗi này chưa sửa.
+  \item \textbf{Lỗi nhỏ còn lại:} bảng tuỳ chọn bài hát không đóng sau khi thêm vào hàng đợi; bài thiếu tên nghệ sĩ bị lấy nhầm lời bài khác; phim ``Charge'' hiện tiêu đề tiếng Nhật do dữ liệu TMDB. Các lỗi giờ đăng bài Tuổi Trẻ, ký tự HTML ở bài Thanh Niên, thời lượng ``Big Buck Bunny'', thông báo offline của phụ đề Whisper và thông báo nhạc trực tuyến khi offline đã sửa ở bản phát hành v1.2.1 (hai thông báo này chỉ đúng khi mở app lúc đã mất mạng, xem giới hạn 8); máy chủ \code{wave-api} đã được deploy ngày 12/12/2026 và gọi thử cho thấy giờ Tuổi Trẻ, ký tự HTML và thời lượng phim đều đúng. Bộ giới hạn tần suất của \code{wave-api} chặn đúng ở lần thử trên v1.2.0, nhưng bộ đếm nằm riêng trong từng isolate nên chưa bảo đảm (NFR-11 đạt một phần). Trên máy ảo, khoảng một nửa khung hình bị giật khi chuyển tab (NFR-02 chưa đạt) và nhạc YouTube Music mất khoảng 2 giây mới phát (NFR-03 chưa đạt). Về giao diện: còn hai chỗ vùng chạm dưới 48 dp (nút ``Cuộn tới gợi ý'' và chip nguồn báo) nên NFR-06 chưa đạt; chữ nhỏ màu Teal trên nền sáng chỉ đạt tương phản 2,37:1; xoá phim đã tải không hỏi lại và chỉ xoá được từng phim; chip ``Đã lưu'' nằm khuất ngoài màn hình; thêm nguồn báo thì tên hiển thị tự điền ``Trang chủ''; ô tìm kiếm ghi ``Tìm theo ý nghĩa'' dù thuật toán là khớp từ khoá (H4--H9 ở Bảng~\ref{tab:heuristic}).
+  \item \textbf{Màn hình Wave chưa có ViewModel riêng:} Phim và Tin tức đọc thẳng Repository singleton, khó viết kiểm thử giao diện độc lập.
+\end{enumerate}
+
+\subsection{Hướng phát triển}
+\begin{table}[H]
+\centering
+\caption{Lộ trình phát triển}
+\label{tab:lo-trinh}
+\small
+\begin{tabular}{|P{2.0cm}|P{4.9cm}|P{1.3cm}|P{1.3cm}|P{3.1cm}|}
+\hline
+\textbf{Giai đoạn} & \textbf{Hướng phát triển} & \textbf{FR} & \textbf{Giới hạn} & \textbf{Ghi chú} \\ \hline
+Ngắn hạn (1--2 tháng) & Cho phép thêm nguồn video riêng & -- & 2 & Kiểm tra định dạng, giấy phép nguồn \\ \hline
+Ngắn hạn (1--2 tháng) & Kiểm thử giao diện tự động (Compose UI test), mở rộng ma trận thiết bị & -- & 6 & Chạy trên CI \\ \hline
+Ngắn hạn (1--2 tháng) & Kiểm tra dung lượng trống trước khi tải phim & -- & 8 & Sửa trong \code{WaveMovie}\allowbreak\code{DownloadWorker}; chạy lại TC-15 \\ \hline
+Ngắn hạn (1--2 tháng) & Sửa bộ giới hạn tần suất (dùng bộ đếm nguyên tử), bảng tuỳ chọn bài hát; tìm nguyên nhân app nhận ra mất mạng chậm; đo lại NFR-01, 02, 03 trên máy thật & -- & 9 & \code{wave-api}, \code{NetworkMonitor}; chạy lại TC-10, TC-21 \\ \hline
+Ngắn hạn (1--2 tháng) & Tăng vùng chạm lên tối thiểu 48 dp, đổi chữ nhỏ màu Teal sang màu tương phản cao, xử lý các vấn đề H4--H9 & -- & 9 & Đo lại NFR-06 \\ \hline
+Ngắn hạn (1--2 tháng) & Cải thiện bộ lọc câu bịa của Whisper (không chỉ dựa vào danh sách câu cố định); xoá lời bịa cũ trong kho lời dùng chung & FR-08, 22 & 3 & Chạy lại TC-27 \\ \hline
+Ngắn hạn (1--2 tháng) & Chạy lại TC-11 qua VPN sang nước khác; thử giới hạn Whisper; xem kết quả CI; kiểm tra mã TMDB của phim ``Charge'' & FR-05 & 6, 9 & Hoàn tất TC-11, NFR-08 \\ \hline
+Ngắn hạn (1--2 tháng) & Tách ViewModel cho màn hình Phim, Tin tức & -- & 6, 10 & Dễ viết Compose UI test \\ \hline
+Ngắn hạn (1--2 tháng) & Tải nhạc trực tuyến để nghe offline có quản lý dung lượng & -- & 1 & Tuỳ điều khoản nguồn \\ \hline
+Ngắn hạn (1--2 tháng) & Đo độ chính xác Whisper (tỉ lệ lỗi từ WER, độ lệch thời gian) trên 20 bài hát Việt có lời chuẩn & FR-08, 22 & 3 & Lập bộ lời chuẩn trước \\ \hline
+Trung hạn (3--6 tháng) & Chạy Whisper ngay trên máy (mô hình nhỏ) làm lựa chọn riêng tư & FR-08, 22 & 3 & Giữ bản máy chủ cho máy yếu \\ \hline
+Trung hạn (3--6 tháng) & Gợi ý ``Dành cho bạn'' bằng mô hình học máy trên máy & FR-18 & 5 & Dữ liệu vẫn ở trên máy \\ \hline
+Trung hạn (3--6 tháng) & Mô hình AI dự phòng thứ hai ngoài Gemini & -- & 4 & Giảm phụ thuộc một nhà cung cấp \\ \hline
+Trung hạn (3--6 tháng) & Phát phim nhiều độ phân giải (HLS/DASH 360p, 720p, 1080p) để tiết kiệm 4G & FR-11 & -- & Cần máy chủ chuyển mã video \\ \hline
+Dài hạn (trên 6 tháng) & Tài khoản \appname{} và đồng bộ đám mây & -- & 7 & Cần thiết kế bảo mật dữ liệu \\ \hline
+Dài hạn (trên 6 tháng) & Tách máy chủ thành các dịch vụ nhỏ; phát hành trên Google Play & -- & 4 & Cần giải quyết rủi ro pháp lý (Mục~\ref{sec:rui-ro}) trước \\ \hline
+\end{tabular}
+\end{table}

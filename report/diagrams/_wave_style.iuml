@@ -1,0 +1,46 @@
+' Kieu chung cho moi so do Wave (mau thuong hieu, font co dau tieng Viet)
+skinparam defaultFontName "DejaVu Sans"
+skinparam defaultFontSize 13
+skinparam shadowing false
+skinparam roundCorner 12
+skinparam ArrowColor #0B3C5D
+skinparam ArrowThickness 1.3
+skinparam BorderColor #0B3C5D
+skinparam backgroundColor #FFFFFF
+skinparam actor {
+  BorderColor #0B3C5D
+  BackgroundColor #CDEFEA
+}
+skinparam usecase {
+  BackgroundColor #F6FAFB
+  BorderColor #14B8A6
+}
+skinparam package {
+  BackgroundColor #FFFFFF
+  BorderColor #1565C0
+  FontColor #0B3C5D
+}
+skinparam rectangle {
+  BackgroundColor #FFFFFF
+  BorderColor #1565C0
+}
+skinparam class {
+  BackgroundColor #F6FAFB
+  BorderColor #0B3C5D
+  HeaderBackgroundColor #CDEFEA
+}
+skinparam activity {
+  BackgroundColor #F6FAFB
+  BorderColor #0B3C5D
+  DiamondBackgroundColor #CDEFEA
+}
+skinparam sequence {
+  ParticipantBackgroundColor #CDEFEA
+  ParticipantBorderColor #0B3C5D
+  LifeLineBorderColor #1565C0
+  GroupBackgroundColor #F6FAFB
+}
+skinparam note {
+  BackgroundColor #FFF7E6
+  BorderColor #D97706
+}

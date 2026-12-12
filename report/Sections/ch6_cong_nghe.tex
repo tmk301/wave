@@ -1,0 +1,185 @@
+\section{Công nghệ và triển khai}
+\label{sec:cong-nghe}
+% Phiên bản lấy từ app/build.gradle.kts. Cập nhật khi nâng cấp thư viện.
+
+\subsection{Công nghệ sử dụng}
+{\small
+\begin{longtable}{|P{2.6cm}|P{3.8cm}|P{7.0cm}|}
+\caption{Công nghệ sử dụng}\label{tab:cong-nghe}\\
+\hline
+\textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Lý do chọn} \\ \hline
+\endfirsthead
+\hline
+\textbf{Thành phần} & \textbf{Công nghệ} & \textbf{Lý do chọn} \\ \hline
+\endhead
+Ngôn ngữ & Kotlin~\cite{kotlin} & Ngôn ngữ chính thức cho Android; coroutine xử lý bất đồng bộ gọn. \\ \hline
+Giao diện & Jetpack Compose~\cite{compose}, Material 3~\cite{material3} & Giao diện khai báo, hợp với MVVM; Material 3 cho phép tuỳ biến bảng màu thương hiệu. \\ \hline
+Phát media & Media3 (ExoPlayer) 1.11.1~\cite{media3} & Thư viện chính thức; phát cả nhạc và phim, hỗ trợ DASH/HLS, MediaSession, phát nền. \\ \hline
+Mạng & OkHttp 4.12 & Ổn định, hỗ trợ bộ nhớ đệm HTTP, dùng chung với Media3. \\ \hline
+Tải ảnh & Coil 2.7 & Tải và lưu đệm ảnh bìa, viết cho Compose. \\ \hline
+Lưu trữ & Tệp JSON (\code{kotlinx.serialization} 1.9), DataStore & Đơn giản cho dữ liệu nhỏ (Bảng~\ref{tab:quyet-dinh}); DataStore cho cài đặt. \\ \hline
+Tác vụ nền & WorkManager 2.10~\cite{workmanager} & Tải lại tin khi có mạng, tải phim; tự thử lại. \\ \hline
+Máy chủ trung gian & Cloudflare Workers~\cite{workers} (TypeScript) & Miễn phí, không cần quản trị máy chủ. \\ \hline
+AI & Google Gemini~\cite{gemini} (dòng Flash Lite); Cloudflare Workers AI với Whisper \code{large-v3-turbo}~\cite{whisper,workersai} & Gemini nhanh, rẻ, đủ tốt cho tóm tắt ngắn tiếng Việt và dịch phụ đề; Whisper nhận dạng giọng nói nhiều ngôn ngữ, chạy ngay trong hạ tầng Workers nên không cần thêm khoá API. \\ \hline
+Lưu trữ máy chủ & Durable Object có SQLite (Cloudflare) & Lưu lời bài hát dùng chung và bộ đếm giới hạn tần suất. \\ \hline
+Dữ liệu phim & TMDB~\cite{tmdb}, Blender~\cite{blender}, Internet Archive~\cite{archive} & Thông tin phim chuẩn; nguồn phim có giấy phép mở. \\ \hline
+Dữ liệu tin & RSS của VnExpress, Tuổi Trẻ, Thanh Niên, Dân Trí; nguồn RSS/Atom/JSON Feed~\cite{jsonfeed} do người dùng thêm & Nguồn chính thống, công khai, hợp pháp. Jsoup 1.22 dùng để tìm địa chỉ feed trong trang HTML. \\ \hline
+Nền tảng & Android 8.0 (API 26) đến API 36 & Các bản Android 11 trở lên đã chiếm khoảng 88\% thiết bị (10/2026)~\cite{androiddist}, nên mức tối thiểu API 26 phủ gần như toàn bộ máy đang dùng. \\ \hline
+Tích hợp liên tục & GitHub Actions & Mỗi lần đẩy mã: build, chạy kiểm thử đơn vị, lint, kiểm tra token giao diện. \\ \hline
+Mã nguồn nền & Melo 1.4.1~\cite{melo} (GPL-3.0~\cite{gpl}) & Xem Bảng~\ref{tab:quyet-dinh}. \\ \hline
+\end{longtable}
+}
+
+% Bảng phiên bản, cấu trúc thư mục, công cụ tự động, gói APK và giấy phép lấy từ báo cáo bao-cao
+\subsection{Phiên bản cụ thể}
+Bảng~\ref{tab:bang-cong-nghe} ghi phiên bản khai báo trong \code{build.gradle.kts}, \code{app/build.gradle.kts} và \code{wave-api/package.json} ở bản \appversion{}.
+\begin{table}[H]
+  \centering
+  \caption{Công nghệ và phiên bản sử dụng trong Wave v1.2.1}
+  \label{tab:bang-cong-nghe}
+  \small\begin{tabularx}{\textwidth}{|L{2.8cm}|L{3.4cm}|Y|}
+    \hline
+    \textbf{Hạng mục} & \textbf{Công nghệ / Thư viện} & \textbf{Phiên bản và vai trò} \\
+    \hline
+    Ngôn ngữ \& Build & Kotlin, AGP, JDK & Kotlin \texttt{2.3.20}, AGP \texttt{9.2.1}, JDK \texttt{21} (Temurin), Gradle \texttt{9.5.0}. \\ \hline
+    Nền tảng Android & Android SDK & \texttt{minSdk 26} (Android 8.0), \texttt{targetSdk 36}, \texttt{compileSdk 37}. \\ \hline
+    Giao diện & Jetpack Compose Material 3 & \texttt{material3:1.5.0-beta02}, \texttt{navigation-compose:2.9.8}, \texttt{coil-compose:2.7.0}. \\ \hline
+    Đa phương tiện & AndroidX Media3 & \texttt{1.11.1} (\texttt{exoplayer}, \texttt{dash}, \texttt{hls}, \texttt{session}, \texttt{datasource-okhttp}, \texttt{transformer}). \\ \hline
+    Mạng \& Tuần tự hoá & OkHttp, Ktor, Kotlinx JSON & OkHttp \texttt{4.12.0}, Ktor \texttt{3.5.2}, \texttt{kotlinx-serialization-json:1.9.0}, Jsoup \texttt{1.22.2}. \\ \hline
+    Lưu trữ \& Tác vụ nền & DataStore, WorkManager & \texttt{datastore-preferences:1.1.7}, \texttt{work-runtime-ktx:2.10.1}, JSON nguyên tử cục bộ. \\ \hline
+    Xử lý âm thanh gốc & NDK, CMake, ONNX Runtime & NDK \texttt{27.0.12077973}, CMake \texttt{3.22.1}, \texttt{onnxruntime-android:1.28.0}, Oboe, libusb. \\ \hline
+    Máy chủ biên & Cloudflare Workers & TypeScript \texttt{5.8.3}, Wrangler \texttt{4.0.0}, Durable Objects SQLite (\texttt{wnam}), Edge Cache. \\ \hline
+    Mô hình AI & Workers AI \& Gemini & \texttt{@cf/openai/whisper-large-v3-turbo} (Whisper) và Google Gemini API. \\ \hline
+    Kiểm thử tự động & JUnit 4, Node Test Runner & JUnit \texttt{4.13.2}, \texttt{kotlinx-coroutines-test:1.10.2}, \texttt{node -{}-test} (Node 22). \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Các phương án đã cân nhắc}
+Với mỗi lựa chọn quan trọng, nhóm so sánh ít nhất một phương án khác:
+{\small
+\begin{longtable}{|P{2.3cm}|P{2.4cm}|P{2.8cm}|P{5.4cm}|}
+\caption{Phương án công nghệ đã cân nhắc}\label{tab:phuong-an}\\
+\hline
+\textbf{Thành phần} & \textbf{Đã chọn} & \textbf{Phương án khác} & \textbf{Vì sao không chọn phương án khác} \\ \hline
+\endfirsthead
+\hline
+\textbf{Thành phần} & \textbf{Đã chọn} & \textbf{Phương án khác} & \textbf{Vì sao không chọn phương án khác} \\ \hline
+\endhead
+Đa nền tảng hay thuần Android & Kotlin thuần & Flutter, React Native & Mã nền Melo viết bằng Kotlin và Compose; chuyển sang Flutter nghĩa là viết lại toàn bộ phần phát nhạc. Môn học tập trung vào Android. \\ \hline
+Giao diện & Jetpack Compose & XML View & Melo đã dùng Compose; Compose tự vẽ lại khi trạng thái đổi, ít mã hơn (Chương~\ref{sec:khao-sat}). \\ \hline
+Lưu trữ & Tệp JSON & Room (SQLite) & Dữ liệu nhỏ (tối đa 220 tin, 120 tóm tắt, vài chục phim), đọc toàn bộ một lần khi mở; không cần truy vấn phức tạp. Room sẽ cần khi có tài khoản và đồng bộ. \\ \hline
+Tác vụ nền & WorkManager & Service tự viết, AlarmManager & WorkManager tự chạy lại sau khi máy khởi động lại hoặc app bị tắt, có sẵn điều kiện ``có mạng'' và thử lại luỹ thừa. \\ \hline
+Máy chủ trung gian & Cloudflare Workers & Firebase Functions, VPS & Gói miễn phí đủ dùng, không có khởi động nguội đáng kể, không phải quản trị máy chủ; Melo gốc dùng Firebase nhưng nhóm đã gỡ để giữ quyền riêng tư. \\ \hline
+AI tóm tắt & Gemini Flash Lite qua máy chủ & Gọi thẳng từ app; mô hình chạy trên máy & Gọi thẳng làm lộ khoá API trong APK. Mô hình trên máy tốn dung lượng và chậm trên máy tầm trung; app đã có tóm tắt trích câu làm dự phòng. \\ \hline
+Phụ đề, lời bài hát & Whisper trên Workers AI, cắt âm thanh thành đoạn & Whisper chạy trên máy (whisper.cpp) & Mô hình đủ tốt cho tiếng Việt nặng vài trăm MB và chậm trên máy tầm trung. Đổi lại âm thanh phải gửi lên máy chủ (Bảng~\ref{tab:quyet-dinh}). \\ \hline
+Nguồn phim & Phim giấy phép mở & Phim thương mại qua API bên thứ ba & Không có quyền phát lại; rủi ro pháp lý cho đồ án. \\ \hline
+\end{longtable}
+}
+
+\subsection{Cấu trúc mã nguồn}
+Gói Kotlin nội bộ vẫn tên \code{in.melo} để dễ cập nhật từ Melo; mã định danh ứng dụng là \code{com.tmk301.wave}. Các thư mục chính:
+\begin{lstlisting}[language={}, numbers=none, caption={Cấu trúc thư mục chính}]
+wave/
+  app/
+    src/main/java/in/melo/
+      data/wave/            # WaveApiClient, Search, Recs, movies/, news/, whisper/
+      presentation/
+        components/wave/    # WaveCommonComponents (banner offline, nhan AI)
+        screens/wave/       # Home, MusicHub, Movies, News, Search, Profile, Downloads
+      playback/, utils/     # Media3, TrackMatcher, AutoMix, USB DAC, HardwareBitmaps
+    src/main/assets/        # wave_movies_seed.json (16 phim nguon mo)
+    src/main/res/           # font/ (Be Vietnam Pro), values-vi/wave_strings.xml, icons
+    src/main/cpp/           # Ma cau noi JNI cho AutoMix va am thanh goc
+    src/noInternet/         # Manifest go quyen INTERNET de kiem chung offline
+    src/test/               # kiem thu don vi (app 509 ca o v1.2.1, sharedUi 12 ca)
+  sharedUi/                 # Palette Wave, giao dien thich ung tablet/TV + unit test
+  native/                   # Ma nguon C/C++ AutoMix, Oboe, libusb
+  wave-api/                 # Cloudflare Workers proxy (11 tep TS + waveApi.test.ts)
+  scripts/                  # check-ui-tokens.sh, package-release.ps1
+  design/, docs/            # wave-mark.svg, BeVietnamPro-OFL.txt, WAVE_DESIGN.md
+\end{lstlisting}
+Bảng~\ref{tab:thong-ke-ma-nguon} cho thấy phần nhóm viết mới (khoảng 11.500 dòng) nhỏ so với phần phát nhạc kế thừa (hơn 140.000 dòng); đây là lý do báo cáo tập trung vào phần Wave.
+\begin{table}[H]
+\centering
+\caption{Quy mô mã nguồn ở commit v1.2.0 (\code{e056d1a}), đếm bằng \code{wc -l} gồm cả dòng trống và chú thích}
+\label{tab:thong-ke-ma-nguon}
+\small
+\begin{tabularx}{\textwidth}{|Y|r|r|}
+\hline
+\textbf{Thành phần mã nguồn} & \textbf{Số tệp} & \textbf{Số dòng} \\
+\hline
+\multicolumn{3}{|l|}{\textit{Phần nhóm viết mới cho \appname{} 3 trong 1}} \\ \hline
+\quad Android (\code{data/wave}, \code{screens/wave}, \code{components/wave}) & 32 & 9\,075 \\ \hline
+\quad Máy chủ \code{wave-api} (TypeScript, không tính kiểm thử) & 11 & 2\,451 \\ \hline
+\quad Kiểm thử đơn vị phần Wave (\code{data/wave}) & 4 & 640 \\ \hline
+\quad Kiểm thử \code{wave-api} (\code{waveApi.test.ts}) & 1 & 480 \\
+\hline
+\multicolumn{3}{|l|}{\textit{Toàn bộ kho mã (gồm phần phát nhạc kế thừa từ Melo)}} \\ \hline
+\quad Mã Kotlin chính của \code{app/} & 537 & 140\,704 \\ \hline
+\quad Thư viện giao diện dùng chung \code{sharedUi/} & 18 & 2\,345 \\ \hline
+\quad Toàn bộ kiểm thử đơn vị Android (\code{app} và \code{sharedUi}) & 84 & 8\,230 \\
+\hline
+\end{tabularx}
+\end{table}
+
+\subsection{Công cụ tự động hoá}
+\begin{table}[H]
+  \centering
+  \caption{Các công cụ và cờ build tự động hoá trong dự án Wave}
+  \label{tab:cong-cu-tu-dong}
+  \small\begin{tabularx}{\textwidth}{|L{4.6cm}|Y|}
+    \hline
+    \textbf{Công cụ / Cờ Gradle} & \textbf{Mục đích sử dụng} \\
+    \hline
+    \texttt{scripts/check-ui-tokens.sh} & Kiểm tra tĩnh mã nguồn giao diện để ngăn hardcode màu/kích thước sai hệ thống token Wave. \\ \hline
+    \texttt{scripts/package-release.ps1} & Biên dịch bản phát hành ký số, tách 3 APK theo ABI và tự động sinh tệp kiểm tra toàn vẹn \texttt{.sha256}. \\ \hline
+    \texttt{stripNewPipeExtractorUtils} & Tác vụ Gradle tự động loại lớp trùng \texttt{Utils.class} khỏi JAR \texttt{NewPipeExtractor v0.26.3} để tránh lỗi gộp DEX (D8) ở bản release. \\ \hline
+    \texttt{-PmeloNoInternet} & Chuyển nguồn Manifest sang \texttt{src/noInternet/AndroidManifest.xml} gỡ quyền \texttt{INTERNET}, chứng minh cứng khả năng chạy ngoại tuyến. \\ \hline
+    \texttt{-PmeloTestApplicationId} & Đổi mã gói khi chạy kiểm thử thiết bị để cài song song mà không làm mất dữ liệu thật trên máy. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Build và phát hành}
+\begin{itemize}
+  \item \textbf{Build APK:} \code{./gradlew :app:assembleRelease}. Nhóm build trên WSL Ubuntu và cài lên máy ảo bằng \code{adb install}.
+  \item \textbf{Cấu hình:} địa chỉ \code{wave-api} được đọc lúc build từ thuộc tính \code{WAVE_API_BASE_URL} (Gradle hoặc \code{local.properties}), mặc định là máy chủ của nhóm, bắt buộc là HTTPS; người dùng có thể đổi trong Cài đặt (Phụ lục~\ref{sec:cai-dat}).
+  \item \textbf{Phát hành:} mỗi bản phát hành trên GitHub có APK cho \code{arm64-v8a}, \code{armeabi-v7a} và APK đa nền tảng; app tự kiểm tra bản mới.
+  \item \textbf{Triển khai máy chủ:} \code{npx wrangler secret put GEMINI_API_KEY} (tương tự cho TMDB) rồi \code{npm run deploy}.
+\end{itemize}
+Chi tiết từng bước ở Phụ lục~\ref{sec:cai-dat}.
+
+Bảng~\ref{tab:kich-thuoc-apk} là kích thước các gói APK của bản v1.2.0. Dung lượng 68--100 MB chủ yếu do thư viện gốc \code{libonnxruntime.so} (dùng cho AutoMix), thư viện âm thanh Oboe/libusb và bộ font tĩnh; tách theo ABI giúp người dùng phổ thông tải ít hơn khoảng 26 MB.
+\begin{table}[H]
+  \centering
+  \caption{Kích thước thực tế các gói APK phát hành Wave v1.2.0 (versionCode = 4)}
+  \label{tab:kich-thuoc-apk}
+  \small\begin{tabularx}{\textwidth}{|L{5.0cm}|r|r|Y|}
+    \hline
+    \textbf{Tên tệp phát hành} & \textbf{Byte} & \textbf{MB} & \textbf{Đối tượng thiết bị} \\
+    \hline
+    \texttt{Wave-v1.2.0-arm64-v8a.apk} & 76\,916\,230 & 73,35 & Điện thoại Android 64-bit hiện đại (phổ biến nhất). \\ \hline
+    \texttt{Wave-v1.2.0-armeabi-v7a.apk} & 71\,316\,832 & 68,01 & Điện thoại Android 32-bit đời cũ. \\ \hline
+    \texttt{Wave-v1.2.0.apk} (Universal) & 104\,828\,647 & 99,97 & Tương thích mọi ABI; dùng cho cơ chế tự cập nhật trong ứng dụng. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Giấy phép}
+\begin{table}[H]
+  \centering
+  \caption{Giấy phép thành phần mã nguồn mở và nguồn nội dung của Wave}
+  \label{tab:giay-phep}
+  \small\begin{tabularx}{\textwidth}{|L{3.8cm}|L{2.6cm}|Y|}
+    \hline
+    \textbf{Thành phần / Nguồn} & \textbf{Giấy phép} & \textbf{Cách tuân thủ trong dự án} \\
+    \hline
+    Mã nguồn Wave \& nền Melo & GNU GPL-3.0 & Giữ nguyên tệp \texttt{LICENSE}, ghi công nguồn gốc Melo trong \texttt{README.md} và tiêu đề tệp nguồn. \\ \hline
+    Thư viện âm thanh (Oboe, libusb, ONNX, Media3, Compose) & Apache 2.0 / LGPL & Sử dụng đúng điều khoản phân phối thư viện nhị phân, giữ nguyên thông tin tác giả gốc. \\ \hline
+    Phông \emph{Be Vietnam Pro} & SIL OFL 1.1 & Đính kèm nguyên văn tệp giấy phép tại \texttt{design/BeVietnamPro-OFL.txt}. \\ \hline
+    Danh mục 16 phim mở & CC BY 2.5--4.0 / Public Domain & Hiển thị rõ giấy phép và đơn vị sản xuất (Blender Foundation / Internet Archive) ngay trên trang chi tiết phim. \\ \hline
+    Siêu dữ liệu TMDB \& RSS báo chí & Ghi công nguồn / RSS công khai & Ghi công TMDB; tin tức chỉ hiển thị mô tả RSS tóm lược và luôn có nút \emph{``Đọc bài gốc''} dẫn về toà soạn. \\
+    \hline
+  \end{tabularx}
+\end{table}

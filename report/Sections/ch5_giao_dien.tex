@@ -1,0 +1,182 @@
+\section{Thiết kế giao diện và nhận diện thương hiệu}
+\label{sec:giao-dien}
+% Ảnh màn hình: chụp trên máy thật hoặc máy ảo, lưu PNG vào report/Images với đúng tên.
+% Khi app đổi giao diện, chỉ cần chụp lại ảnh cùng tên; không phải sửa mã LaTeX.
+
+\subsection{Nhận diện thương hiệu}
+
+\subsubsection{Tên và thông điệp}
+Tên \textbf{\appname{}} (sóng) gợi đến sóng âm thanh và làn sóng nội dung lan toả tới người dùng. Thông điệp: ``Ứng dụng giải trí 3 trong 1 -- Nhạc, Phim, Tin tức''. Giọng văn trong app ngắn gọn, thân thiện, xưng hô với người dùng là ``bạn''.
+
+\subsubsection{Logo}
+\screenshotfig{logo}{0.45}{Logo \appname: biểu tượng gợn sóng đồng tâm (Teal) và chữ \appname{} font Be Vietnam Pro Bold (Navy)}{fig:logo}
+Logo gồm một chấm tròn ở tâm và ba vòng tròn đồng tâm có độ dày bằng nhau, tượng trưng cho âm thanh và nội dung lan toả từ một điểm tới người dùng. Bán kính được chuẩn hoá theo vòng ngoài cùng ($R = 1$): chấm tâm $0{,}165$; ba vòng có độ dày $0{,}125$, lần lượt từ $0{,}335$, $0{,}605$ và $0{,}875$. App có 5 biến thể biểu tượng để người dùng đổi trong cài đặt (tên lấy từ \code{values-vi/strings.xml}): \textbf{Bạc hà} (mặc định, nền Navy \#0B3C5D, gợn sóng \#CDEFEA chuyển sang \#14B8A6), \textbf{Xanh băng} (nền \#061B33, gợn sóng \#93C5FD chuyển sang \#1565C0), \textbf{Thạch anh tím} (nền \#0D1021, gợn sóng \#D6CBE8 chuyển sang \#8B5CF0), \textbf{Ngọc lục bảo} (nền \#F6FAFB, gợn sóng \#14B8A6 chuyển sang \#0F766E) và \textbf{Đơn sắc} (nền \#0E1416, gợn sóng trắng). Hình~\ref{fig:bieu-tuong-wave} vẽ lại logo theo đúng tỉ lệ bán kính ở trên.
+% Hình logo TikZ, bảng thang chữ, bảng tuỳ chọn Cá nhân và ảnh slide nhận diện lấy từ báo cáo bao-cao
+\begin{figure}[H]
+  \centering
+  \WaveMark[0.6]{WaveNavy}{WaveTeal}\hspace{0.4cm}%
+  \WaveMark[0.6]{WaveOcean}{WaveMint}\hspace{0.4cm}%
+  \WaveMark[0.6]{WaveDark}{white}\hspace{0.4cm}%
+  \WaveMark[0.6]{WaveLight}{WaveTeal}\hspace{0.4cm}%
+  \raisebox{-0.5\height}{\includegraphics[height=1.5cm]{Images/bc/ic_launcher_foreground.png}}
+  \caption{Logo gợn sóng vẽ lại bằng TikZ trên các nền khác nhau, và lớp biểu tượng app thật}
+  \label{fig:bieu-tuong-wave}
+\end{figure}
+
+\subsubsection{Màu sắc}
+Bảng màu lấy tông xanh biển và xanh ngọc, gợi nước và sóng.
+\begin{table}[H]
+\centering
+\caption{Bảng màu \appname}
+\label{tab:mau}
+% Ô màu: mọi ô cùng kích thước 0,9 x 0,45 cm, viền xám mảnh, căn giữa theo chiều dọc;
+% hộp cao 1 cm giữ mọi hàng cao bằng nhau, đủ cho nội dung 2 dòng.
+\newcommand{\oMau}[1]{{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}\leavevmode\vbox to 1cm{\vfil\hbox to 1.3cm{\hfil\fcolorbox{gray!60}{#1}{\rule{0pt}{0.45cm}\rule{0.9cm}{0pt}}\hfil}\vfil}}}
+\begin{tabular}{|>{\centering\arraybackslash}m{1.3cm}|>{\RaggedRight\arraybackslash}m{2.1cm}|>{\RaggedRight\arraybackslash}m{1.7cm}|>{\RaggedRight\arraybackslash}m{6.4cm}|}
+\hline
+\textbf{Mẫu} & \textbf{Tên} & \textbf{Mã} & \textbf{Vai trò} \\ \hline
+\oMau{waveNavy} & Navy & \#0B3C5D & Chữ chính ở giao diện sáng, mini player, nút tối \\ \hline
+\oMau{waveOcean} & Ocean Blue & \#1565C0 & Liên kết, điểm nhấn phụ \\ \hline
+\oMau{waveTeal} & Teal & \#14B8A6 & Màu logo, điểm nhấn chính, thanh tiến độ, nội dung AI \\ \hline
+\oMau{waveMint} & Mint & \#CDEFEA & Nền tab đang chọn, vùng nhấn nhẹ \\ \hline
+\oMau{waveLight} & Light & \#F6FAFB & Nền giao diện sáng \\ \hline
+\oMau{waveDark} & Dark & \#0E1416 & Nền giao diện tối và màn hình khởi động \\ \hline
+\end{tabular}
+\end{table}
+
+\subsubsection{Font chữ và biểu tượng}
+App dùng \textbf{Be Vietnam Pro}~\cite{bevietnam}, font thiết kế cho tiếng Việt nên dấu rõ và cân đối: Bold cho tiêu đề; Regular, Medium, SemiBold cho nội dung. Font được đóng gói trong app nên hiển thị đúng cả khi offline. Biểu tượng dùng bộ Material Symbols Rounded, bo tròn đồng bộ với logo.
+
+Bảng~\ref{tab:thang-chu-wave} là thang chữ dùng trong app.
+\begin{table}[H]
+  \centering
+  \caption{Hệ thống phông chữ \emph{Be Vietnam Pro} đóng gói ngoại tuyến}
+  \label{tab:thang-chu-wave}
+  \small\begin{tabularx}{\textwidth}{|L{2.8cm}|L{2.3cm}|L{1.8cm}|Y|}
+    \hline
+    \textbf{Cấp chữ} & \textbf{Độ đậm} & \textbf{Cỡ chữ} & \textbf{Nơi sử dụng chính} \\
+    \hline
+    Tiêu đề màn hình & Bold (700) & 22--26 sp & Lời chào Trang chủ, tiêu đề phân hệ \emph{Phim}, \emph{Tin tức}, \emph{Cá nhân}. \\ \hline
+    Tiêu đề kệ / thẻ & SemiBold (600) & 16--18 sp & Tiêu đề mục \emph{Dành cho bạn}, \emph{Tiếp tục xem}, tiêu đề bài báo và tên phim. \\ \hline
+    Nội dung đọc & Regular/Medium & 14--15 sp & Đoạn tóm tắt AI 3 ý chính, mô tả phim, nội dung bài báo (luôn $\ge 14\text{sp}$). \\ \hline
+    Nhãn phụ / huy hiệu & Medium (500) & 12--13 sp & Nhãn \emph{``Tạo bởi AI''}, \emph{``Khớp: ...''}, dấu thời gian \emph{``Cập nhật lúc...''}. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Nguyên tắc UI/UX}
+Nhóm áp dụng 6 nguyên tắc. Mỗi nguyên tắc có minh chứng trên giao diện thật.
+{\small
+\begin{longtable}{|P{3.0cm}|P{6.2cm}|P{4.2cm}|}
+\caption{Nguyên tắc UI/UX và nơi áp dụng}\label{tab:uiux}\\
+\hline
+\textbf{Nguyên tắc} & \textbf{Áp dụng thế nào} & \textbf{Minh chứng} \\ \hline
+\endfirsthead
+\hline
+\textbf{Nguyên tắc} & \textbf{Áp dụng thế nào} & \textbf{Minh chứng} \\ \hline
+\endhead
+1. Nhất quán giữa các mảng & Nhạc, Phim, Tin tức dùng chung kiểu thẻ, màu, vị trí nút điều khiển. & Hình~\ref{fig:man-hinh-chinh}, \ref{fig:phim}, \ref{fig:tin-tuc} \\ \hline
+2. Thao tác một tay & Điều khiển chính ở nửa dưới màn hình, thanh điều hướng dưới, vùng chạm từ 48dp. & Hình~\ref{fig:man-hinh-chinh} \\ \hline
+3. Media không gián đoạn & Mini player luôn nằm trên thanh điều hướng ở mọi tab. & Hình~\ref{fig:phim} \\ \hline
+4. Tối đa 3 lần chạm & Từ Trang chủ tới nội dung đích trong tối đa 3 lần chạm; Trang chủ có ``Tiếp tục xem'' và ``Vừa nghe gần đây''. & Đo ở Mục~\ref{sec:thu-nghiem-nd} \\ \hline
+5. Luôn báo trạng thái & Hiệu ứng đang tải, banner ``Đang offline'', ``Cập nhật lúc\ldots'', nhãn ``Tạo bởi AI''. & Hình~\ref{fig:offline}, \ref{fig:tom-tat} \\ \hline
+6. Tôn trọng người dùng & Giao diện tối, chữ từ 14sp, công tắc riêng cho mỗi tính năng AI, xoá lịch sử một chạm có hỏi xác nhận. & Hình~\ref{fig:ca-nhan} \\ \hline
+\end{longtable}
+}
+
+\subsection{Sơ đồ điều hướng}
+App có 5 tab ở thanh điều hướng dưới: Trang chủ, Nhạc, Phim, Tin tức, Cá nhân. Tìm kiếm mở từ Trang chủ. Hình~\ref{fig:dieu-huong} thể hiện các màn hình và đường đi giữa chúng.
+\screenshotfig{dieu_huong}{0.85}{Sơ đồ điều hướng giữa các màn hình}{fig:dieu-huong}
+
+\subsection{Các màn hình}
+% Mỗi màn hình: ảnh + 2-3 câu mô tả + FR liên quan.
+
+\subsubsection{Trang chủ}
+\screenshotfig{man_hinh_chinh}{0.3}{Trang chủ}{fig:man-hinh-chinh}
+Lời chào theo buổi, chip lọc Tất cả/Nhạc/Phim/Tin tức, các mục ``Tiếp tục xem'', ``Vừa nghe gần đây'', ``Dành cho bạn'' (nhãn ``AI gợi ý''), ``Phim nguồn mở'', ``Tin nổi bật''. FR-02, FR-03, FR-18.
+
+\textbf{Quyết định thiết kế:} (1) Trang chủ trộn cả ba mảng nhưng mỗi thẻ có nhãn loại nội dung (``Phim'', ``Tin tức'') ở góc trên, để người dùng biết chạm vào sẽ mở gì (nguyên tắc 5). (2) Chip lọc đặt ngay dưới lời chào, cho phép thu Trang chủ về một mảng chỉ bằng một chạm (nguyên tắc 4). (3) Gợi ý có nhãn ``AI gợi ý'' và dòng lý do dưới thẻ, vì người dùng tin gợi ý hơn khi biết vì sao được gợi ý (nguyên tắc 6).
+
+\subsubsection{Nhạc và màn hình đang phát}
+\screenshotfig{nhac}{0.3}{Tab Nhạc}{fig:nhac}
+\screenshotfig{dang_phat}{0.3}{Màn hình đang phát}{fig:dang-phat}
+Tab Nhạc có ba mục Khám phá, Thư viện, Podcast. Màn hình đang phát có ảnh bìa, thanh tiến độ, nút điều khiển và hàng đợi. FR-05, FR-06, FR-07.
+
+\screenshotfig{loi_bai_hat_whisper}{0.3}{Lời bài hát tạo bằng Whisper AI}{fig:loi-whisper}
+Khi bài chưa có lời, app có thể tạo lời đồng bộ bằng Whisper AI; dòng ``Tạo bởi Wave Whisper AI'' dưới lời cho biết lời do AI tạo (FR-08). Hình~\ref{fig:loi-whisper} cũng cho thấy một giới hạn của Whisper: dòng cuối ``Hẹn gặp lại các bạn trong những video tiếp theo.'' không có trong bài hát mà do mô hình tự sinh ra, và bộ lọc câu bịa của v1.2.0 chưa chặn được câu này (xem TC-27, Chương~\ref{sec:kiem-thu}); bản v1.2.1 đã thêm câu này vào bộ lọc.
+
+\textbf{Quyết định thiết kế:} (1) Ba mục con dùng nút dạng viên thuốc ở đầu trang thay vì thêm tab ở thanh dưới, giữ thanh điều hướng đúng 5 tab cho cả app (nguyên tắc 1). (2) Mục Khám phá có chip theo tâm trạng, hoàn cảnh (``Nạp năng lượng'', ``Thư giãn'', ``Trên đường đi làm'') cho người không biết nghe gì. (3) Ảnh bìa xếp lưới vuông, chữ tên bài ngắn gọn, ưu tiên nhận diện bằng hình.
+
+\subsubsection{Phim}
+\screenshotfig{phim}{0.3}{Tab Phim}{fig:phim}
+\screenshotfig{chi_tiet_phim}{0.3}{Chi tiết phim}{fig:chi-tiet-phim}
+\screenshotfig{trinh_phat_phim}{0.6}{Trình phát phim}{fig:trinh-phat-phim}
+Danh sách phim nguồn mở, bộ lọc ``Đã tải về''. Trang chi tiết có ``Xem ngay'' hoặc ``Tiếp tục từ\ldots'', ``Tải xem offline'', mục ``Bản quyền \& nguồn'' và ``Phim tương tự''. Trình phát có chỉnh tốc độ và toàn màn hình. FR-09 đến FR-12.
+
+\screenshotfig{phu_de_whisper}{0.3}{Phim có phụ đề Whisper AI}{fig:phu-de}
+Khi bật phụ đề, trình phát hiện ``Đang tạo phụ đề AI\ldots'' rồi hiện phụ đề theo từng đoạn 45 giây. Ở chế độ Song ngữ, câu tiếng Việt in đậm ở trên, câu gốc chữ nhỏ ở dưới (Hình~\ref{fig:phu-de}). Nút CC ở góc trên cho đổi chế độ phụ đề ngay trong lúc xem. FR-22.
+
+\textbf{Quyết định thiết kế:} (1) Phim nổi bật có nhãn giấy phép (ví dụ ``CC BY 3.0'') ngay trên ảnh, để minh bạch về bản quyền ngay từ đầu. (2) Ở trang chi tiết, ``Xem ngay'' là nút đặc màu Navy (hành động chính), còn ``Tải xem offline'' là nút phụ và ghi rõ dung lượng (ví dụ 74 MB) để người dùng quyết định trước khi tốn bộ nhớ và dung lượng 4G (nguyên tắc 5, 6). (3) Dòng ``Bản quyền \& nguồn'' ghi giấy phép, đơn vị phát hành và nguồn thông tin phim (TMDB). (4) Bộ lọc ``Đã tải về'' đứng thứ hai sau ``Tất cả'' vì đây là bộ lọc cần nhất khi mất mạng.
+
+\subsubsection{Tin tức và tóm tắt AI}
+\screenshotfig{tin_tuc}{0.3}{Tab Tin tức}{fig:tin-tuc}
+\screenshotfig{tom_tat_ai}{0.3}{Bài báo với tóm tắt AI}{fig:tom-tat}
+Chip chủ đề, kéo để làm mới, mục ``Đã lưu'', bảng ``Nguồn báo'' để thêm, sửa, bật/tắt nguồn (từ v1.2.0). Trang bài viết có khung ``Tóm tắt nhanh'' với nhãn ``Tạo bởi AI'' hoặc ``Tóm tắt nhanh (offline)'', nút ``Lưu đọc offline'' và ``Đọc bài gốc''. FR-13 đến FR-16, FR-19.
+
+\textbf{Quyết định thiết kế:} (1) Hai hàng chip: hàng trên lọc theo chủ đề, hàng dưới lọc theo báo (VnExpress, Tuổi Trẻ, Thanh Niên\ldots), vì người đọc thường trung thành với một tờ báo. (2) Mỗi thẻ tin ghi ``Tên báo · Chủ đề · Giờ đăng'' trên tiêu đề và ảnh nhỏ bên phải, giúp quét nhanh mà vẫn thấy nguồn. (3) Khung tóm tắt đặt \emph{trước} đoạn mở đầu, nền Mint và nhãn ``Tạo bởi AI'' ở góc phải: người đọc nắm ý chính trước, đồng thời phân biệt rõ chữ của AI với chữ của báo (nguyên tắc 5, 6). (4) ``Đọc bài gốc'' là nút lớn cuối trang, dẫn về trang của báo để tôn trọng nguồn. (5) Bảng ``Nguồn báo'' cho nhập tên miền hoặc đường dẫn rồi bấm ``Tìm nguồn'': app tự dò địa chỉ RSS thay vì bắt người dùng biết RSS là gì; có 8 nguồn gợi ý sẵn (Tinh Tế, GenK, CafeF, Spiderum, BBC Tiếng Việt, The Verge\ldots) để thêm bằng một chạm (nguyên tắc 2, 4).
+
+\screenshotfig{nguon_bao}{0.3}{Bảng Nguồn báo}{fig:nguon-bao}
+Hình~\ref{fig:nguon-bao} chụp khi chạy TC-28: nguồn Tinh Tế đã thêm, Dân Trí đang tắt, và địa chỉ \code{http://127.0.0.1} bị từ chối. Tên hiển thị của nguồn Tinh Tế được tự điền là ``Trang chủ'' (lấy từ tiêu đề kênh RSS); nên lấy tên từ tên miền hoặc từ nguồn gợi ý.
+
+\subsubsection{Tìm kiếm hợp nhất}
+\screenshotfig{tim_kiem}{0.3}{Tìm kiếm hợp nhất}{fig:tim-kiem}
+Một ô tìm cho cả ba mảng, kết quả chia nhóm có nhãn ``Khớp: \ldots'', lưu tìm kiếm gần đây. FR-17.
+
+\textbf{Quyết định thiết kế:} (1) Chip nhóm hiện số kết quả (ví dụ ``Phim (1)'', ``Nhạc (15)'', ``Tin tức (0)''), người dùng biết ngay nhóm nào có kết quả mà không phải cuộn. (2) Nhãn ``Khớp: Tên phim'' hay ``Khớp: Tìm kiếm nhạc'' giải thích vì sao kết quả xuất hiện. Lưu ý: dòng gợi ý trong ô tìm ghi ``Tìm theo ý nghĩa'', trong khi thuật toán hiện là khớp từ khoá có mở rộng từ đồng nghĩa (FR-17); nên đổi chữ cho đúng, ví dụ ``Tìm trong cả Nhạc, Phim, Tin tức''.
+
+\subsubsection{Cá nhân, cài đặt và tải về}
+\screenshotfig{ca_nhan}{0.3}{Trang Cá nhân}{fig:ca-nhan}
+Nhóm ``AI \& quyền riêng tư'' với công tắc cho từng tính năng AI: tóm tắt tin, gợi ý cá nhân hoá (kệ ``Dành cho bạn''), tự tạo lời bài hát bằng Whisper, và chọn chế độ phụ đề phim (Tắt, Ngôn ngữ gốc, Tiếng Việt AI, Song ngữ); hai tính năng Whisper mặc định tắt. Ngoài ra có chọn giao diện Sáng/Tối/Hệ thống, ``Dung lượng tải về'' và ``Xoá lịch sử nghe, xem, đọc''. FR-04, FR-08, FR-20, FR-21, FR-22. Hình~\ref{fig:ca-nhan} chụp trên v1.2.0 sau khi bật ``Tự tạo lời bằng Whisper AI'' và chọn phụ đề ``Song ngữ (Việt + Gốc)''.
+
+\textbf{Quyết định thiết kế:} (1) Dòng đầu là ``Tài khoản Wave -- Không cần đăng nhập'', nói rõ app dùng được ngay mà không cần tài khoản (vấn đề 4 ở Chương 1). (2) Mỗi công tắc AI có một dòng giải thích dữ liệu nào được dùng (ví dụ ``Dùng lịch sử nghe, xem, đọc trên máy để gợi ý''); ở bản v1.1.1, tính năng chưa có được hiện mờ kèm nhãn ``Giai đoạn sau'' thay vì ẩn đi, để người dùng biết lộ trình (nguyên tắc 6); từ v1.2.0 các công tắc này đã hoạt động. (3) Giao diện và ngôn ngữ dùng nút phân đoạn ba lựa chọn, thấy hết các lựa chọn mà không cần mở menu.
+
+Bảng~\ref{tab:cai-dat-ca-nhan} tóm tắt các nhóm tuỳ chọn trên trang Cá nhân.
+\begin{table}[H]
+  \centering
+  \caption{Các nhóm tuỳ chọn kiểm soát trong màn hình Cá nhân (\texttt{ProfileScreen.kt})}
+  \label{tab:cai-dat-ca-nhan}
+  \small\begin{tabularx}{\textwidth}{|L{2.9cm}|L{3.6cm}|Y|}
+    \hline
+    \textbf{Nhóm} & \textbf{Mục điều khiển} & \textbf{Tác dụng tức thời} \\
+    \hline
+    Tài khoản Wave & Chế độ khách / Liên kết tuỳ chọn & Hiển thị rõ \emph{``Không cần đăng nhập''}; cho phép liên kết tuỳ chọn Spotify hoặc YouTube Music nếu muốn. \\ \hline
+    \multirow{4}{2.9cm}{AI \& Quyền riêng tư} & Gợi ý cá nhân hoá & Bật/tắt kệ \emph{``Dành cho bạn''} cục bộ trên Trang chủ. \\ \hline
+    & Tự tạo lời bằng Whisper AI & Cho phép tự nhận dạng lời đồng bộ khi bài hát chưa có lời. \\ \hline
+    & Phụ đề phim (Tắt, Gốc, Tiếng Việt AI, Song ngữ) & Hiện lớp phủ phụ đề Whisper AI trong trình phát phim; mặc định Tắt. \\ \hline
+    & Tóm tắt tin bằng AI & Bật/tắt khung tóm tắt 3 ý chính (khi tắt ngừng gọi API hoàn toàn). \\ \hline
+    Hiển thị \& Offline & Giao diện, Dung lượng tải về, Xoá lịch sử & Đổi Sáng/Tối/Hệ thống; xem tổng dung lượng và xoá phim/tin đã lưu; hộp thoại xác nhận xoá sạch lịch sử nghe, xem, đọc và từ khoá tìm kiếm. \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsubsection{Trạng thái offline}
+\screenshotfig{offline}{0.3}{Tab Tin tức khi mất mạng}{fig:offline}
+Banner ``Đang offline'' và dòng ``Cập nhật lúc \ldots'' khi không có mạng. NFR-04.
+
+\subsubsection{Giao diện tối}
+\screenshotfig{giao_dien_toi}{0.3}{Trang chủ ở giao diện tối}{fig:giao-dien-toi}
+Giao diện tối dùng nền Dark (\#0E1416), giữ nguyên màu nhấn Teal và Mint. FR-04.
+
+\subsection{Khả năng truy cập}
+\begin{itemize}
+  \item Cỡ chữ nội dung từ 14sp; tôn trọng cỡ chữ hệ thống. Đo trên v1.2.0: nhãn thanh điều hướng và dòng chú thích nhỏ hơn, khoảng 11--12 sp; chữ nội dung đạt mức này.
+  \item Vùng chạm tối thiểu 48dp. Đo trên v1.2.0 còn hai chỗ chưa đạt: nút ``Cuộn tới gợi ý'' ở tab Nhạc (56 $\times$ 32 dp) và các chip nguồn báo ở tab Tin tức (cao 44 dp) (NFR-06, Chương~\ref{sec:kiem-thu}).
+  \item Có giao diện sáng và tối. Tỉ lệ tương phản tính theo công thức WCAG 2.1~\cite{wcag} từ mã màu thương hiệu (chuẩn AA yêu cầu từ 4,5:1 cho chữ thường, 3:1 cho chữ lớn và biểu tượng):
+  \begin{itemize}
+    \item Chữ Navy trên nền Light: 10,99:1 (đạt AAA). Chữ Navy trên nền Mint (chip đang chọn): 9,42:1.
+    \item Chữ Light trên nền Dark (giao diện tối): 17,68:1. Teal trên nền Dark: 7,46:1.
+    \item Ocean Blue (liên kết) trên nền Light: 5,47:1 (đạt AA).
+    \item \textbf{Teal trên nền Light chỉ đạt 2,37:1}, không đủ cho chữ. Ở giao diện sáng, Teal nên chỉ dùng cho biểu tượng lớn, logo, thanh tiến độ và nền nhãn; các chữ nhỏ màu xanh ngọc (ví dụ ``Xem 15'' ở trang tìm kiếm) nên đổi sang Navy hoặc Ocean Blue. Nút đặc chính đã dùng nền Navy với chữ trắng nên không bị ảnh hưởng.
+  \end{itemize}
+  \item Biểu tượng có mô tả cho trình đọc màn hình (TalkBack).
+\end{itemize}

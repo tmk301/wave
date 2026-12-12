@@ -1,0 +1,462 @@
+\section{Phân tích yêu cầu}
+\label{sec:yeu-cau}
+% CHƯƠNG GỐC: các chương sau đều dẫn về mã FR/NFR/UC ở đây.
+% Mã FR-01..FR-19 giữ đúng như slide Canva (docs/WAVE_DESIGN.md trong mã nguồn).
+% FR-20 trở đi là yêu cầu bổ sung khi làm app.
+% KHI APP THAY ĐỔI: cập nhật cột "Trạng thái" trong Bảng FR, rồi Phụ lục B.
+
+\subsection{Persona và câu chuyện người dùng}
+\label{sec:persona}
+
+\begin{table}[H]
+\centering
+\caption{Persona}
+\label{tab:persona}
+\small\begin{tabular}{|P{1.9cm}|P{3.6cm}|P{3.6cm}|P{3.6cm}|}
+\hline
+ & \textbf{Persona 1: An, sinh viên} & \textbf{Persona 2: Bình, nhân viên văn phòng} & \textbf{Persona 3: Huy, người xem phim mở} \\ \hline
+Thông tin & 20 tuổi, sinh viên năm 2, đi xe buýt 45 phút mỗi chiều, điện thoại Android tầm trung, gói 4G giới hạn. & 27 tuổi, làm việc ở quận trung tâm, đi tàu điện, ít thời gian rảnh. & 24 tuổi, hay xem phim Blender và phim kinh điển tiếng Anh thuộc phạm vi công cộng. \\ \hline
+Mục tiêu & Nghe nhạc và xem video giải trí trên xe buýt mà không tốn dung lượng 4G. & Nắm tin chính trong ngày chỉ trong vài phút, nghe nhạc khi làm việc. & Xem phim tiếng Anh có phụ đề tiếng Việt, xem tiếp đúng chỗ đang dở. \\ \hline
+Khó khăn & Sóng yếu trên đường đi, app đứng hình; không muốn trả phí để nghe offline. & Bài báo dài; phải mở nhiều app báo; bị làm phiền bởi quảng cáo. & Phim mở thường không có sẵn tệp phụ đề tiếng Việt. \\ \hline
+Câu kiểm tra thiết kế & ``An có xem tiếp được phim đã tải khi xe đi qua hầm không?'' & ``Bình có nắm ý chính một bài báo trong dưới 30 giây không?'' & ``Huy có bật được phụ đề song ngữ cho một phim chưa có phụ đề không?'' \\ \hline
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+  \item Là người đi xe buýt hằng ngày, tôi muốn tải phim về khi có Wi-Fi, để xem trên đường đi mà không tốn 4G.
+  \item Là người đi xe buýt hằng ngày, tôi muốn nhạc tiếp tục phát khi tắt màn hình, để tiết kiệm pin.
+  \item Là người bận rộn, tôi muốn đọc 3 ý chính của bài báo, để nắm tin nhanh.
+  \item Là người bận rộn, tôi muốn lưu bài báo để đọc sau, kể cả khi không có mạng.
+  \item Là người dùng Spotify, tôi muốn thấy playlist của mình trong \appname{}, để không phải dựng lại thư viện.
+  \item Là người quan tâm quyền riêng tư, tôi muốn tắt AI và xoá lịch sử bằng một lần chạm.
+  \item Là người dùng mới, tôi muốn dùng app ngay mà không phải đăng ký tài khoản.
+  \item Là người xem phim mở, tôi muốn bật phụ đề tiếng Việt hoặc song ngữ do AI tạo, để xem được phim tiếng Anh.
+  \item Là người đọc nhiều báo, tôi muốn tự thêm trang tin quen thuộc (ví dụ Tinh Tế) chỉ bằng tên miền, để đọc tất cả ở một chỗ.
+\end{itemize}
+
+\subsection{Yêu cầu chức năng}
+Mỗi FR có tiêu chí chấp nhận dạng ``Khi \ldots{} thì \ldots'' để kiểm thử ở Chương~\ref{sec:kiem-thu}. Mức ưu tiên theo MoSCoW: Bắt buộc (Must), Nên có (Should), Tuỳ chọn (Could).
+
+{\small
+\begin{longtable}{|P{1.2cm}|P{3.6cm}|P{4.9cm}|P{1.4cm}|P{1.5cm}|}
+\caption{Yêu cầu chức năng}\label{tab:fr}\\
+\hline
+\textbf{Mã} & \textbf{Yêu cầu} & \textbf{Tiêu chí chấp nhận} & \textbf{Mức} & \textbf{Trạng thái} \\ \hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Yêu cầu} & \textbf{Tiêu chí chấp nhận} & \textbf{Mức} & \textbf{Trạng thái} \\ \hline
+\endhead
+\multicolumn{5}{|l|}{\textit{Chung}} \\ \hline
+FR-01 & Dùng các chức năng chính không cần đăng nhập & Khi cài mới và mở app thì vào thẳng Trang chủ, không có màn hình đăng nhập bắt buộc. & Bắt buộc & \daco \\ \hline
+FR-02 & Điều hướng 5 tab: Trang chủ, Nhạc, Phim, Tin tức, Cá nhân & Khi chạm một tab thì màn hình tương ứng hiện ra và tab đó được tô nền màu Mint. & Bắt buộc & \daco \\ \hline
+FR-03 & Mini player luôn hiện ở mọi tab & Khi đang phát nhạc và chuyển sang tab khác thì mini player vẫn hiện và điều khiển được. & Bắt buộc & \daco \\ \hline
+FR-04 & Cài đặt: giao diện Sáng/Tối/Hệ thống, bật/tắt từng tính năng AI, xoá lịch sử & Khi tắt ``Tóm tắt tin bằng AI'' thì app không gửi yêu cầu tóm tắt lên máy chủ. Khi xoá lịch sử thì lịch sử nghe, xem, đọc và tìm kiếm trên máy bị xoá. & Bắt buộc & \daco \\ \hline
+FR-17 & Tìm kiếm hợp nhất trên Nhạc, Phim, Tin tức & Khi gõ từ khoá thì kết quả được chia theo ba nhóm, mỗi kết quả có nhãn ``Khớp: \ldots''. Cách khớp: so từ khoá không phân biệt dấu, mở rộng bằng nhóm từ đồng nghĩa nhỏ (ví dụ ``hoạt hình'' -- ``anime''), chấm điểm và lấy tối đa 15 kết quả mỗi nhóm & Nên có & \daco \\ \hline
+FR-20 & Quản lý nội dung tải về & Khi mở ``Dung lượng tải về'' thì thấy số phim đã tải, số bài đã lưu, dung lượng; xoá được từng nhóm. & Nên có & \daco \\ \hline
+\multicolumn{5}{|l|}{\textit{Nhạc}} \\ \hline
+FR-05 & Phát nhạc từ ba nguồn: tệp trên máy, YouTube Music, Spotify & Khi chọn một bài thì nhạc bắt đầu phát. Bài từ Spotify được phát qua bản khớp trên YouTube Music. Tệp trên máy phát được khi không có mạng. & Bắt buộc & \daco \\ \hline
+FR-06 & Playlist, hàng đợi, trộn bài, lặp lại & Khi thêm bài vào hàng đợi thì bài đó phát sau bài hiện tại; khi bật trộn bài thì thứ tự thay đổi. & Bắt buộc & \daco \\ \hline
+FR-07 & Phát nền, điều khiển qua thông báo, màn hình khoá, tai nghe & Khi tắt màn hình thì nhạc vẫn phát. Khi rút tai nghe thì nhạc tạm dừng. Khi có cuộc gọi đến thì nhạc tạm dừng. & Bắt buộc & \daco \\ \hline
+FR-21 & Liên kết tài khoản YouTube Music hoặc Spotify (tuỳ chọn) & Khi liên kết xong thì thư viện và playlist của tài khoản hiện trong tab Nhạc. & Tuỳ chọn & \daco \\ \hline
+FR-08 & Lời bài hát tạo bằng Whisper AI & Khi các nguồn lời bài hát không có lời đồng bộ, người dùng chạm ``Tạo lời bằng Whisper AI'' (hoặc bật tự tạo) thì app tạo lời có mốc thời gian, gắn nhãn ``Tạo bởi Wave Whisper AI''; lời đã tạo được dùng chung cho người khác nghe cùng bài. & Tuỳ chọn & \daco \\ \hline
+\multicolumn{5}{|l|}{\textit{Phim}} \\ \hline
+FR-09 & Duyệt kho phim giấy phép mở theo thể loại & Khi mở tab Phim thì thấy danh sách phim kèm thể loại và nhãn nguồn/giấy phép. & Bắt buộc & \daco \\ \hline
+FR-10 & Trang chi tiết phim & Khi chạm một phim thì thấy nội dung, thời lượng, giấy phép và nguồn, phim tương tự. & Bắt buộc & \daco \\ \hline
+FR-11 & Xem phim trực tuyến và nhớ vị trí xem dở & Khi thoát giữa phim rồi mở lại thì app hiện ``Tiếp tục từ mm:ss'' và phát từ vị trí đó. & Bắt buộc & \daco \\ \hline
+FR-12 & Tải phim để xem offline & Khi tải xong và tắt mạng thì phim vẫn phát. Huỷ được khi đang tải, xoá được bản đã tải. & Bắt buộc & \daco \\ \hline
+FR-22 & Phụ đề phim tạo bằng Whisper AI & Khi chọn chế độ phụ đề (Ngôn ngữ gốc, Tiếng Việt AI, Song ngữ) thì phụ đề hiện theo từng đoạn 45 giây; phụ đề đã tạo được lưu trên máy để xem lại offline. & Tuỳ chọn & \daco \\ \hline
+\multicolumn{5}{|l|}{\textit{Tin tức}} \\ \hline
+FR-13 & Đọc tin RSS theo chủ đề, kéo để làm mới & Khi kéo xuống thì tin mới được tải. Khi mất mạng thì hiện tin đã lưu đệm và dòng ``Cập nhật lúc \ldots''. & Bắt buộc & \daco \\ \hline
+FR-14 & Đọc bài và mở bài gốc & Khi chạm ``Đọc bài gốc'' thì mở trang của báo. Khi offline thì báo ``Cần kết nối mạng\ldots''. & Bắt buộc & \daco \\ \hline
+FR-15 & Lưu bài để đọc offline & Khi lưu một bài rồi tắt mạng thì bài vẫn mở được trong mục ``Đã lưu''. & Bắt buộc & \daco \\ \hline
+FR-23 & Người dùng tự thêm nguồn báo & Khi nhập tên miền hoặc đường dẫn có RSS, Atom hoặc JSON Feed thì app tìm ra nguồn, cho đặt tên và chủ đề; tin từ nguồn đó xuất hiện trong tab Tin tức. Bật/tắt được 4 báo mặc định. (Nguồn video riêng vẫn chưa hỗ trợ.) & Tuỳ chọn & \daco \\ \hline
+\multicolumn{5}{|l|}{\textit{AI}} \\ \hline
+FR-16 & Tóm tắt bài báo thành 2--3 ý chính & Khi chạm ``Tóm tắt'' thì hiện tối đa 3 ý. Khi mất mạng hoặc máy chủ lỗi thì hiện ``Tóm tắt nhanh (offline)''. & Nên có & \daco \\ \hline
+FR-19 & Minh bạch AI: gắn nhãn và cho phép tắt & Nội dung do AI tạo luôn có nhãn ``Tạo bởi AI''; tóm tắt trích câu không mang nhãn này. & Bắt buộc & \daco \\ \hline
+FR-18 & Gợi ý ``Dành cho bạn'' từ lịch sử trên máy & Khi đã xem một phim hoặc đọc một chủ đề thì Trang chủ gợi ý nội dung liên quan kèm lý do (``Vì bạn vừa xem\ldots''). Thuật toán dựa trên luật: 3 phim theo thể loại hay xem, 3 bài theo chủ đề hay đọc, 3 bài nhạc nghe gần đây, xen kẽ nhau; chưa có lịch sử thì dùng danh sách chọn sẵn & Nên có & \daco \\ \hline
+\end{longtable}
+}
+
+\subsection{Yêu cầu phi chức năng}
+Mỗi NFR có con số để Chương~\ref{sec:kiem-thu} đo lại.
+
+{\small
+\begin{longtable}{|P{1.4cm}|P{1.9cm}|P{6.6cm}|P{3.1cm}|}
+\caption{Yêu cầu phi chức năng}\label{tab:nfr}\\
+\hline
+\textbf{Mã} & \textbf{Nhóm} & \textbf{Yêu cầu (đo được)} & \textbf{Cách đo} \\ \hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Nhóm} & \textbf{Yêu cầu (đo được)} & \textbf{Cách đo} \\ \hline
+\endhead
+NFR-01 & Hiệu năng & Khởi động nguội dưới 2 giây trên máy tầm trung. & \code{adb shell am start -W} \\ \hline
+NFR-02 & Hiệu năng & Chuyển tab dưới 0,3 giây, không giật khung hình. & \code{dumpsys gfxinfo}; quay màn hình, đếm khung \\ \hline
+NFR-03 & Hiệu năng & Bắt đầu phát nhạc dưới 1 giây sau khi chạm (Wi-Fi). & Đọc \code{dumpsys media_session}; bấm giờ trên video quay \\ \hline
+NFR-04 & Offline & Khi không có mạng: nhạc trên máy, phim đã tải, tin đã lưu đệm, bài đã lưu, tóm tắt đã lưu đều dùng được; app hiện banner ``Đang offline''. & TC-03 đến TC-07 \\ \hline
+NFR-05 & Bảo mật & Chỉ gọi mạng qua HTTPS. Không có khoá API của bên thứ ba trong APK. & Kiểm tra cấu hình build, giải nén APK \\ \hline
+NFR-06 & Khả dụng & Tới nội dung đích từ Trang chủ trong tối đa 3 lần chạm. Chữ nội dung từ 14sp, vùng chạm từ 48dp. Có giao diện sáng và tối. & Đếm số chạm, đo vùng chạm bằng \code{uiautomator}; thử nghiệm người dùng \\ \hline
+NFR-07 & Tương thích & Chạy trên Android 8.0 (API 26) trở lên, điện thoại và máy tính bảng. & Ma trận thiết bị \\ \hline
+NFR-08 & Bảo trì & Mỗi lần đẩy mã, CI tự build, chạy kiểm thử đơn vị và lint; không có lỗi lint. & GitHub Actions, lint chạy trên máy \\ \hline
+NFR-09 & Bản địa hoá & Giao diện có đủ tiếng Việt; mọi chuỗi mới có bản dịch ở tất cả ngôn ngữ đi kèm. & \code{TranslationsTest} \\ \hline
+NFR-10 & Riêng tư & Mỗi tính năng AI có công tắc riêng (phụ đề và tự tạo lời mặc định tắt); xoá toàn bộ lịch sử trên máy trong một thao tác. & TC-12, TC-26, TC-27 \\ \hline
+NFR-11 & Độ bền máy chủ & Máy chủ trung gian lưu đệm tin 10 phút, danh mục phim và tóm tắt AI 24 giờ; giới hạn 20 yêu cầu tóm tắt và 24 yêu cầu Whisper mỗi phút cho mỗi IP; chỉ đọc nguồn báo tuỳ chỉnh qua bộ chặn SSRF. & Kiểm thử \code{wave-api} \\ \hline
+\end{longtable}
+}
+
+\textbf{Cơ sở chọn các con số NFR:}
+\begin{itemize}
+  \item \textbf{NFR-01 (mở app dưới 2 giây):} Google coi khởi động nguội từ 5 giây trở lên là quá chậm~\cite{vitals}. Nhóm đặt mục tiêu chặt hơn nhiều vì Trang chủ chỉ đọc tệp đã lưu trên máy, không chờ mạng.
+  \item \textbf{NFR-02, NFR-03 (0,3 giây và 1 giây):} theo nghiên cứu về thời gian phản hồi, dưới 0,1 giây người dùng thấy tức thì và dưới 1 giây vẫn không bị ngắt mạch suy nghĩ~\cite{nielsen}. Chuyển tab là thao tác liên tục nên cần gần mức tức thì; bắt đầu phát nhạc có tải mạng nên cho phép tới 1 giây.
+  \item \textbf{NFR-06 (3 lần chạm, 48dp, 14sp):} 48dp là kích thước vùng chạm tối thiểu Material Design khuyến nghị~\cite{material3}; 3 lần chạm bảo đảm nội dung chính không bị chôn sâu trong menu.
+  \item \textbf{NFR-07 (API 26):} các bản Android từ 11 trở lên đã chiếm khoảng 88\% thiết bị~\cite{androiddist}, nên đặt mức tối thiểu ở Android 8.0 phủ gần như toàn bộ máy đang dùng mà vẫn dùng được các API Media3 và WorkManager.
+  \item \textbf{NFR-11 (10 phút, 24 giờ, 20 lần/phút):} báo điện tử cập nhật nhiều lần mỗi giờ nên tin chỉ lưu đệm 10 phút; danh mục phim và tóm tắt một bài gần như không đổi trong ngày nên lưu 24 giờ, tiết kiệm hạn mức Gemini miễn phí. 20 yêu cầu tóm tắt mỗi phút đủ cho một người đọc liên tục (khoảng 3 giây một bài) nhưng chặn được việc gọi hàng loạt.
+\end{itemize}
+
+\subsection{Tác nhân}
+\begin{table}[H]
+\centering
+\caption{Các tác nhân của hệ thống}
+\label{tab:tac-nhan}
+\begin{tabular}{|P{3.6cm}|P{2.6cm}|P{7.2cm}|}
+\hline
+\textbf{Tác nhân} & \textbf{Loại} & \textbf{Vai trò} \\ \hline
+Người dùng (khách) & Chính & Dùng app không cần đăng nhập. \\ \hline
+Người dùng có tài khoản & Chính (kế thừa Khách) & Liên kết YouTube Music hoặc Spotify để lấy thư viện, playlist. \\ \hline
+Máy chủ \code{wave-api} & Phụ (hệ thống) & Trả danh mục phim, tin RSS đã chuẩn hoá, tóm tắt AI. \\ \hline
+Dịch vụ bên ngoài & Phụ & YouTube Music, Spotify, Google Gemini, TMDB, các báo cung cấp RSS, kho phim mở. \\ \hline
+Bộ lập lịch nền (WorkManager) & Phụ (thời gian) & Tự tải lại tin khi có mạng trở lại; tải phim ở nền. \\ \hline
+\end{tabular}
+\end{table}
+
+\subsection{Danh sách use case}
+\appname{} có 19 use case; 9 UC có dấu * được đặc tả đầy đủ ở Mục~\ref{sec:dac-ta-uc}; các UC còn lại được mô tả ngắn trong bảng. UC-17 đến UC-19 được thêm cùng bản v1.2.0.
+
+{\small
+\begin{longtable}{|P{1.2cm}|P{1.5cm}|P{3.6cm}|P{4.6cm}|P{1.7cm}|}
+\caption{Danh sách use case}\label{tab:uc-list}\\
+\hline
+\textbf{Mã} & \textbf{Nhóm} & \textbf{Tên} & \textbf{Mô tả ngắn} & \textbf{FR} \\ \hline
+\endfirsthead
+\hline
+\textbf{Mã} & \textbf{Nhóm} & \textbf{Tên} & \textbf{Mô tả ngắn} & \textbf{FR} \\ \hline
+\endhead
+UC-01* & Chung & Điều hướng và dùng mini player & Chuyển giữa 5 tab; điều khiển nhạc từ mini player ở mọi tab. & FR-02, 03 \\ \hline
+UC-02* & Chung & Tìm kiếm hợp nhất & Tìm cùng lúc trong Nhạc, Phim, Tin tức. & FR-17 \\ \hline
+UC-03 & Chung & Tuỳ chỉnh cài đặt & Đổi giao diện sáng/tối, bật/tắt từng tính năng AI. & FR-04, 19 \\ \hline
+UC-04 & Chung & Quản lý tải về và xoá lịch sử & Xem dung lượng, xoá phim/bài đã lưu, xoá lịch sử. & FR-04, 20 \\ \hline
+UC-05* & Nhạc & Phát nhạc & Phát một bài từ tệp trên máy, YouTube Music hoặc Spotify. & FR-05, 07 \\ \hline
+UC-06 & Nhạc & Quản lý playlist và hàng đợi & Tạo playlist, thêm vào hàng đợi, trộn bài, lặp lại. & FR-06 \\ \hline
+UC-07 & Nhạc & Điều khiển phát nền & Điều khiển qua thông báo, màn hình khoá, tai nghe. & FR-07 \\ \hline
+UC-08 & Nhạc & Liên kết tài khoản nhạc & Đăng nhập YouTube Music hoặc Spotify để lấy thư viện. & FR-21 \\ \hline
+UC-09 & Phim & Duyệt kho phim & Xem danh sách, lọc theo thể loại, lọc phim đã tải. & FR-09, 10 \\ \hline
+UC-10* & Phim & Xem phim và xem tiếp & Phát phim trực tuyến hoặc bản đã tải; tiếp tục từ vị trí cũ. & FR-11 \\ \hline
+UC-11* & Phim & Tải phim xem offline & Tải phim ở nền; huỷ, xoá bản tải. & FR-12 \\ \hline
+UC-12* & Tin tức & Đọc tin theo chủ đề & Xem tin theo 6 chủ đề, kéo để làm mới, mở bài gốc. & FR-13, 14 \\ \hline
+UC-13* & Tin tức & Lưu bài đọc offline & Lưu/bỏ lưu bài; đọc trong mục ``Đã lưu''. & FR-15 \\ \hline
+UC-14* & AI & Tóm tắt bài báo bằng AI & Tóm tắt bài thành 2--3 ý chính, có nhãn AI. & FR-16, 19 \\ \hline
+UC-15 & Hệ thống & Tự đồng bộ khi có mạng & WorkManager tải lại tin khi mạng trở lại. Tác nhân: Bộ lập lịch nền. & NFR-04 \\ \hline
+UC-16 & AI & Xem gợi ý ``Dành cho bạn'' & Trang chủ gợi ý phim, tin, nhạc dựa trên lịch sử trên máy. & FR-18 \\ \hline
+UC-17* & Tin tức & Quản lý nguồn báo & Thêm nguồn từ tên miền hoặc nguồn gợi ý; sửa, bật/tắt, xoá; bật/tắt 4 báo mặc định. & FR-23 \\ \hline
+UC-18 & AI & Xem phụ đề Whisper AI & Chọn chế độ phụ đề; app nhận diện lời thoại từng đoạn 45 giây khi xem phim. & FR-22 \\ \hline
+UC-19 & AI & Tạo lời bài hát bằng Whisper AI & Tạo lời đồng bộ cho bài chưa có lời; dùng lại lời đã có người tạo. & FR-08 \\ \hline
+\end{longtable}
+}
+
+\subsection{Biểu đồ use case}
+% Vẽ bằng draw.io hoặc PlantUML, xuất PNG vào thư mục Images với đúng tên dưới đây.
+Hình~\ref{fig:uc-tong-quat} thể hiện các tác nhân và bốn gói chức năng. Ba hình tiếp theo chi tiết từng gói, gồm quan hệ \code{<<include>>} và \code{<<extend>>}; ví dụ UC-14 \textit{extend} UC-12, UC-11 \textit{extend} UC-09.
+\screenshotfig{usecase_tong_quat}{0.45}{Biểu đồ use case tổng quát}{fig:uc-tong-quat}
+\screenshotfig{usecase_nhac}{0.8}{Biểu đồ use case gói Nhạc}{fig:uc-nhac}
+\screenshotfig{usecase_phim}{0.8}{Biểu đồ use case gói Phim}{fig:uc-phim}
+\screenshotfig{usecase_tin_ai}{0.8}{Biểu đồ use case gói Tin tức và AI}{fig:uc-tin-ai}
+
+\subsection{Đặc tả use case}
+\label{sec:dac-ta-uc}
+% Mỗi đặc tả có: luồng thay thế khi OFFLINE và ngoại lệ khi API BỊ CHẶN,
+% vì đây là các câu hỏi tình huống giảng viên hay hỏi.
+
+% ---------------- UC-01 ----------------
+\subsubsection{UC-01: Điều hướng và dùng mini player}
+{\small
+\begin{longtable}{|P{2.6cm}|P{11.2cm}|}
+\caption{Đặc tả use case UC-01}\label{tab:uc01}\\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+Tác nhân & Người dùng \\ \hline
+Mô tả & Người dùng chuyển giữa 5 tab (Trang chủ, Nhạc, Phim, Tin tức, Cá nhân) mà nhạc đang phát không bị ngắt và vẫn điều khiển được. \\ \hline
+Kích hoạt & Chạm một tab ở thanh điều hướng dưới. \\ \hline
+Tiền điều kiện & App đã mở. Với phần mini player: đang có một bài trong hàng đợi. \\ \hline
+Hậu điều kiện & Tab được chọn hiện ra; trạng thái phát nhạc không đổi. \\ \hline
+Luồng chính &
+\begin{minipage}[t]{11.0cm}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Người dùng phát một bài ở tab Nhạc.
+  \item Hệ thống hiện mini player (ảnh bìa, tên bài, nút phát/tạm dừng) ngay trên thanh điều hướng.
+  \item Người dùng chạm tab Phim hoặc Tin tức.
+  \item Hệ thống đổi nội dung tab; mini player vẫn ở vị trí cũ, nhạc vẫn phát.
+  \item Người dùng chạm nút tạm dừng trên mini player; nhạc dừng mà không rời tab hiện tại.
+  \item Người dùng chạm vào mini player; hệ thống mở màn hình đang phát.
+\end{enumerate}
+\end{minipage} \\ \hline
+Luồng thay thế & AF1 -- Chưa phát bài nào: không hiện mini player, nội dung tab chiếm toàn bộ chiều cao. AF2 -- Người dùng mở trình phát phim: nhạc tạm dừng để không phát hai nguồn âm thanh cùng lúc. \\ \hline
+Ngoại lệ & EX1 -- Bài trực tuyến mất mạng giữa chừng: mini player vẫn hiện, bài dừng ở vị trí hiện tại; người dùng có thể chuyển sang nhạc trên máy (UC-05). \\ \hline
+Yêu cầu liên quan & FR-02, FR-03, NFR-02, NFR-06 \\ \hline
+\end{longtable}
+}
+
+% ---------------- UC-02 ----------------
+\subsubsection{UC-02: Tìm kiếm hợp nhất}
+{\small
+\begin{longtable}{|P{2.6cm}|P{11.2cm}|}
+\caption{Đặc tả use case UC-02}\label{tab:uc02}\\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+Tác nhân & Người dùng \\ \hline
+Mô tả & Người dùng tìm cùng lúc bài hát, phim và tin tức bằng một ô tìm kiếm. \\ \hline
+Kích hoạt & Chạm biểu tượng tìm kiếm ở Trang chủ. \\ \hline
+Tiền điều kiện & App đã mở. \\ \hline
+Hậu điều kiện & Kết quả hiện theo ba nhóm; từ khoá được lưu vào ``Tìm kiếm gần đây''. \\ \hline
+Luồng chính &
+\begin{minipage}[t]{11.0cm}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Người dùng nhập từ khoá.
+  \item Hệ thống chuẩn hoá từ khoá (bỏ dấu, chữ thường).
+  \item Hệ thống tìm trong danh mục phim và tin đã lưu trên máy, đồng thời tìm nhạc trực tuyến.
+  \item Hệ thống hiện kết quả theo nhóm Nhạc, Phim, Tin tức, mỗi kết quả có nhãn ``Khớp: \ldots''.
+  \item Người dùng chạm một kết quả và được chuyển đến màn hình tương ứng.
+\end{enumerate}
+\end{minipage} \\ \hline
+Luồng thay thế & AF1 -- Không có mạng: chỉ hiện kết quả Phim và Tin tức từ dữ liệu trên máy, nhóm Nhạc chỉ gồm nhạc trên máy. \\ \hline
+Ngoại lệ & EX1 -- Không có kết quả: hiện ``Không tìm thấy kết quả phù hợp ở Nhạc, Phim hay Tin tức.'' \\ \hline
+Yêu cầu liên quan & FR-17, NFR-04 \\ \hline
+\end{longtable}
+}
+
+% ---------------- UC-05 ----------------
+\subsubsection{UC-05: Phát nhạc}
+{\small
+\begin{longtable}{|P{2.6cm}|P{11.2cm}|}
+\caption{Đặc tả use case UC-05}\label{tab:uc05}\\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+Tác nhân & Người dùng; YouTube Music, Spotify (phụ) \\ \hline
+Mô tả & Người dùng phát một bài hát từ tệp trên máy, YouTube Music hoặc thư viện Spotify. \\ \hline
+Kích hoạt & Chạm một bài hát trong tab Nhạc, kết quả tìm kiếm hoặc playlist. \\ \hline
+Tiền điều kiện & Có quyền đọc tệp âm thanh (với nhạc trên máy); có mạng (với nhạc trực tuyến). \\ \hline
+Hậu điều kiện & Bài hát đang phát; mini player hiện ở mọi tab; thông báo điều khiển hiện trên thanh trạng thái. \\ \hline
+Luồng chính &
+\begin{minipage}[t]{11.0cm}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Người dùng chạm một bài hát.
+  \item Hệ thống xác định nguồn: tệp trên máy, YouTube Music, hoặc Spotify.
+  \item Với bài Spotify, hệ thống tìm bản khớp trên YouTube Music.
+  \item Hệ thống lấy luồng âm thanh và bắt đầu phát bằng Media3.
+  \item Hệ thống cập nhật mini player, màn hình đang phát và thông báo.
+\end{enumerate}
+\end{minipage} \\ \hline
+Luồng thay thế & AF1 -- Không có mạng: chỉ phát được nhạc trên máy và bài đã có trong bộ đệm âm thanh; bài trực tuyến báo cần mạng. \\ \hline
+Ngoại lệ & EX1 -- Tệp hỏng hoặc đã bị xoá: bỏ qua và phát bài kế tiếp. EX2 -- YouTube từ chối luồng (bản quyền, vùng, bị gỡ): thử nguồn luồng khác; nếu vẫn lỗi thì bỏ qua bài kèm lý do. EX3 -- Không tìm được bản khớp cho bài Spotify: báo ``không tìm thấy'' và thử lại sau khi mạng ổn định. \\ \hline
+Yêu cầu liên quan & FR-05, FR-07, NFR-03 \\ \hline
+\end{longtable}
+}
+
+% ---------------- UC-10 ----------------
+\subsubsection{UC-10: Xem phim và xem tiếp}
+{\small
+\begin{longtable}{|P{2.6cm}|P{11.2cm}|}
+\caption{Đặc tả use case UC-10}\label{tab:uc10}\\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+Tác nhân & Người dùng \\ \hline
+Mô tả & Người dùng xem một phim giấy phép mở và tiếp tục từ vị trí đã dừng. \\ \hline
+Kích hoạt & Chạm ``Xem ngay'' hoặc ``Tiếp tục từ mm:ss'' ở trang chi tiết phim hay mục ``Tiếp tục xem'' ở Trang chủ. \\ \hline
+Tiền điều kiện & Phim có trong danh mục. Có mạng, hoặc phim đã được tải về. \\ \hline
+Hậu điều kiện & Vị trí xem được lưu trên máy; phim xuất hiện trong ``Tiếp tục xem''. \\ \hline
+Luồng chính &
+\begin{minipage}[t]{11.0cm}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Người dùng chạm ``Xem ngay''.
+  \item Hệ thống kiểm tra phim đã tải về chưa; nếu có thì phát tệp trên máy, nếu chưa thì phát trực tuyến.
+  \item Hệ thống tìm vị trí xem dở đã lưu và phát từ vị trí đó.
+  \item Người dùng điều chỉnh tốc độ, toàn màn hình.
+  \item Khi người dùng thoát, hệ thống lưu vị trí hiện tại.
+\end{enumerate}
+\end{minipage} \\ \hline
+Luồng thay thế & AF1 -- Không có mạng và phim đã tải: phát bình thường từ tệp trên máy. \\ \hline
+Ngoại lệ & EX1 -- Mất mạng giữa lúc xem trực tuyến: hiện ``Phát video bị gián đoạn. Kiểm tra kết nối mạng hoặc xem bản đã tải về.'', vị trí vẫn được lưu. EX2 -- Nguồn phim không còn hoạt động: trình phát báo cùng thông điệp trên, vị trí đã xem vẫn được lưu; người dùng quay lại danh mục để chọn phim khác \\ \hline
+Yêu cầu liên quan & FR-11, NFR-04 \\ \hline
+\end{longtable}
+}
+
+% ---------------- UC-11 ----------------
+\subsubsection{UC-11: Tải phim xem offline}
+{\small
+\begin{longtable}{|P{2.6cm}|P{11.2cm}|}
+\caption{Đặc tả use case UC-11}\label{tab:uc11}\\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+Tác nhân & Người dùng; Bộ lập lịch nền (phụ) \\ \hline
+Mô tả & Người dùng tải một phim về máy để xem khi không có mạng. \\ \hline
+Kích hoạt & Chạm ``Tải xem offline (xx MB)'' ở trang chi tiết phim. \\ \hline
+Tiền điều kiện & Có mạng; còn đủ bộ nhớ. \\ \hline
+Hậu điều kiện & Tệp phim nằm trong bộ nhớ riêng của app; phim có nhãn ``Offline'' và hiện trong bộ lọc ``Đã tải về''. \\ \hline
+Luồng chính &
+\begin{minipage}[t]{11.0cm}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Người dùng chạm ``Tải xem offline''.
+  \item Hệ thống giao việc tải cho WorkManager để tải tiếp kể cả khi người dùng rời màn hình.
+  \item Hệ thống hiện tiến độ ``Đang tải xx\%''.
+  \item Tải xong, hệ thống lưu thông tin bản tải và hiện ``Đã tải (dung lượng)''.
+\end{enumerate}
+\end{minipage} \\ \hline
+Luồng thay thế & AF1 -- Người dùng chạm ``Huỷ tải'': dừng tải, xoá phần đã tải. AF2 -- Người dùng chạm ``Xoá bản tải'': xoá tệp, giải phóng bộ nhớ. \\ \hline
+Ngoại lệ & EX1 -- Mất mạng khi đang tải: tác vụ chỉ chạy khi có mạng; khi lỗi kết nối, trạng thái về ``Đang chờ'' và WorkManager thử lại với thời gian chờ tăng dần (bắt đầu 15 giây), tải tiếp từ phần đã có nhờ yêu cầu HTTP \code{Range} vào tệp \code{.part}. EX2 -- Máy chủ phim trả lỗi 5xx: thử lại như EX1; lỗi HTTP khác: trạng thái ``Lỗi'', người dùng có thể xoá và tải lại. EX3 -- Hết bộ nhớ: hiện được xử lý như lỗi ghi tệp nên tác vụ thử lại, chưa có thông báo riêng (xem Mục~\ref{sec:gioi-han}) \\ \hline
+Yêu cầu liên quan & FR-12, FR-20, NFR-04 \\ \hline
+\end{longtable}
+}
+
+% ---------------- UC-12 ----------------
+\subsubsection{UC-12: Đọc tin theo chủ đề}
+{\small
+\begin{longtable}{|P{2.6cm}|P{11.2cm}|}
+\caption{Đặc tả use case UC-12}\label{tab:uc12}\\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+Tác nhân & Người dùng; Máy chủ \code{wave-api}, các báo RSS (phụ) \\ \hline
+Mô tả & Người dùng xem tin mới theo chủ đề từ các báo chính thống và mở bài gốc. \\ \hline
+Kích hoạt & Mở tab Tin tức, hoặc kéo xuống để làm mới. \\ \hline
+Tiền điều kiện & Không có (dùng được cả khi mất mạng nếu đã có tin lưu đệm). \\ \hline
+Hậu điều kiện & Danh sách tin mới nhất được lưu đệm trên máy cùng thời điểm cập nhật; bài đã đọc được ghi vào lịch sử. \\ \hline
+Luồng chính &
+\begin{minipage}[t]{11.0cm}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Người dùng mở tab Tin tức.
+  \item Hệ thống hiện ngay tin đã lưu đệm trên máy.
+  \item Hệ thống tải tin mới ở nền từ \code{wave-api}.
+  \item Hệ thống lưu tin mới vào bộ nhớ đệm và cập nhật danh sách.
+  \item Người dùng chọn chủ đề (Thời sự, Công nghệ, Giải trí, Thể thao, Kinh doanh, Khoa học) và chạm một bài.
+  \item Hệ thống hiện tiêu đề, ảnh, đoạn mở đầu, nguồn báo và nút ``Đọc bài gốc''.
+\end{enumerate}
+\end{minipage} \\ \hline
+Luồng thay thế & AF1 -- Không có mạng: hiện tin đã lưu đệm, banner ``Đang offline'' và ``Cập nhật lúc \ldots''; hẹn WorkManager tải lại khi có mạng (UC-15). AF2 -- Tin còn mới (vừa tải gần đây): không tải lại, trừ khi người dùng kéo để làm mới. \\ \hline
+Ngoại lệ & EX1 -- \code{wave-api} bị chặn hoặc lỗi: hệ thống đọc RSS trực tiếp từ các báo. EX2 -- Chưa từng tải tin và đang offline: hiện ``Chưa có tin lưu đệm. Kết nối mạng và kéo xuống để cập nhật.'' EX3 -- Mở bài gốc khi offline: báo cần kết nối mạng. \\ \hline
+Yêu cầu liên quan & FR-13, FR-14, NFR-04, NFR-11 \\ \hline
+\end{longtable}
+}
+
+% ---------------- UC-13 ----------------
+\subsubsection{UC-13: Lưu bài đọc offline}
+{\small
+\begin{longtable}{|P{2.6cm}|P{11.2cm}|}
+\caption{Đặc tả use case UC-13}\label{tab:uc13}\\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+Tác nhân & Người dùng \\ \hline
+Mô tả & Người dùng lưu một bài báo để đọc lại khi không có mạng. \\ \hline
+Kích hoạt & Chạm nút ``Lưu đọc offline'' trên trang bài viết. \\ \hline
+Tiền điều kiện & Bài đã hiện trong danh sách tin (đã có trong bộ nhớ đệm). \\ \hline
+Hậu điều kiện & Bài nằm trong tệp \code{saved-articles.json} trên máy và hiện trong mục ``Đã lưu'' của tab Tin tức; nút đổi thành ``Đã lưu offline''. \\ \hline
+Luồng chính &
+\begin{minipage}[t]{11.0cm}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Người dùng mở một bài báo.
+  \item Người dùng chạm ``Lưu đọc offline''.
+  \item Hệ thống ghi bài (tiêu đề, ảnh, đoạn mở đầu, nguồn, link gốc) vào tệp lưu trên máy theo cách ghi tệp tạm rồi đổi tên, để tệp không hỏng nếu app bị tắt giữa chừng.
+  \item Hệ thống đổi nút thành ``Đã lưu offline''.
+  \item Sau đó, kể cả khi không có mạng, người dùng mở chip ``Đã lưu'' và đọc bài.
+\end{enumerate}
+\end{minipage} \\ \hline
+Luồng thay thế & AF1 -- Bỏ lưu: chạm lại nút, bài bị xoá khỏi ``Đã lưu''. AF2 -- Bài đã có tóm tắt AI: tóm tắt cũng được lưu nên đọc được offline (UC-14). AF3 -- Xoá hàng loạt: ở Cá nhân > Dung lượng tải về, xoá toàn bộ bài đã lưu (UC-04). \\ \hline
+Ngoại lệ & EX1 -- Chưa lưu bài nào: mục ``Đã lưu'' hiện ``Bạn chưa lưu bài báo nào. Chạm biểu tượng lưu trên bài viết để đọc offline.'' EX2 -- Chạm ``Đọc bài gốc'' khi offline: báo cần kết nối mạng, vì app chỉ lưu phần RSS báo công khai, không lưu toàn văn. \\ \hline
+Yêu cầu liên quan & FR-15, NFR-04 \\ \hline
+\end{longtable}
+}
+
+% ---------------- UC-14 ----------------
+\subsubsection{UC-14: Tóm tắt bài báo bằng AI}
+{\small
+\begin{longtable}{|P{2.6cm}|P{11.2cm}|}
+\caption{Đặc tả use case UC-14}\label{tab:uc14}\\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+Tác nhân & Người dùng; Máy chủ \code{wave-api}, Google Gemini (phụ) \\ \hline
+Mô tả & Hệ thống tóm tắt một bài báo thành 2--3 ý chính. Mở rộng (\textit{extend}) UC-12. \\ \hline
+Kích hoạt & Người dùng mở một bài báo khi tính năng ``Tóm tắt tin bằng AI'' đang bật. \\ \hline
+Tiền điều kiện & Tính năng AI tóm tắt đang bật trong trang Cá nhân. \\ \hline
+Hậu điều kiện & Bản tóm tắt được lưu trên máy để đọc lại khi offline. \\ \hline
+Luồng chính &
+\begin{minipage}[t]{11.0cm}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Hệ thống kiểm tra đã có bản tóm tắt AI của bài này trên máy chưa; nếu có thì hiện ngay.
+  \item Nếu chưa có, hệ thống hiện ``Đang tóm tắt 3 ý chính\ldots'' và gửi tiêu đề và đoạn mở đầu lên \code{wave-api}.
+  \item \code{wave-api} trả bản tóm tắt đã lưu đệm, hoặc gọi Gemini để tạo mới.
+  \item Hệ thống hiện tối đa 3 ý kèm nhãn ``Tạo bởi AI'' và lưu bản tóm tắt.
+\end{enumerate}
+\end{minipage} \\ \hline
+Luồng thay thế & AF1 -- Tính năng AI đang tắt: không gọi mạng, không hiện tóm tắt. AF2 -- Không có mạng: dùng bộ tóm tắt trích câu trên máy, hiện nhãn ``Tóm tắt nhanh (offline)''. \\ \hline
+Ngoại lệ & EX1 -- \code{wave-api} hoặc Gemini lỗi, hoặc vượt giới hạn 20 lần/phút: xử lý như AF2. \\ \hline
+Yêu cầu liên quan & FR-16, FR-19, NFR-05, NFR-10, NFR-11 \\ \hline
+\end{longtable}
+}
+
+% ---------------- UC-17 ----------------
+\subsubsection{UC-17: Quản lý nguồn báo}
+{\small
+\begin{longtable}{|P{2.6cm}|P{11.2cm}|}
+\caption{Đặc tả use case UC-17}\label{tab:uc17}\\
+\hline
+\textbf{Mục} & \textbf{Nội dung} \\ \hline
+Tác nhân & Người dùng; Máy chủ \code{wave-api} (phụ) \\ \hline
+Mô tả & Người dùng thêm một trang báo bất kỳ có RSS, Atom hoặc JSON Feed vào tab Tin tức, hoặc tắt bớt báo mặc định. \\ \hline
+Kích hoạt & Tab Tin tức > biểu tượng ``Quản lý nguồn báo''. \\ \hline
+Tiền điều kiện & Có mạng (để tìm và kiểm tra nguồn). \\ \hline
+Hậu điều kiện & Nguồn mới được lưu trong tệp \code{sources.json} trên máy; lần làm mới sau, tin của nguồn đó được trộn vào danh sách theo chủ đề đã chọn. \\ \hline
+Luồng chính &
+\begin{minipage}[t]{11.0cm}
+\begin{enumerate}[leftmargin=*,nosep]
+  \item Người dùng nhập tên miền (ví dụ \code{tinhte.vn}) hoặc đường dẫn RSS, chạm ``Tìm nguồn''.
+  \item Hệ thống chuẩn hoá địa chỉ và nhờ \code{wave-api} (\code{GET /api/news/discover}) tìm nguồn tin của trang.
+  \item Hệ thống hiện ``Đã tìm thấy \ldots{} · N bài mẫu'' kèm vài tiêu đề mẫu.
+  \item Người dùng sửa tên hiển thị, chọn chủ đề, chạm ``Thêm nguồn''.
+  \item Hệ thống lưu nguồn và tải tin của nguồn này.
+\end{enumerate}
+\end{minipage} \\ \hline
+Luồng thay thế & AF1 -- Chạm một trong 8 nguồn gợi ý (Tinh Tế, GenK, CafeF, Spiderum, BBC Tiếng Việt, The Verge\ldots): thêm ngay không cần nhập. AF2 -- Sửa, tắt tạm thời hoặc xoá một nguồn đã thêm. AF3 -- Tắt một trong 4 báo mặc định để không thấy tin của báo đó. \\ \hline
+Ngoại lệ & EX1 -- \code{wave-api} bị chặn hoặc lỗi: app tự tải trang, đọc thẻ \code{<link rel="alternate">} và thử các đường dẫn RSS thường gặp. EX2 -- Không tìm thấy nguồn: ``Không tìm thấy RSS, Atom hoặc JSON Feed hợp lệ trên trang này.'' EX3 -- Địa chỉ không hợp lệ hoặc là địa chỉ nội bộ (\code{localhost}, \code{.local}\ldots): ``Vui lòng nhập tên miền hoặc liên kết công khai hợp lệ.'' EX4 -- Offline: nguồn đã thêm vẫn hiện tin đã lưu đệm. \\ \hline
+Yêu cầu liên quan & FR-13, FR-23, NFR-04, NFR-11 \\ \hline
+\end{longtable}
+}
+
+\subsection{Sơ đồ hoạt động và sơ đồ tuần tự}
+Hình~\ref{fig:hd-tom-tat} là sơ đồ hoạt động của UC-14, thể hiện rõ ba nhánh: AI tắt, có mạng, mất mạng. Hình~\ref{fig:tt-doc-tin} là sơ đồ tuần tự của UC-12, minh hoạ nguyên tắc ``Lưu trước -- hiện ngay -- cập nhật sau''.
+\screenshotfig{hd_tom_tat_ai}{0.75}{Sơ đồ hoạt động UC-14: Tóm tắt bài báo bằng AI}{fig:hd-tom-tat}
+\screenshotfig{tt_doc_tin}{0.9}{Sơ đồ tuần tự UC-12: Đọc tin theo chủ đề}{fig:tt-doc-tin}
+Hình~\ref{fig:tt-tai-phim} là sơ đồ tuần tự của UC-11. Điểm chính: phần đã tải được giữ trong tệp \code{.mp4.part}; khi mất mạng, tác vụ trả \code{Result.retry()} và lần chạy sau gửi yêu cầu \code{Range: bytes=N-} để tải tiếp từ byte thứ N thay vì tải lại từ đầu.
+\screenshotfig{tt_tai_phim}{0.95}{Sơ đồ tuần tự UC-11: Tải phim xem offline}{fig:tt-tai-phim}
+
+\subsection{Ràng buộc}
+% Bảng ràng buộc lấy từ báo cáo bao-cao
+Bên cạnh FR và NFR, dự án có các ràng buộc kỹ thuật và pháp lý không thoả hiệp (Bảng~\ref{tab:rang-buoc}).
+\begin{table}[H]
+  \centering
+  \caption{Các ràng buộc kỹ thuật và pháp lý của dự án}
+  \label{tab:rang-buoc}
+  \small\begin{tabularx}{\textwidth}{|L{3.2cm}|Y|}
+    \hline
+    \textbf{Ràng buộc} & \textbf{Nội dung chi tiết} \\
+    \hline
+    Giấy phép mã nguồn mở & Toàn bộ dự án kế thừa từ Melo tuân theo giấy phép GNU GPL-3.0; phông Be Vietnam Pro tuân theo SIL OFL 1.1. \\ \hline
+    Đường dẫn phát Spotify & Tuyệt đối không dùng thư viện gốc Orbit, luồng Spotify HLS, Widevine hay Spotify Web API; Spotify chỉ đóng vai trò nguồn siêu dữ liệu, phát âm thanh qua đối sánh YouTube Music. \\ \hline
+    Bản quyền phim và tin & Chỉ đưa vào kho phim các tác phẩm Creative Commons (Blender) hoặc Public Domain (Internet Archive) kèm thông tin ghi công; chỉ đọc nguồn RSS/Atom/JSON Feed công khai. \\ \hline
+    Chuẩn kho mã & Toàn bộ mã nguồn, tài liệu kỹ thuật trong kho Git công khai viết bằng tiếng Anh; báo cáo tiếng Việt và khoá ký số nằm trong vùng \texttt{.gitignore} (\texttt{.local/}, \texttt{.signing/}, \texttt{dist/}). \\
+    \hline
+  \end{tabularx}
+\end{table}
+
+\subsection{Thứ tự ưu tiên}
+Nếu trễ tiến độ, nhóm cắt theo thứ tự ngược với mức ưu tiên:
+\begin{enumerate}
+  \item \textbf{Bắt buộc (giữ bằng mọi giá):} FR-01 đến FR-07, FR-09 đến FR-15, FR-19. Đây là ba mảng cốt lõi và yêu cầu offline-first.
+  \item \textbf{Nên có:} FR-16, FR-17, FR-18, FR-20. Cắt FR-18 trước vì không ảnh hưởng luồng chính.
+  \item \textbf{Tuỳ chọn:} FR-21, FR-08, FR-22, FR-23. Ba yêu cầu sau từng được xếp vào giai đoạn sau, nhưng đã hoàn thành trong bản v1.2.0.
+\end{enumerate}

@@ -1,0 +1,26 @@
+drwxrwx--x 4 u0_a236 u0_a236  4096 2026-12-12 14:01:36.456000000 +0700 ..
+-rw------- 1 u0_a236 u0_a236  3250 2026-12-12 03:27:44.306000000 +0700 203050e02f43eee1c50989128e954ec9d9436a9c1904d7eb2188d484c845dca2.lrc
+-rw------- 1 u0_a236 u0_a236   259 2026-12-12 14:02:51.768000000 +0700 710ee9d565dccda8a917df4d2cf41fe13c6402e1adb6f61b5d02303fd9bb2f5d.lrc
+-rw------- 1 u0_a236 u0_a236 38516 2026-12-12 14:01:35.824000000 +0700 a3ad6c07a66ba6fe9a417559d58c33f36a579e3f0c1d41f7c6d8a5c87911b3c1.lrc
+[by:Wave Whisper AI]
+[00:00.00] Music
+[00:05.66] Music
+[00:06.94] Music
+[00:06.96] Music
+[00:07.60] Music
+[00:14.98] Thank you.
+[00:46.30] Thank you.
+[01:12.94] Thank you.
+[01:31.92] Thank you.
+[02:02.62] Thank you.
+[02:30.58] Thank you.
+[03:00.00] Thank you.
+{"id":"local:track:23","title":"bai_thu_offline","subtitle":"","kind":"Track","imageUrl":"content:\/\/media\/external\/audio\/media\/23\/albumart","durationMs":52444,"album":"Music","mediaUri":"content:\/\/media\/external\/audio\/media\/23","quality":"WAV · 352 kbps","playedAt":1797058611573}
+{"id":"local:track:21","title":"My Eyes","subtitle":"Travis Scott","kind":"Track","imageUrl":"content:\/\/media\/external\/audio\/media\/21\/albumart","durationMs":251298,"album":"My Eyes","mediaUri":"content:\/\/media\/external\/audio\/media\/21","quality":"MP3 · 128 kbps","playedAt":1797058692687}
+{"id":"ytm:track:vhMMlMoEb00","title":"Steady as the Beating Drum","subtitle":"Disney Peaceful Piano","kind":"Track","imageUrl":"https:\/\/yt3.googleusercontent.com\/jUq4onGQTfJ_GtqTbgq0u6Ou0eJ0_2bRCIfODGPswkwV-EdBK3o2K6i6JRm4bZzxiGgOV2hCHZ3DfMzb=w544-h544-l90-rj","durationMs":194000,"album":"Disney Peaceful Piano: Relax","playedAt":1797058950910}
+== ytm:track:gG7bCMABSFI
+{"found":true,"trackId":"ytm:track:gG7bCMABSFI","lrc":"[by:Wave Whisper AI]\n[00:28.50] This video is brought to you by Satsang DVD.\n[00:35.06] Thank you.\n[01:07.50] Thank you.\n[01:32.32] Thank you.\n[02:09.78] Thank you.\n[02:39.34] Thank you.\n[03:03.48] Thank you.\n[03:37.40] Thank you.\n[04:05.92] Thank you.\n[04:31.16] Thank you.\n[05:08.60] Thank you.\n[05:37.56] Thank you.\n[06:00.00] Th
+
+== ytm:track:r49I43S_uRQ
+{"found":false}
+

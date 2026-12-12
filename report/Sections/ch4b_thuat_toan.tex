@@ -1,0 +1,95 @@
+\section{Thuật toán và cơ chế xử lý cốt lõi}
+\label{sec:thuat-toan-cot-loi}
+% Chương này lấy từ báo cáo của Trương Minh Khuê (thư mục bao-cao), đã đối chiếu các trọng số với mã nguồn v1.2.0.
+Chương này trình bày các thuật toán và cơ chế xử lý chính mà nhóm tự viết cho \appname{}. Các hằng số và trọng số dưới đây được đối chiếu trực tiếp với mã nguồn bản \appversion{} (\code{WaveUnifiedSearchEngine.kt}, \code{WaveRecommendationEngine.kt}, \code{WaveAudioChunkExtractor.kt}, \code{wave-api/src/whisper.ts}).
+
+\subsection{Đường ống tách đoạn âm thanh và nhận dạng Whisper AI}
+Tính năng tạo phụ đề phim song ngữ (FR-22) và tạo lời bài hát đồng bộ \texttt{.lrc} (FR-08) là đường ống xử lý phức tạp nhất trong Wave \texttt{v1.2.0}, trải dài từ tầng giải mã đa phương tiện Android đến Cloudflare Workers AI và Durable Object SQLite (Hình~\ref{fig:duong-ong-whisper}).
+
+\begin{figure}[H]
+  \centering
+  \begin{tikzpicture}[
+    node distance=1.0cm and 1.6cm,
+    blk/.style={rectangle, rounded corners=4pt, draw=WaveNavy, thick, fill=white, align=center, font=\footnotesize, inner sep=4pt, text width=3.3cm, minimum height=2.2cm},
+    chk/.style={blk, draw=WaveTeal, fill=WaveMint},
+    cls/.style={font=\scriptsize\ttfamily},
+    arr/.style={-{Stealth[length=6pt]}, thick, draw=WaveNavy},
+    lab/.style={font=\scriptsize, align=center, inner sep=1.5pt}
+  ]
+    % Hàng trên: tra kho -> tách đoạn -> đệm đoạn
+    \node[chk] (s0) {\textbf{Bước 0: Kho chia sẻ}\\Tra \texttt{GET /api/ai/lyrics}\\(chỉ bài trực tuyến)};
+    \node[blk, right=of s0] (s1) {\textbf{Bước 1: Tách đoạn}\\{\scriptsize\ttfamily WaveAudioChunkExtractor}\\AAC/Opus: ghép lại, không giải mã\\MP3/FLAC: WAV 16 kHz};
+    \node[blk, right=of s1] (s2) {\textbf{Bước 2: Đệm đoạn}\\{\scriptsize\ttfamily WaveWhisperChunkCache}\\Bỏ qua đoạn đã có\\Gửi song song 2 đoạn};
+    % Hàng dưới (chạy từ phải sang trái), cùng độ cao nên mũi tên nằm ngang
+    \node[blk, below=of s2, fill=BoxSlate] (s3) {\textbf{Bước 3: Suy luận}\\Whisper (Workers AI)\\Lọc câu bịa\\Dịch Gemini (nếu bật)};
+    \node[chk, below=of s1] (s4) {\textbf{Bước 4: Hợp nhất, lưu}\\Ghép \texttt{.lrc} hoặc phụ đề\\Đăng lên kho chia sẻ\\Xoá tệp tạm};
+    \node[blk, below=of s0, draw=WaveOcean] (s5) {\textbf{Kết quả}\\Hiện lời bài hát hoặc phụ đề, nhãn ``Tạo bởi Wave Whisper AI''};
+
+    \draw[arr] (s0) -- node[lab, above] {Chưa có} (s1);
+    \draw[arr] (s1) -- node[lab, above] {Đoạn\\$\le 3{,}2$ MB} (s2);
+    \draw[arr] (s2) -- node[lab, right] {Đoạn chưa có} (s3);
+    \draw[arr] (s3.west |- s4.east) -- (s4.east);
+    \draw[arr] (s4) -- (s5);
+    \draw[arr] (s0) -- node[lab, left] {Đã có (không\\tốn lượt Whisper)} (s5);
+  \end{tikzpicture}
+  \caption{Đường ống tách âm thanh, suy luận Whisper AI và lưu đệm 3 tầng}
+  \label{fig:duong-ong-whisper}
+\end{figure}
+
+Cơ chế kỹ thuật của từng giai đoạn được thiết kế để tối ưu băng thông, chi phí tính toán và độ tin cậy:
+\begin{enumerate}
+  \item \textbf{Remux không giải mã lại (Zero-Transcode Remuxing):} Trong \texttt{WaveAudioChunkExtractor.kt}, bộ tách \texttt{MediaExtractor} đọc trực tiếp chỉ rãnh âm thanh (bỏ hoàn toàn rãnh video) của tệp phim MP4/WebM cục bộ hoặc luồng HTTP dải byte. Nếu định dạng là AAC (\texttt{audio/mp4a-latm}) hoặc Opus/Vorbis, dữ liệu nén được ghép thẳng qua \texttt{MediaMuxer} sang \texttt{.m4a} hoặc \texttt{.webm} mà không cần giải mã, tốc độ đạt hàng chục lần thời gian thực. Với các định dạng khác (MP3, FLAC), hệ thống tự động giải mã bằng \texttt{MediaCodec}, trộn về đơn kênh (mono) và hạ tần số lấy mẫu xuống $16\,000\text{ Hz}$ (tối ưu cho Whisper) dưới dạng PCM WAV.
+  \item \textbf{Phân đoạn có kiểm soát dung lượng:} Mỗi đoạn âm thanh bị chặn cứng ở mức $\le 3{,}2\text{ MB}$ (\texttt{MAX\_CHUNK\_BYTES = 3\_200\_000L}). Chế độ phụ đề phim cuốn chiếu cắt theo cửa sổ \textbf{45 giây} quanh vị trí đang xem, nên người dùng không phải chờ nhận dạng cả bộ phim (lần đo ở Chương~\ref{sec:kiem-thu}: phụ đề đầu tiên hiện sau khoảng 18 giây ở v1.2.0 và khoảng 12 giây ở v1.2.1); chế độ lời bài hát cắt theo lát \textbf{90 giây} (tối đa 7 đoạn, giới hạn 24 MB dữ liệu thô) và gửi song song theo từng lô 2 đoạn.
+  \item \textbf{Lọc ảo giác và chuẩn hoá dấu thời gian:} Ở phía \texttt{wave-api/src/whisper.ts}, các phân đoạn do Whisper trả về có xác suất không có tiếng nói (\texttt{no\_speech\_prob}) cao hoặc trùng các cụm ảo giác phổ biến ở khoảng lặng đều bị loại bỏ. Dấu thời gian toàn cục của phân đoạn thứ $j$ trong đoạn âm thanh thứ $k$ được tính bởi:
+  \[
+    t^{\text{start}}_{k,j} = \Delta t_k + s_{k,j}, \qquad t^{\text{end}}_{k,j} = \Delta t_k + e_{k,j},
+  \]
+  trong đó $\Delta t_k$ là độ lệch giây (\texttt{chunkOffsetSec}) của đoạn $k$. Nếu người dùng bật chế độ tiếng Việt hoặc song ngữ và ngôn ngữ phát hiện khác tiếng Việt, \texttt{GeminiRelay} dịch đồng loạt danh sách phân đoạn theo chỉ số rồi ghép trường \texttt{translatedText} vào từng câu phụ đề.
+  \item \textbf{Lưu đệm 3 tầng và bảo vệ quyền riêng tư bài cục bộ:} Khi hoàn tất đủ tất cả các đoạn của một bài hát trực tuyến thoả mãn mẫu định danh \texttt{\textasciicircum(ytm:track:[A-Za-z0-9\_-]\{6,24\} | spotify:track:[A-Za-z0-9]\{15,32\})\$}, ứng dụng công bố chuỗi \texttt{.lrc} lên bảng SQLite \texttt{shared\_lyrics}. Mọi người dùng sau mở cùng bài hát sẽ nhận lời ngay ở Bước~0 với chi phí 0 Neuron. Ngược lại, mọi bài hát cục bộ trên máy (\texttt{music.isLocalTrack == true}) bị chặn tuyệt đối không bao giờ truy vấn hay đẩy lên kho chia sẻ.
+\end{enumerate}
+
+\subsection{Thuật toán tóm tắt tin tức hai tầng}
+Mỗi khi người dùng mở một bài báo trong \texttt{ArticleDetailScreen.kt}, hàm \texttt{WaveNewsRepository.getOrCreateSummary()} thực thi quy trình 4 bước:
+\begin{enumerate}
+  \item Nếu công tắc \emph{Tóm tắt tin bằng AI} đang tắt, trả ngay \texttt{SummaryState.Disabled} và tuyệt đối không gọi mạng (FR-19).
+  \item Tra cứu bộ nhớ đệm cục bộ theo khoá ngôn ngữ (\texttt{articleId} cho tiếng Việt hoặc \texttt{articleId:lang} cho ngôn ngữ khác). Nếu đã có bản tóm tắt AI hoặc thiết bị đang ngoại tuyến mà đã có bản đệm, trả kết quả ngay lập tức.
+  \item Nếu đang trực tuyến, gửi \texttt{POST /api/ai/summarize} (giới hạn gói tin $\le 8\,192$ byte) tới \texttt{wave-api}. Máy chủ kiểm tra Edge Cache (TTL 24 giờ), kiểm tra \texttt{IpRateLimiter}, sau đó chuyển tiếp qua \texttt{GeminiRelay} yêu cầu trả về đúng 2--3 ý chính ngắn gọn, gắn nhãn \texttt{aiGenerated = true} (\emph{``Tạo bởi AI''}).
+  \item Nếu mất mạng, hết hạn ngạch hoặc gặp lỗi mạng, ứng dụng chạy \texttt{ExtractiveSummarizer.kt} ngay trên thiết bị: tách tiêu đề và đoạn mở đầu thành các câu độc lập, loại bỏ câu quá ngắn/trùng lặp, chấm điểm ưu tiên câu mang thông tin định lượng và vị trí đầu bài để rút trích 2--3 ý chính xác định, gắn cờ \texttt{isLocalFallback = true} (\emph{``Tóm tắt nhanh (offline)''}).
+\end{enumerate}
+
+\subsection{Tự động phát hiện nguồn tin và phân tích đa định dạng}
+Chức năng nguồn báo tuỳ chỉnh (FR-23) kết hợp đồng bộ hai phía \texttt{RssFeedDiscovery.kt} (Android) và \texttt{wave-api/src/feedDiscovery.ts} (Cloudflare Workers):
+\begin{itemize}
+  \item \textbf{Chuẩn hoá đầu vào:} Chấp nhận cả tên miền rút gọn (ví dụ \texttt{tinhte.vn}) lẫn đường dẫn đầy đủ; tự động gắn tiền tố \texttt{https://} và loại bỏ ký tự thừa.
+  \item \textbf{Kiểm tra trực tiếp:} Tải nội dung URL qua cổng \texttt{ssrf.ts}. Nếu thân phản hồi phân tích được ngay theo RSS 2.0 (\texttt{<rss>}/\texttt{<item>}), Atom 1.0 (\texttt{<feed>}/\texttt{<entry>}) hoặc JSON Feed 1.1 (\texttt{"version": "https://jsonfeed.org/..."}), trả về nguồn tin kèm danh sách bài mẫu.
+  \item \textbf{Quét thẻ liên kết HTML:} Nếu URL là trang web HTML thông thường, bộ phân tích tìm các thẻ \texttt{<link rel="alternate">} có thuộc tính \texttt{type} chứa \texttt{rss+xml}, \texttt{atom+xml} hoặc \texttt{feed+json}, phân giải URL tương đối và xác thực nguồn đầu tiên có ít nhất 1 bài viết hợp lệ.
+  \item \textbf{Thăm dò đường dẫn chuẩn:} Khi trang HTML không khai báo thẻ \texttt{<link>}, thuật toán thử lần lượt các đường dẫn phổ biến (\texttt{/rss}, \texttt{/feed}, \texttt{/rss.xml}, \texttt{/atom.xml}, \texttt{/feed.json}, \texttt{/index.xml}), mỗi yêu cầu đều bị giới hạn thời gian chờ và kiểm tra SSRF độc lập.
+\end{itemize}
+
+\subsection{Thuật toán tìm kiếm hợp nhất không dấu và mở rộng đồng nghĩa}
+Trong \texttt{WaveUnifiedSearchEngine.kt} (FR-17), chuỗi truy vấn tiếng Việt $q$ đi qua bộ chuẩn hoá \texttt{WaveTextNormalization.normalize(q)}: phân tách Unicode chuẩn NFD, xoá toàn bộ dấu thanh/dấu mũ kết hợp (\texttt{\textbackslash p\{InCombiningDiacriticalMarks\}+}), chuyển \texttt{đ/Đ} thành \texttt{d} và đưa về chữ thường. Các từ khoá có độ dài $\ge 2$ được tách thành tập token $T(q)$, sau đó mở rộng thành $E(q)$ dựa trên bảng cụm từ đồng nghĩa song ngữ Việt -- Anh (ví dụ: \texttt{hai} $\leftrightarrow$ \{\texttt{comedy, funny, vui, cuoi}\}, \texttt{hoat} $\leftrightarrow$ \{\texttt{animation, cartoon, blender}\}, \texttt{ai} $\leftrightarrow$ \{\texttt{tri tue nhan tao, cong nghe, gemini, chatgpt}\}).
+
+Hàm chấm điểm xếp hạng cho từng thực thể được định nghĩa tuyến tính rõ ràng, dễ kiểm thử và giải thích:
+\begin{align}
+  S_{\text{movie}}(m, q) &= 100\,\mathbb{I}[\tilde{t}_m \supseteq \tilde{q}] + 60\,\mathbb{I}[g^*(m,q) \neq \varnothing] \nonumber\\
+                         &\quad + 25\sum_{\tau \in T(q)} \mathbb{I}[\tilde{t}_m \supseteq \tau] + 12\sum_{\tau \in T(q)} \mathbb{I}[\tilde{d}_m \supseteq \tau] + 5\sum_{e \in E(q)} \mathbb{I}[(\tilde{t}_m \cup \tilde{d}_m) \supseteq e], \\[4pt]
+  S_{\text{news}}(a, q)  &= 100\,\mathbb{I}[\tilde{t}_a \supseteq \tilde{q}] + 25\sum_{\tau \in T(q)} \mathbb{I}[\tilde{t}_a \supseteq \tau] + 12\sum_{\tau \in T(q)} \mathbb{I}[\tilde{d}_a \supseteq \tau] + 4\sum_{e \in E(q)} \mathbb{I}[(\tilde{t}_a \cup \tilde{d}_a) \supseteq e], \\[4pt]
+  S_{\text{music}}(u, q) &= \begin{cases} 90\,\mathbb{I}[\tilde{h}_u \supseteq \tilde{q}] + 20\sum_{\tau \in T(q)} \mathbb{I}[\tilde{h}_u \supseteq \tau] & \text{nếu } u \in \text{Thư viện cục bộ}, \\ 50 & \text{nếu } u \in \text{Kết quả trực tuyến chưa trùng}. \end{cases}
+\end{align}
+Trong đó $\tilde{q}, \tilde{t}, \tilde{d}, \tilde{h}$ là các chuỗi đã bỏ dấu, $g^*(m,q)$ là thể loại khớp đầu tiên (được hiển thị thành huy hiệu \emph{``Khớp: <thể loại>''} trên thẻ kết quả). Mỗi phân hệ lấy tối đa 15 kết quả điểm cao nhất.
+
+\subsection{Hệ gợi ý liên phân hệ trên thiết bị (\texttt{WaveRecommendationEngine})}
+Kệ \emph{``Dành cho bạn''} (FR-18) hoạt động hoàn toàn trên bộ nhớ thiết bị từ ba nguồn tín hiệu cục bộ: tiến độ xem phim (\texttt{MovieWatchProgress}), lịch sử đọc báo (\texttt{ReadArticleRecord}) và lịch sử nghe nhạc (\texttt{HistoryEntry}):
+\begin{itemize}
+  \item \textbf{Xếp hạng Phim:} Đếm tần suất từng thể loại $w_{\text{genre}}(g)$ trong các phim người dùng từng xem. Điểm của phim $m$ là:
+  \[
+    R_{\text{movie}}(m) = 5 \sum_{g \in G(m)} w_{\text{genre}}(g) + 2\,\mathbb{I}[\text{featured}(m)] - 3\,\mathbb{I}[\text{completed}(m)].
+  \]
+  Phim đã xem xong bị trừ 3 điểm để ưu tiên đề xuất phim mới cùng gu thể loại.
+  \item \textbf{Xếp hạng Tin tức:} Loại bỏ các bài đã có trong lịch sử đọc; với bài đọc gần đây ở vị trí $i \in \{0, 1, \dots\}$, cộng trọng số độ mới $w_{\text{recency}}(i) = \max(1, 10 - i)$ cho chủ đề của bài đó, rồi sắp xếp giảm dần theo tổng trọng số chủ đề và thời gian xuất bản.
+  \item \textbf{Xếp hạng Nhạc:} Ưu tiên tối đa 3 bài nghe gần đây không trùng mã, bổ sung từ thư viện cục bộ nếu người dùng mới chưa có lịch sử nghe.
+  \item \textbf{Đan xen vòng tròn 3 trong 1 (Round-Robin Interleaving):} Lấy tối đa 3 mục tốt nhất của mỗi phân hệ rồi đan xen lần lượt theo thứ tự \emph{Nhạc $\rightarrow$ Phim $\rightarrow$ Tin tức} (tối đa 9 thẻ), kèm nhãn giải thích rõ lý do (\emph{``Vì bạn vừa xem...''}, \emph{``Chủ đề bạn quan tâm...''}, \emph{``Nghe gần đây''} hoặc \emph{``Gợi ý từ Wave''}).
+\end{itemize}
+
+\subsection{Đối sánh siêu dữ liệu Spotify sang YouTube Music và xáo trộn hàng đợi}
+Khi người dùng phát một bài hát thuộc thư viện hoặc danh sách phát Spotify, \texttt{TrackMatcher} thực hiện đối sánh siêu dữ liệu (tên bài, danh sách nghệ sĩ, thời lượng bài hát) sang kết quả tìm kiếm YouTube Music, loại trừ các bản cover/remix lệch thời lượng lớn và ánh xạ sang địa chỉ nội bộ \texttt{ytm://match/}. Mọi thao tác xáo trộn danh sách phát (shuffle) được quản lý tập trung ngay trong \texttt{SpotifyPlayer} bằng cách xáo trộn trực tiếp cấu trúc hàng đợi nội bộ, trong khi chế độ shuffle mặc định của Media3 luôn giữ ở trạng thái tắt để đảm bảo nhất quán với danh sách phát, lịch sử và phòng nghe chung Wave Together.

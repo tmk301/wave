@@ -1,0 +1,39 @@
+\section{Truy vết yêu cầu}
+\label{sec:truy-vet}
+% Mỗi FR: thuộc UC nào, màn hình nào, kiểm thử bằng ca nào, kết quả.
+% Khi app thay đổi: sửa cột Trạng thái ở Bảng FR (Chương 3) và cột Kết quả ở đây.
+{\small
+\begin{longtable}{|P{1.2cm}|P{1.6cm}|P{3.0cm}|P{3.4cm}|P{1.6cm}|P{1.4cm}|}
+\caption{Truy vết yêu cầu chức năng}\label{tab:truy-vet}\\
+\hline
+\textbf{FR} & \textbf{UC} & \textbf{Màn hình} & \textbf{Kiểm thử} & \textbf{Trạng thái} & \textbf{Kết quả} \\ \hline
+\endfirsthead
+\hline
+\textbf{FR} & \textbf{UC} & \textbf{Màn hình} & \textbf{Kiểm thử} & \textbf{Trạng thái} & \textbf{Kết quả} \\ \hline
+\endhead
+FR-01 & -- & Trang chủ & TC-01 & \daco & Đạt \\ \hline
+FR-02 & UC-01 & Thanh điều hướng & TC-02, \code{NavTabsTest} & \daco & Đạt \\ \hline
+FR-03 & UC-01 & Mini player & TC-02 & \daco & Đạt \\ \hline
+FR-04 & UC-03, 04 & Cá nhân & TC-12, \code{WaveSettingsTest} & \daco & Đạt \\ \hline
+FR-05 & UC-05 & Nhạc, Đang phát & TC-03, TC-11 & \daco & Đạt (TC-03 đạt một phần) \\ \hline
+FR-06 & UC-06 & Nhạc, Hàng đợi & TC-21 & \daco & Đạt \\ \hline
+FR-07 & UC-07 & Thông báo, màn hình khoá & TC-14 & \daco & Đạt \\ \hline
+FR-08 & UC-19 & Đang phát (lời), Cá nhân & TC-27 & \daco & Đạt một phần \\ \hline
+FR-09 & UC-09 & Phim & \code{WaveMovieStoreTest} & \daco & Đạt \\ \hline
+FR-10 & UC-09 & Chi tiết phim & TC-22 & \daco & Đạt \\ \hline
+FR-11 & UC-10 & Trình phát phim & TC-08, TC-17 & \daco & Đạt \\ \hline
+FR-12 & UC-11 & Chi tiết phim, Tải về & TC-04, TC-15, TC-18 & \daco & Đạt \\ \hline
+FR-13 & UC-12, 15 & Tin tức & TC-05, TC-09, TC-20, \code{WaveNewsTest} & \daco & Đạt \\ \hline
+FR-14 & UC-12 & Bài báo & TC-23 & \daco & Đạt \\ \hline
+FR-15 & UC-13 & Tin tức (Đã lưu) & TC-06 & \daco & Đạt \\ \hline
+FR-16 & UC-14 & Bài báo & TC-07, TC-10, TC-19 & \daco & Đạt \\ \hline
+FR-17 & UC-02 & Tìm kiếm & TC-16, \code{WaveDiscovery}\allowbreak\code{EnginesTest} & \daco & Đạt \\ \hline
+FR-18 & UC-16 & Trang chủ & \code{WaveDiscovery}\allowbreak\code{EnginesTest} & \daco & Đạt \\ \hline
+FR-19 & UC-03, 14 & Bài báo, Cá nhân & TC-12, TC-19 & \daco & Đạt \\ \hline
+FR-20 & UC-04 & Dung lượng tải về & TC-24 & \daco & Đạt \\ \hline
+FR-21 & UC-08 & Cá nhân, Nhạc & TC-25 & \daco & Đạt \\ \hline
+FR-22 & UC-18 & Trình phát phim, Cá nhân & TC-26 & \daco & Đạt một phần \\ \hline
+FR-23 & UC-17 & Tin tức (Nguồn báo) & TC-28 & \daco & Đạt \\ \hline
+\end{longtable}
+}
+\noindent{\small FR-09 và FR-18 đạt qua kiểm thử đơn vị. FR-13: TC-05, TC-20 đạt (chạy lại trên v1.2.0) và TC-09 đạt (chạy lần đầu trên v1.2.0). FR-05: tệp trên máy phát được khi offline; TC-03 không đạt trên v1.2.0, đạt trên nhánh sửa lỗi, nhưng trên v1.2.1 chỉ đạt một phần vì câu báo sai khi mất mạng lúc app đang mở; TC-11 hoãn do không có bài bị giới hạn vùng để thử. FR-08: lời Whisper có nhãn đúng nhưng bản không lời hiện lời bịa (TC-27). FR-22: phụ đề tạo và xem lại offline được; trên v1.2.1 chế độ Song ngữ đủ câu tiếng Việt (13/13 đoạn), nhưng câu báo cần mạng chỉ đúng khi mở app lúc đã mất mạng, còn mất mạng lúc app đang mở thì 5/6 lần báo sai, nên vẫn đạt một phần (TC-26). FR-23: đạt (TC-28). Kết quả lấy từ bốn lần chạy trên v1.1.1, v1.2.0, nhánh sửa lỗi và v1.2.1 (Chương~\ref{sec:kiem-thu}).}
